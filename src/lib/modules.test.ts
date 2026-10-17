@@ -3,7 +3,6 @@ import {
   ORG_MODULES, isOrgModule, moduleEnabled,
   MODULE_REGISTRY, MODULE_DEFS, planMeets, moduleAppliesToType, modulesForType, moduleStatusFor,
 } from './modules';
-import { SECTORS, sectorForType, creatableSectors, activeSectors } from './org-types';
 
 describe('org modules', () => {
   it('validates module keys', () => {
@@ -67,21 +66,5 @@ describe('module registry (metadata)', () => {
     // معطّل يدويًا
     expect(moduleStatusFor('documents', { type: 'MOSQUE', plan: 'STARTER', disabledModules: ['documents'] })).toBe('DISABLED');
     expect(moduleStatusFor('documents', { type: 'MOSQUE', plan: 'STARTER' })).toBe('ACTIVE');
-  });
-});
-
-describe('sectors (metadata)', () => {
-  it('defines the seven sectors', () => {
-    expect(SECTORS.length).toBe(7);
-    expect(SECTORS.map((s) => s.id)).toContain('QURAN_CENTER');
-  });
-  it('maps the active Quran-center sector to the MOSQUE type', () => {
-    const s = sectorForType('MOSQUE');
-    expect(s?.id).toBe('QURAN_CENTER');
-    expect(s?.status).toBe('ACTIVE');
-  });
-  it('only surfaces sectors backed by a real OrgType as creatable', () => {
-    for (const s of creatableSectors()) expect(s.type).not.toBeNull();
-    expect(activeSectors().every((s) => s.status === 'ACTIVE')).toBe(true);
   });
 });

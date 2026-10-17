@@ -43,7 +43,8 @@ function CopyBtn({ value, label }: { value: string; label: string }) {
   );
 }
 
-export default function NewOrgForm() {
+/** creatableIds: القطاعات المسموح إنشاؤها الآن (يحدّدها الخادم من سجلّ القطاعات). */
+export default function NewOrgForm({ creatableIds }: { creatableIds: string[] }) {
   const t = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -209,7 +210,7 @@ export default function NewOrgForm() {
         <div className="admin-field">
           <label>{t('aorg.form.sector')}<span className="field-hint">{t('aorg.form.sectorHint')}</span></label>
           <div className="sector-grid">
-            {SECTORS.map((s) => {
+            {SECTORS.filter((s) => creatableIds.includes(s.id)).map((s) => {
               const selectable = s.type !== null;
               const selected = s.id === sectorId;
               return (

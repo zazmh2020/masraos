@@ -28,7 +28,6 @@ export default function PricingPreview() {
   return (
     <div className={`masra-ui ${styles.preview}`} data-pricing-preview>
       <PreviewPlanAdvisor plans={plans} price={total} period={period} symbol={symbol} />
-      <p className={styles.limits}>{pick('باقة الأثر: التفاصيل قريبًا، ولا تدخل في الترشيح حتى تُحدّد خدماتها وحدودها.', 'Impact: details coming soon. It is not included in recommendations until its services and limits are defined.')}</p>
       <div className={styles.billingControls}>
         <div className="billing-toggle" role="group" aria-label={pick('دورة الاشتراك', 'Billing period')}>
           <button type="button" className={`billing-opt ${!yearly ? 'is-active' : ''}`} aria-pressed={!yearly} onClick={() => setYearly(false)}>{pick('شهري', 'Monthly')}</button>
@@ -55,20 +54,6 @@ export default function PricingPreview() {
             <p className={styles.limits}>{plan.limits[lang]}</p>
           </article>
         ))}
-        <article id="preview-plan-3" tabIndex={-1} className={`${styles.planCard} ${styles.empowerCard}`}>
-          <div className={styles.cardIntro}>
-            <h3 className={styles.planName}>{pick('الأثر', 'Impact')}</h3>
-            <div className={styles.planPrice}><b className={styles.pendingPrice}>{pick('التفاصيل قريبًا', 'Coming soon')}</b></div>
-            <small>{pick('السعر ومدة الاستحقاق لم يُحدّدا بعد.', 'Price and entitlement period are not defined yet.')}</small>
-            <p className={styles.planDescription}>{pick('باقة جديدة، تُعلن تفاصيلها بعد اعتمادها.', 'A new plan. Details will be announced once approved.')}</p>
-          </div>
-          <button type="button" className={styles.cardAction} disabled>{pick('قريبًا', 'Coming soon')}</button>
-          <div className={styles.cardDetails}>
-            <h4>{pick('الخدمات والحدود', 'Services and limits')}</h4>
-            <p className={styles.aiNote}>{pick('لم تُحدّد مزايا هذه الباقة بعد. لا تتاح للشراء أو طلب الاشتراك حاليًا.', 'This plan’s features have not been defined. It is not available for purchase or subscription requests.')}</p>
-          </div>
-          <p className={styles.limits}>{pick('لا يوجد سعر أو التزام مالي معتمد لهذه الباقة.', 'No approved price or financial commitment for this plan.')}</p>
-        </article>
       </div>
       <p className={styles.shared}>{pick('ضمن تصور الانطلاقة والنمو والتمكين: حماية البيانات وعزل المؤسسات والصلاحيات الأساسية وتصدير البيانات والنسخ الاحتياطي وفق سياسة تُعتمد لاحقًا. نمو وتمكين تشملان المساعد بحصص استخدام تُحدد بعد قياس التكلفة، دون رسوم مفاجئة أو تنفيذ إجراءات مهمة دون موافقة.', 'In the Launch, Growth and Empower proposal: data protection, tenant isolation, essential permissions, export and backups under a policy to be finalized. Growth and Empower include AI with allowances determined after cost measurement, no surprise charges, and approval before consequential actions.')}</p>
       <p className={styles.limits}>{pick('التحويل للعرض وفق أسعار الصرف التقريبية المضبوطة في الموقع، وليس سعر صرف مباشرًا أو عرض دفع نهائيًا.', 'Display conversion uses the approximate rates configured on this site, not live exchange rates or a final payment quote.')}</p>
