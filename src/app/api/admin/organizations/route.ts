@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
 import { getVerifiedSession } from '@/lib/session-guard';
 import { isOrgModule } from '@/lib/modules';
+import { canCreateOrgType } from '@/lib/org-types';
 
 const RESERVED_SLUGS = ['www', 'admin', 'api', 'app', 'midad', 'mail', 'ftp'];
 
@@ -41,8 +42,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'كلمة المرور: 8 محارف على الأقل.' }, { status: 400 });
   }
 
+  // بوابة القطاعات على الخادم: المنشور فقط، والداخلي عند تفعيل التطوير الداخلي، والمجمّد أبدًا
   if (!['ASSOCIATION', 'MOSQUE', 'SCHOOL', 'PROJECT'].includes(type)) {
     return NextResponse.json({ error: 'نوع المؤسسة غير صالح.' }, { status: 400 });
+  }
+  if (!canCreateOrgType(type)) {
+    return NextResponse.json({ error: 'هذا القطاع غير متاح للإنشاء حاليًا.' }, { status: 403 });
   }
 
   // الأنظمة المُهيَّأة عند الإنشاء (اختياري) — نقبل مفاتيح معروفة فقط

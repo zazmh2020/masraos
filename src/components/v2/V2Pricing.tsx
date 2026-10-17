@@ -47,7 +47,6 @@ export default function V2Pricing() {
         ))}
       </div>
       <div className="v2-plans-foot">
-        <p className="v2-muted">{t('v2.pricing.impact')}</p>
         <Link href="/pricing" className="v2-link">{t('v2.pricing.more')} <span className="v2-arrow" aria-hidden="true">←</span></Link>
       </div>
     </>

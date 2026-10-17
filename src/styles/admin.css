@@ -693,9 +693,9 @@
   flex: none; font-size: 0.64rem; font-weight: var(--fw-bold);
   padding: 0.12rem 0.45rem; border-radius: 999px; white-space: nowrap;
 }
-.sector-badge.st-ACTIVE { background: #e6f6ec; color: #1c7a43; }
-.sector-badge.st-COMING_SOON { background: #fdf2e3; color: #9a6b12; }
-.sector-badge.st-FUTURE { background: var(--surface-secondary); color: var(--gray-500); }
+.sector-badge.st-LIVE { background: #e6f6ec; color: #1c7a43; }
+.sector-badge.st-INTERNAL { background: #fdf2e3; color: #9a6b12; }
+.sector-badge.st-FROZEN { background: var(--surface-secondary); color: var(--gray-500); }
 .sector-mods { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
 .sector-mod-chip {
   display: inline-flex; align-items: center; gap: 0.3rem;
