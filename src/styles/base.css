@@ -41,6 +41,16 @@ body { overflow-x: clip; }
 @supports not (text-box: trim-both cap alphabetic) {
   .num-glyph { translate: 0 0.13em; }
 }
+
+/* ---------- نهايات عربية ممتدة (اختياري للعناوين التسويقية الكبيرة فقط) ----------
+   مجموعة الأسلوب ss01 في قمرة (كل الأوزان الخمسة): استبدال حرف بحرف مصمم داخل الخط
+   (GSUB type 1) لأواخر ب ت ث ف ق ى ي وأشباهها. النص المخزن لا يتغير: لا كشيدة U+0640
+   ولا تمطيط ولا رسم مصطنع. يُلف به كلمة واحدة أو اثنتان داخل عنوان ≥ 2rem، لا فقرة كاملة.
+   يزيد عرض الكلمة نحو 15–55%، لذا يُعطَّل على الشاشات الضيقة كي لا ينكسر السطر. */
+.type-expressive { font-feature-settings: 'ss01' 1; }
+@media (max-width: 480px) {
+  .type-expressive { font-feature-settings: normal; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

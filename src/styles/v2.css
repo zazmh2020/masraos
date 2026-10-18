@@ -121,6 +121,13 @@
 }
 .v2-nav-links a:hover { color: var(--white); background: color-mix(in srgb, #fff 8%, transparent); }
 .v2-nav-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+/* سطح المكتب: ثلاثة أعمدة متوازنة — الشعار في البداية، الروابط في منتصف الرأس، الإجراءات في النهاية */
+@media (min-width: 1081px) {
+  .v2-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  .v2-nav > .v2-brand { justify-self: start; }
+  .v2-nav-links { gap: 8px; margin-inline-start: 0; }
+  .v2-nav-actions { justify-self: end; margin-inline-start: 0; }
+}
 :is(.v2-nav-actions, .v2-drawer-pref) :is(.lang-toggle, .cur-toggle) {
   inline-size: 40px; block-size: 40px; color: var(--white); border-color: transparent; background: color-mix(in srgb, #fff 8%, transparent);
 }

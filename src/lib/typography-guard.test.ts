@@ -53,3 +53,15 @@ describe('Qomra weight system', () => {
     expect(readFileSync('src/styles/base.css', 'utf8')).toMatch(/font-synthesis:\s*none/);
   });
 });
+
+describe('Arabic extended finals', () => {
+  it('uses only the font’s own ss01 alternates, never stretching or other sets', () => {
+    const css = readFileSync('src/styles/base.css', 'utf8');
+    const rules = [...css.matchAll(/\.type-expressive\s*\{([^}]*)\}/g)].map((m) => m[1].trim());
+    expect(rules).toEqual(["font-feature-settings: 'ss01' 1;", 'font-feature-settings: normal;']);
+    for (const f of files('src', /\.css$/)) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).not.toMatch(/'(ss02|ss04|swsh|cswh)'/);
+    }
+  });
+});
