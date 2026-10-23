@@ -1231,6 +1231,7 @@ const ar: Dict = {
   'theme.buttons.rounded': 'حواف دائرية',
   // الصفحة الرئيسية للمراكز (EducationHome)
   'eh.att.none': 'لم يُسجَّل بعد',
+  'eh.att.noneHint': 'سجّل حضور حلقات اليوم لتظهر النسبة هنا',
   'eh.att.of': '{a} من {b} حاضرون',
   'eh.pages': '{n} صفحات',
   'eh.recorded': 'سجل يومي',
@@ -3416,6 +3417,7 @@ const en: Dict = {
   'theme.buttons.rounded': 'Rounded',
   // الصفحة الرئيسية للمراكز (EducationHome)
   'eh.att.none': 'Not recorded yet',
+  'eh.att.noneHint': 'Record attendance for today to see the rate here',
   'eh.att.of': '{a} of {b} present',
   'eh.pages': '{n} pages',
   'eh.recorded': 'Daily record',

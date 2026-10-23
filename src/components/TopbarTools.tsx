@@ -48,7 +48,11 @@ export default function TopbarTools({ searchItems, messages, notifications, stor
   const [q, setQ] = useState('');
   const [seenMsg, setSeenMsg] = useState(0);
   const [seenNotif, setSeenNotif] = useState(0);
+  // الجوال: البحث أيقونة تتمدّد فوق صف الشريط عند الطلب (على الشاشات الأوسع يبقى الحقل ظاهرًا)
+  const [searchOpen, setSearchOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -66,7 +70,7 @@ export default function TopbarTools({ searchItems, messages, notifications, stor
   useEffect(() => {
     if (!panel) return;
     function onDown(e: MouseEvent) {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setPanel(null);
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) { setPanel(null); setSearchOpen(false); }
     }
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
@@ -95,24 +99,55 @@ export default function TopbarTools({ searchItems, messages, notifications, stor
   }
   function go(href: string) {
     setPanel(null);
+    setSearchOpen(false);
     setQ('');
     router.push(href);
+  }
+  function openSearch() {
+    setSearchOpen(true);
+    setPanel('search');
+    requestAnimationFrame(() => inputRef.current?.focus());
+  }
+  function closeSearch() {
+    setSearchOpen(false);
+    setPanel(null);
+    setQ('');
+    searchToggleRef.current?.focus();
   }
 
   return (
     <div className="tbt" ref={wrapRef}>
       {/* البحث */}
-      <div className={`tbt-search ${panel === 'search' && results.length ? 'is-open' : ''}`}>
+      <button
+        type="button" ref={searchToggleRef} className="tbt-btn tbt-search-toggle" onClick={openSearch}
+        aria-label={t(orgKey('tb.search', orgType))} aria-expanded={searchOpen}
+      >
+        <Icon name="search" size={20} />
+      </button>
+      <div className={`tbt-search ${panel === 'search' && results.length ? 'is-open' : ''}${searchOpen ? ' is-expanded' : ''}`}
+        onBlur={(e) => {
+          // Tab إلى عنصر خارج البحث الممتد: يُغلق كي لا يبقى التركيز على أدوات متوارية تحته
+          const to = e.relatedTarget as Node | null;
+          if (searchOpen && to && !e.currentTarget.contains(to)) setSearchOpen(false);
+        }}
+      >
         <Icon name="search" size={16} className="tbt-search-ic" />
         <input
+          ref={inputRef}
           type="search"
           value={q}
           placeholder={t(orgKey('tb.search', orgType))}
           onChange={(e) => { setQ(e.target.value); setPanel('search'); }}
           onFocus={() => setPanel('search')}
-          onKeyDown={(e) => { if (e.key === 'Enter' && results[0]) go(results[0].href); }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && results[0]) go(results[0].href);
+            else if (e.key === 'Escape' && searchOpen) closeSearch();
+          }}
           aria-label={t(orgKey('tb.search', orgType))}
         />
+        <button type="button" className="tbt-search-close" onClick={closeSearch} aria-label={t('shell.cancel')}>
+          <Icon name="close" size={18} />
+        </button>
         {panel === 'search' && q.trim() && (
           <div className="tbt-drop tbt-results">
             {results.length ? (

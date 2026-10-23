@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AssistantChat from '@/components/AssistantChat';
 import Icon from '@/components/Icon';
 import { useT } from '@/lib/i18n/LocaleProvider';
@@ -17,9 +17,15 @@ export default function OrgAssistantFab({
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  // مدخل ثانٍ بهدف لمس 44px من قائمة الحساب على الجوال (OrgShell) يفتح المساعد نفسه
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener('masra:assistant-open', onOpen);
+    return () => window.removeEventListener('masra:assistant-open', onOpen);
+  }, []);
 
   return (
-    <div className="oaf">
+    <div className={`oaf${open ? ' is-open' : ''}`}>
       {open && (
         <div className="oaf-panel" role="dialog" aria-label={t('onav.assistant')}>
           <div className="oaf-head">

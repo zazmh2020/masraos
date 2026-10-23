@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLocale } from '@/lib/i18n/LocaleProvider';
+import { percentOrNone } from '@/lib/metric-value';
 
 interface Halaqa { id: string; name: string; }
 interface Student { id: string; name: string; halaqaId: string | null; }
@@ -127,7 +128,7 @@ export default function StatisticsView({ halaqat, students }: { halaqat: Halaqa[
           { k: t('status.memoKind.NEW'), v: kpis?.newCount },
           { k: t('status.memoKind.REVIEW'), v: kpis?.reviewCount },
           { k: t('stat.kpiActiveStudents'), v: kpis?.students },
-          { k: t('stat.kpiExcellentPct'), v: kpis ? `${kpis.excellentPct}%` : undefined },
+          { k: t('stat.kpiExcellentPct'), v: kpis ? percentOrNone(kpis.excellentPct, kpis.sessions) : undefined },
         ].map((it) => (
           <div key={it.k} className={`stat-kpi ${it.accent ? 'is-accent' : ''}`}>
             <div className="stat-kpi-k">{it.k}</div>
