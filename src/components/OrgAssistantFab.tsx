@@ -19,7 +19,7 @@ export default function OrgAssistantFab({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="oaf">
+    <div className={`oaf${open ? ' is-open' : ''}`}>
       {open && (
         <div className="oaf-panel" role="dialog" aria-label={t('onav.assistant')}>
           <div className="oaf-head">

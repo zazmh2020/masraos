@@ -92,19 +92,20 @@ export default function AttendanceView({ halaqat }: { halaqat: Halaqa[] }) {
       ) : (
         <>
           <div className="org-table-wrap" style={{ opacity: loading ? 0.5 : 1 }}>
-            <table className="org-table">
+            <table className="org-table att-table">
               <thead><tr><th>{t('edu.at.student')}</th><th>{t('view.status')}</th></tr></thead>
               <tbody>
                 {students.map((s) => (
                   <tr key={s.id}>
-                    <td><strong>{s.name}</strong></td>
-                    <td>
-                      <div className="org-att-choices">
+                    <td className="att-col-name"><strong>{s.name}</strong></td>
+                    <td className="att-col-status">
+                      <div className="org-att-choices" role="group" aria-label={s.name}>
                         {ATTENDANCE_STATUSES.map((st) => (
                           <button
                             key={st}
                             type="button"
                             className={`org-att-btn org-att-${st.toLowerCase()} ${(marks[s.id] ?? 'PRESENT') === st ? 'is-on' : ''}`}
+                            aria-pressed={(marks[s.id] ?? 'PRESENT') === st}
                             onClick={() => setMarks((m) => ({ ...m, [s.id]: st }))}
                           >
                             {t('status.attendance.' + st)}

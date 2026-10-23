@@ -7,6 +7,7 @@ import {
 import { getEducationOverview } from '@/lib/dashboard/education';
 import { getT } from '@/lib/i18n/server';
 import { orgKey } from '@/lib/i18n/dictionaries';
+import { hasTrend } from '@/lib/metric-value';
 
 /* ============================================================
    الصفحة الرئيسية لجهة مفعَّل فيها التعليم — المدير والمشرف والموظف.
@@ -34,6 +35,8 @@ export default async function EducationHome({
   const todayRate = rates[6];
   const prevRate = [...rates.slice(0, 6)].reverse().find((r) => r !== null) ?? null;
   const delta = todayRate !== null && prevRate !== null ? todayRate - prevRate : null;
+  // لا رسم اتجاه إلا لقيمة اليوم الفعلية وبثلاث نقاط معلومة فأكثر؛ غير ذلك يُشرح للمستخدم ما ينقص بدل رسم يوحي ببيانات
+  const showTrend = todayRate !== null && hasTrend(rates);
   const attendanceValue = today.recorded ? `${Math.round((today.present / today.recorded) * 100)}%` : t('eh.att.none');
 
   const steps = [
@@ -68,10 +71,10 @@ export default async function EducationHome({
         <div className="d2-metrics o-1">
           <DashboardMetric
             primary label={t('eh.stat.attendanceToday')} value={attendanceValue}
-            hint={today.recorded ? t('eh.att.of', { a: numFmt.format(today.present), b: numFmt.format(today.recorded) }) : undefined}
+            hint={today.recorded ? t('eh.att.of', { a: numFmt.format(today.present), b: numFmt.format(today.recorded) }) : t('eh.att.noneHint')}
             href={`${base}/education/attendance`}
             trend={delta !== null && delta !== 0 ? { text: `${Math.abs(delta)}%`, dir: delta > 0 ? 'up' : 'down' } : undefined}
-            chart={<Sparkline values={rates} label={t('eh.stat.attendanceToday')} />}
+            chart={showTrend ? <Sparkline values={rates} label={t('eh.stat.attendanceToday')} /> : undefined}
           />
           <DashboardMetric bar={1} label={t('eh.stat.students')} value={numFmt.format(students)} href={`${base}/education/students`} />
           <DashboardMetric bar={2} label={t('eh.stat.halaqat')} value={numFmt.format(halaqaCount)} href={`${base}/education/halaqat`} />

@@ -227,7 +227,7 @@ export default function StudentsView({ students, halaqat, basePath }: { students
                       <Link href={`${basePath}/${s.id}`} className="org-link"><strong>{s.name}</strong></Link>
                       {s.phone && <small dir="ltr">{s.phone}</small>}
                     </td>
-                    <td data-label={t('edu.st.section')}>
+                    <td className={`st-col-section${!editing && !s.section ? ' is-empty' : ''}`} data-label={t('edu.st.section')}>
                       {editing ? (
                         <select className="org-inline-select" value={draft.section} disabled={busy}
                           onChange={(e) => setDraft((d) => ({ ...d, section: e.target.value }))} aria-label={t('edu.st.section')}>
@@ -236,7 +236,7 @@ export default function StudentsView({ students, halaqat, basePath }: { students
                         </select>
                       ) : sectionLabel(s.section)}
                     </td>
-                    <td data-label={t('view.status')}>
+                    <td className="st-col-status" data-label={t('view.status')}>
                       {editing ? (
                         <select className="org-inline-select" value={draft.status} disabled={busy}
                           onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value }))} aria-label={t('view.status')}>
@@ -244,7 +244,7 @@ export default function StudentsView({ students, halaqat, basePath }: { students
                         </select>
                       ) : <span className={`org-badge ${s.status === 'ACTIVE' ? 'is-on' : ''}`}>{statusLabel(s.status)}</span>}
                     </td>
-                    <td data-label={t('edu.st.halaqa')}>
+                    <td className="st-col-halaqa" data-label={t('edu.st.halaqa')}>
                       {editing && halaqat.length > 0 ? (
                         <select className="org-inline-select" value={draft.halaqaId} disabled={busy}
                           onChange={(e) => setDraft((d) => ({ ...d, halaqaId: e.target.value }))} aria-label={t('edu.st.halaqa')}>

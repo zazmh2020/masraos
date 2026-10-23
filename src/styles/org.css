@@ -1040,10 +1040,30 @@ a.org-module:hover {
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .org-att-btn.is-on { color: #fff; border-color: transparent; }
-.org-att-present.is-on { background: #16a34a; }
+.org-att-present.is-on { background: var(--success); }
 .org-att-absent.is-on  { background: #b91c1c; }
 .org-att-late.is-on    { background: #b45309; }
 .org-att-excused.is-on { background: var(--purple-500); }
+.org-att-btn:focus-visible { outline: 2px solid var(--c-brand, var(--purple-500)); outline-offset: 2px; }
+
+/* A1 — جدول الحضور على الجوال: الاسم فوق، وأزرار الحالات الأربع ظاهرة بالكامل (44px) بلا تمرير أفقي */
+@media (max-width: 640px) {
+  .org-app .org-table-wrap:has(.att-table) { overflow: visible; }
+  .org-app .org-table.att-table { min-width: 0; }
+  .org-app .org-table.att-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .org-app .org-table.att-table, .org-app .org-table.att-table tbody, .org-app .org-table.att-table tr, .org-app .org-table.att-table td { display: block; inline-size: 100%; }
+  .org-app .org-table.att-table tr { padding: 12px 16px; border-block-end: 1px solid var(--c-line, var(--border-default)); }
+  .org-app .org-table.att-table tbody tr:last-child { border-block-end: 0; }
+  .org-app .org-table.att-table td { padding: 0; border: 0; text-align: start; }
+  .org-app .org-table.att-table .att-col-name { padding-block-end: 8px; font-size: 15px; }
+  .org-app .org-table.att-table .org-att-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .org-app .org-table.att-table .org-att-btn { min-block-size: 44px; padding-inline: 4px; font-size: 13px; line-height: 1.2; }
+}
+/* 320px: الأزرار الأربعة تبقى في صفّ واحد (≈54px عرضًا × 44px ارتفاعًا) بدل 2×2 الأطول */
+@media (max-width: 359px) {
+  .org-app .org-table.att-table .org-att-choices { gap: 6px; }
+  .org-app .org-table.att-table .org-att-btn { padding-inline: 2px; font-size: 12.5px; }
+}
 
 /* حالات البرامج */
 .org-pstatus-planned   { background: #eef2ff; color: #3730a3; }
@@ -2285,6 +2305,26 @@ a.org-module:hover {
 .oaf-body > * { flex: 1; min-height: 0; }
 @media (max-width: 560px) { .oaf { inset-inline: 1rem; align-items: stretch; } .oaf-panel { width: 100%; max-width: 100%; } .oaf-fab { align-self: flex-end; } }
 
+/* A1 — الغلاف شريط شفاف بعرض الشاشة على الجوال: لا يلتقط اللمس فيحجب ما تحته؛ الزر واللوحة وحدهما يلتقطانه */
+.oaf { pointer-events: none; }
+.oaf > * { pointer-events: auto; }
+/* A1 — على الجوال/اللوحي يلتصق الزر بحافة الشاشة (لسان 24×56 = حدّ WCAG 2.5.8) داخل هامش الصفحة (25px)، فلا يغطي نصًّا ولا زرًّا؛
+   عند فتح المساعد يعود دائرةً 48px أسفل اللوحة كما كان */
+@media (max-width: 860px) {
+  .oaf:not(.is-open) { inset-inline: auto 0; align-items: flex-end; }
+  .oaf:not(.is-open) .oaf-fab {
+    width: 24px; height: 56px; border-radius: 12px; border-start-end-radius: 0; border-end-end-radius: 0;
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--brand-primary-dark) 70%, transparent);
+  }
+  .oaf:not(.is-open) .oaf-fab:hover { transform: none; }
+  .oaf:not(.is-open) .oaf-fab :is(svg, img) { width: 18px; height: 18px; }
+  .oaf.is-open { inset-inline-end: 1rem; }
+  .oaf.is-open .oaf-fab { width: 48px; height: 48px; }
+  .oaf-fab:focus-visible { outline: 2px solid var(--c-ink, var(--purple-900)); outline-offset: -4px; }
+  /* العناصر المركَّز عليها لا تبقى تحت الشريط السفلي الثابت */
+  html:has(.oaf) { scroll-padding-block-end: 96px; }
+}
+
 /* ============================================================
    مسابقة الباركود — وحدة المسح وشاشة العرض
    ============================================================ */
@@ -2615,14 +2655,36 @@ a.org-module:hover {
 @media(max-width: 430px) { .stu-timeline-list > li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 /* Preserve every toolbar action on narrow phones without overlapping controls. */
+/* A1 — الشريط العلوي على الجوال صفٌّ واحد (كان صفّين ≈114px): القائمة ثم الأدوات ثم الحساب؛ كل الأدوات باقية.
+   البحث أيقونة تتمدّد فوق الصف عند الطلب. أهداف اللمس 44px (40px تحت 354px، و38px تحت 326px؛ كلها ≥24px). سهم القائمة في زر الحساب يُطوى تحت 400px
+   ليتّسع الصف في الصفحات الفرعية (فيها زر رجوع إضافي). الحساب يبقى زرًّا ظاهرًا بأفاتاره. */
 @media (max-width: 480px) {
-  .org-app .org-topbar { flex-wrap: wrap; gap: 8px; padding: 8px; top: 8px; }
-  .org-app .org-topbar > .tbt { order: 4; flex: 1 1 100%; inline-size: 100%; min-inline-size: 0; }
-  .org-app .org-topbar-profile { margin-inline-start: auto; }
-  .org-app .org-back { min-inline-size: 44px; min-block-size: 44px; margin-inline-end: 0; }
-  .org-app .tbt-search { min-inline-size: 80px; }
-  .org-app .tbt-search input { inline-size: 100%; }
+  .org-app .org-topbar { --tb: 44px; flex-wrap: nowrap; gap: 4px; padding: 8px; top: 8px; }
+  .org-app .org-topbar > .tbt { order: 0; flex: 1 1 0; inline-size: auto; min-inline-size: 0; gap: 4px; justify-content: flex-end; }
+  .org-app .org-topbar :is(.org-menu-toggle, .org-back, .tbt-btn, .tbt .lang-toggle) { inline-size: var(--tb); min-inline-size: var(--tb); block-size: var(--tb); min-block-size: var(--tb); flex: none; }
+  .org-app .org-topbar-profile { margin-inline-start: 0; }
+  .org-app .org-back { margin-inline-end: 0; }
   .org-app .tbt-slot, .org-app .tbt .lang-toggle { flex-shrink: 0; }
+  .org-app .tbt-search-toggle { display: inline-grid; place-items: center; }
+  .org-app .tbt-search:not(.is-expanded) { display: none; }
+  .org-app .tbt-search.is-expanded { position: absolute; inset: 8px; inline-size: auto; block-size: auto; margin: 0; padding-inline: 12px 0; z-index: 25; background: #fff; border-color: var(--c-p-30, var(--purple-300)); border-radius: 999px; }
+  .org-app .tbt-search.is-expanded input { flex: 1; inline-size: auto; min-inline-size: 0; min-block-size: 40px; }
+  .org-app .tbt-search-close:focus-visible, .org-app .tbt-search.is-expanded:focus-within { outline: 2px solid var(--c-brand); outline-offset: -2px; }
+  .org-app .tbt-search-close { display: inline-grid; place-items: center; flex: none; inline-size: var(--tb); block-size: var(--tb); border: 0; border-radius: 50%; background: transparent; color: var(--c-muted, var(--gray-500)); cursor: pointer; }
 }
+@media (max-width: 399px) {
+  .org-app .org-topbar .tbar-user-chev { display: none; }
+}
+@media (max-width: 365px) {
+  .org-app .org-topbar, .org-app .org-topbar > .tbt { gap: 2px; }
+}
+@media (max-width: 353px) {
+  .org-app .org-topbar { --tb: 40px; }
+}
+@media (max-width: 325px) {
+  .org-app .org-topbar { --tb: 38px; padding: 8px 6px; }
+}
+/* زرّا البحث (تبديل/إغلاق) خاصّان بالجوال؛ يُخفيان في كل ما عداه (ومنه لوحة المالك) */
+.tbt-search-toggle, .tbt-search-close { display: none; }
 
 .org-logout-dialog { margin: auto; max-block-size: calc(100dvh - 32px); }

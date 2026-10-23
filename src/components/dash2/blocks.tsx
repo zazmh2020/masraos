@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Icon from '@/components/Icon';
-import { isTextMetric } from '@/lib/metric-value';
+import { hasTrend, isTextMetric } from '@/lib/metric-value';
 import '@/styles/dash2.css';
 
 /* ============================================================
@@ -132,7 +132,8 @@ export function Sparkline({ values, label }: { values: (number | null)[]; label:
   const known = values.filter((v): v is number => v !== null);
   const lo = Math.min(...known), hi = Math.max(...known), span = hi - lo || 1;
   const pts = values.map((v, i) => (v === null ? null : { x: (i / Math.max(1, values.length - 1)) * 100, y: 85 - ((v - lo) / span) * 70 })).filter((p): p is { x: number; y: number } => !!p);
-  if (pts.length < 2) return null;
+  // أقل من ثلاث نقاط معلومة ليست اتجاهًا: لا نرسم خطًا يوحي بمسار
+  if (!hasTrend(values)) return null;
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
   const area = `${line} L${pts[pts.length - 1].x.toFixed(1)} 100 L${pts[0].x.toFixed(1)} 100 Z`;
   return (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTextMetric } from './metric-value';
+import { hasTrend, isTextMetric, MIN_TREND_POINTS, percentOrNone } from './metric-value';
 
 describe('isTextMetric', () => {
   it('treats wording without digits as text', () => {
@@ -12,5 +12,27 @@ describe('isTextMetric', () => {
   it('ignores non-string values', () => {
     expect(isTextMetric(12)).toBe(false);
     expect(isTextMetric(null)).toBe(false);
+  });
+});
+
+describe('hasTrend', () => {
+  it('needs at least three known points before drawing a trend', () => {
+    expect(MIN_TREND_POINTS).toBe(3);
+    expect(hasTrend([])).toBe(false);
+    expect(hasTrend([null, null, null, null, null, null, null])).toBe(false);
+    expect(hasTrend([null, 80, null, null, null, null, 90])).toBe(false);
+    expect(hasTrend([70, null, 80, null, null, null, 90])).toBe(true);
+  });
+  it('ignores non-finite values and keeps zero as a real value', () => {
+    expect(hasTrend([NaN, Infinity, 5, 6, null])).toBe(false);
+    expect(hasTrend([0, 0, 0])).toBe(true);
+  });
+});
+
+describe('percentOrNone', () => {
+  it('never reports a percentage without a sample', () => {
+    expect(percentOrNone(0, 0)).toBeUndefined();
+    expect(percentOrNone(0, 12)).toBe('0%');
+    expect(percentOrNone(85, 40)).toBe('85%');
   });
 });
