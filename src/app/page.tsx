@@ -24,7 +24,8 @@ import '@/styles/v2.css';
 const PILLARS = [['hero.trust.systems', 'v2.pillar.1.d'], ['hero.trust.isolation', 'v2.pillar.2.d'], ['hero.trust.rtl', 'v2.pillar.3.d']];
 const PROBLEMS = ['ps.p1', 'ps.p2', 'ps.p3', 'ps.p4'];
 const ROLES = ['manager', 'teacher', 'staff', 'guardian'];
-const SECURITY: [string, boolean][] = [['sec2.perms', false], ['sec2.workspaces', false], ['sec2.access', false], ['sec2.audit', false], ['sec2.mfa', true], ['sec2.sso', true]];
+// ما هو متاح فعلًا فقط — لا شارات «لاحقًا» على الموقع العام (قرار المالك 17 أكتوبر)
+const SECURITY = ['sec2.perms', 'sec2.workspaces', 'sec2.access', 'sec2.audit'];
 
 export default async function HomePage() {
   const [{ t, locale }, settings, slides] = await Promise.all([getT(), getPlatformSettings(), getActiveHeroSlides()]);
@@ -201,8 +202,8 @@ export default async function HomePage() {
                 <h2 className="v2-h2">{t('sec.security.title')}</h2>
                 <p className="v2-lead">{t('sec.security.lead')}</p>
                 <ul className="v2-sec-list">
-                  {SECURITY.map(([k, soon]) => (
-                    <li key={k}><Icon name="check" size={16} />{t(k)}{soon && <span className="v2-soon">{t('badge.soon')}</span>}</li>
+                  {SECURITY.map((k) => (
+                    <li key={k}><Icon name="check" size={16} />{t(k)}</li>
                   ))}
                 </ul>
               </div>
