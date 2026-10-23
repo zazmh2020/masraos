@@ -124,7 +124,13 @@ export default function TopbarTools({ searchItems, messages, notifications, stor
       >
         <Icon name="search" size={20} />
       </button>
-      <div className={`tbt-search ${panel === 'search' && results.length ? 'is-open' : ''}${searchOpen ? ' is-expanded' : ''}`}>
+      <div className={`tbt-search ${panel === 'search' && results.length ? 'is-open' : ''}${searchOpen ? ' is-expanded' : ''}`}
+        onBlur={(e) => {
+          // Tab إلى عنصر خارج البحث الممتد: يُغلق كي لا يبقى التركيز على أدوات متوارية تحته
+          const to = e.relatedTarget as Node | null;
+          if (searchOpen && to && !e.currentTarget.contains(to)) setSearchOpen(false);
+        }}
+      >
         <Icon name="search" size={16} className="tbt-search-ic" />
         <input
           ref={inputRef}

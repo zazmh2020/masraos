@@ -1055,14 +1055,15 @@ a.org-module:hover {
   .org-app .org-table.att-table tr { padding: 12px 16px; border-block-end: 1px solid var(--c-line, var(--border-default)); }
   .org-app .org-table.att-table tbody tr:last-child { border-block-end: 0; }
   .org-app .org-table.att-table td { padding: 0; border: 0; text-align: start; }
-  .org-app .org-table.att-table .att-col-name { padding-block-end: 8px; font-size: 15px; }
-  .org-app .org-table.att-table .org-att-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .org-app .org-table.att-table .org-att-btn { min-block-size: 44px; padding-inline: 4px; font-size: 13px; line-height: 1.2; }
+  .org-app .org-table.att-table .att-col-name { padding-block-end: 8px; font-size: 0.9375rem; }
+  /* الأعمدة تتكيّف مع حجم الخط (em): 4 في صف عند الحجم العادي، وتنزل إلى 2 عند تكبير النص 200% فلا يُقصّ التسمية */
+  .org-app .org-table.att-table .org-att-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2em, 1fr)); gap: 8px; font-size: 0.8125rem; }
+  .org-app .org-table.att-table .org-att-btn { min-block-size: 44px; padding-inline: 4px; font-size: inherit; line-height: 1.2; }
 }
 /* 320px: الأزرار الأربعة تبقى في صفّ واحد (≈54px عرضًا × 44px ارتفاعًا) بدل 2×2 الأطول */
 @media (max-width: 359px) {
-  .org-app .org-table.att-table .org-att-choices { gap: 6px; }
-  .org-app .org-table.att-table .org-att-btn { padding-inline: 2px; font-size: 12.5px; }
+  .org-app .org-table.att-table .org-att-choices { gap: 6px; font-size: 0.78rem; }
+  .org-app .org-table.att-table .org-att-btn { padding-inline: 2px; }
 }
 
 /* حالات البرامج */
@@ -2656,7 +2657,7 @@ a.org-module:hover {
 
 /* Preserve every toolbar action on narrow phones without overlapping controls. */
 /* A1 — الشريط العلوي على الجوال صفٌّ واحد (كان صفّين ≈114px): القائمة ثم الأدوات ثم الحساب؛ كل الأدوات باقية.
-   البحث أيقونة تتمدّد فوق الصف عند الطلب. أهداف اللمس 44px (40px تحت 354px، و38px تحت 326px؛ كلها ≥24px). سهم القائمة في زر الحساب يُطوى تحت 400px
+   البحث أيقونة تتمدّد فوق الصف عند الطلب. أهداف اللمس 44px في كل العروض. سهم القائمة في زر الحساب يُطوى تحت 400px
    ليتّسع الصف في الصفحات الفرعية (فيها زر رجوع إضافي). الحساب يبقى زرًّا ظاهرًا بأفاتاره. */
 @media (max-width: 480px) {
   .org-app .org-topbar { --tb: 44px; flex-wrap: nowrap; gap: 4px; padding: 8px; top: 8px; }
@@ -2667,7 +2668,7 @@ a.org-module:hover {
   .org-app .tbt-slot, .org-app .tbt .lang-toggle { flex-shrink: 0; }
   .org-app .tbt-search-toggle { display: inline-grid; place-items: center; }
   .org-app .tbt-search:not(.is-expanded) { display: none; }
-  .org-app .tbt-search.is-expanded { position: absolute; inset: 8px; inline-size: auto; block-size: auto; margin: 0; padding-inline: 12px 0; z-index: 25; background: #fff; border-color: var(--c-p-30, var(--purple-300)); border-radius: 999px; }
+  .org-app .tbt-search.is-expanded { position: absolute; inset: 8px; inline-size: auto; block-size: auto; margin: 0; padding-inline: 12px 0; z-index: 25; background: var(--surface, #fff); border-color: var(--c-p-30, var(--purple-300)); border-radius: 999px; }
   .org-app .tbt-search.is-expanded input { flex: 1; inline-size: auto; min-inline-size: 0; min-block-size: 40px; }
   .org-app .tbt-search-close:focus-visible, .org-app .tbt-search.is-expanded:focus-within { outline: 2px solid var(--c-brand); outline-offset: -2px; }
   .org-app .tbt-search-close { display: inline-grid; place-items: center; flex: none; inline-size: var(--tb); block-size: var(--tb); border: 0; border-radius: 50%; background: transparent; color: var(--c-muted, var(--gray-500)); cursor: pointer; }
@@ -2678,11 +2679,17 @@ a.org-module:hover {
 @media (max-width: 365px) {
   .org-app .org-topbar, .org-app .org-topbar > .tbt { gap: 2px; }
 }
-@media (max-width: 353px) {
-  .org-app .org-topbar { --tb: 40px; }
+/* تحت 360px: مفتاح اللغة ينتقل إلى قائمة الحساب ليبقى كل هدف في الشريط 44px حتى 320px */
+.org-profile-lang { display: none; }
+/* مدخل المساعد في قائمة الحساب: للجوال/اللوحي فقط (على المكتب الزر العائم الكامل) وبهدف 44px */
+.org-profile-assistant { display: none; }
+@media (max-width: 860px) {
+  .org-app .org-profile-assistant { display: flex; min-block-size: 44px; inline-size: 100%; }
 }
-@media (max-width: 325px) {
-  .org-app .org-topbar { --tb: 38px; padding: 8px 6px; }
+@media (max-width: 359px) {
+  .org-app .org-topbar .tbt .lang-toggle { display: none; }
+  .org-app .org-profile-lang { display: flex; padding: 4px 8px; }
+  .org-app .org-profile-lang .lang-toggle { inline-size: 44px; block-size: 44px; }
 }
 /* زرّا البحث (تبديل/إغلاق) خاصّان بالجوال؛ يُخفيان في كل ما عداه (ومنه لوحة المالك) */
 .tbt-search-toggle, .tbt-search-close { display: none; }

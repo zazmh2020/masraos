@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LogoMark } from '@/components/Logo';
 import AppIcon from '@/components/Icon';
 import TopbarTools, { type SearchItem } from '@/components/TopbarTools';
+import LangToggle from '@/components/LangToggle';
 import WelcomeBack from '@/components/WelcomeBack';
 import PageTransition from '@/components/PageTransition';
 import OrgAssistantFab from '@/components/OrgAssistantFab';
@@ -223,6 +224,14 @@ export default function OrgShell({ children, org, user, nav, inbox, assistant, d
                     <span className="org-profile-name">{user.name}</span>
                     <span className="org-profile-role">{user.jobTitle || t(orgKey(`role.${user.role}`, org.type))}</span>
                   </div>
+                  {/* تحت 360px يخرج مفتاح اللغة من الشريط (لتبقى أهدافه 44px) ويظهر هنا */}
+                  <div className="org-profile-lang"><LangToggle /></div>
+                  {assistant?.show && (
+                    <button className="org-profile-link org-profile-assistant" onClick={() => { setProfileOpen(false); window.dispatchEvent(new Event('masra:assistant-open')); }}>
+                      <Icon name="assistant" />
+                      <span>{t('onav.assistant')}</span>
+                    </button>
+                  )}
                   <Link href={`${base}/settings`} className="org-profile-link" onClick={() => setProfileOpen(false)}>
                     <Icon name="profile" />
                     <span>{t('shell.profile')}</span>
