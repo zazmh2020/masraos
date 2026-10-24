@@ -75,7 +75,7 @@ export default async function OrgDashboard({
 
   // جهة مفعَّل فيها التعليم: الصفحة الرئيسية حول الطلاب والحلقات والحضور
   if (moduleEnabled(org.disabledModules, 'education') && canViewProjects(user)) {
-    return <EducationHome org={{ id: org.id, slug: org.slug, name: org.name, type: org.type }} user={{ name: user.name, role: user.role }} canManage={canManageUsers(user) || canViewProjects(user)} />;
+    return <EducationHome org={{ id: org.id, slug: org.slug, name: org.name, type: org.type }} user={{ name: user.name, role: user.role }} canManage={canManageUsers(user) || canViewProjects(user)} actor={user} />;
   }
 
   const { t, locale } = await getT();

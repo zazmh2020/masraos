@@ -140,6 +140,80 @@ export const getEducationOverview = cache(async (orgId: string) => {
   return { students, teachers, halaqaCount, halaqat: rows, today: total, hasAttendance: !!anyAttendance, attention: absent, recent, week, trend };
 });
 
+/* ---------------- لوحة المركز (التخطيط المعتمد من المالك) ---------------- */
+
+export type DeltaStat = { value: number; prev: number };
+export type MemoWeek = { start: Date; end: Date; newCount: number; reviewCount: number };
+export type LatestStudent = { id: string; name: string; halaqaName: string | null; teacherName: string | null; section: string | null; status: string; lastActivity: Date | null };
+
+/** كل أرقام اللوحة من السجلات الفعلية؛ المقارنات بين نافذتين متتاليتين بالطول نفسه (لا نسب مخترعة). */
+export const getHomeDashboard = cache(async (orgId: string) => {
+  const today = todayUtc();
+  const now = new Date();
+  const d30 = new Date(today.getTime() - 29 * DAY), d60 = new Date(today.getTime() - 59 * DAY);
+  const wk = new Date(today.getTime() - 6 * DAY), prevWk = new Date(today.getTime() - 13 * DAY);
+  const memoFrom = new Date(today.getTime() - (12 * 7 - 1) * DAY);
+  const w = { organizationId: orgId };
+  const [students, studentsPrev, teachers, teachersPrev, halaqat, halaqatPrev, attWeek, attPrevWeek, memoGroups, ratings, byHalaqa, memo30, memoPrev30, pages30, pagesPrev30, sessions30, sessionsPrev30, latest] = await Promise.all([
+    prisma.student.count({ where: { ...w, status: 'ACTIVE' } }),
+    prisma.student.count({ where: { ...w, status: 'ACTIVE', createdAt: { lt: d30 } } }),
+    prisma.teacher.count({ where: { ...w, isActive: true } }),
+    prisma.teacher.count({ where: { ...w, isActive: true, createdAt: { lt: d30 } } }),
+    prisma.halaqa.count({ where: w }),
+    prisma.halaqa.count({ where: { ...w, createdAt: { lt: d30 } } }),
+    prisma.attendanceRecord.groupBy({ by: ['status'], where: { ...w, date: { gte: wk } }, _count: { _all: true } }),
+    prisma.attendanceRecord.groupBy({ by: ['status'], where: { ...w, date: { gte: prevWk, lt: wk } }, _count: { _all: true } }),
+    prisma.memorizationEntry.groupBy({ by: ['date', 'kind'], where: { ...w, date: { gte: memoFrom } }, _count: { _all: true } }),
+    prisma.memorizationEntry.groupBy({ by: ['rating'], where: { ...w, date: { gte: d30 } }, _count: { _all: true } }),
+    prisma.halaqa.findMany({ where: w, orderBy: { name: 'asc' }, take: 6, select: { name: true, _count: { select: { students: { where: { status: 'ACTIVE' } } } } } }),
+    prisma.memorizationEntry.groupBy({ by: ['kind'], where: { ...w, date: { gte: d30 } }, _count: { _all: true } }),
+    prisma.memorizationEntry.groupBy({ by: ['kind'], where: { ...w, date: { gte: d60, lt: d30 } }, _count: { _all: true } }),
+    prisma.quranDailyRecord.aggregate({ where: { ...w, date: { gte: d30 } }, _sum: { pages: true } }),
+    prisma.quranDailyRecord.aggregate({ where: { ...w, date: { gte: d60, lt: d30 } }, _sum: { pages: true } }),
+    prisma.attendanceRecord.groupBy({ by: ['halaqaId', 'date'], where: { ...w, date: { gte: d30 } } }),
+    prisma.attendanceRecord.groupBy({ by: ['halaqaId', 'date'], where: { ...w, date: { gte: d60, lt: d30 } } }),
+    prisma.student.findMany({ where: w, orderBy: { createdAt: 'desc' }, take: 5, select: { id: true, name: true, section: true, status: true, halaqa: { select: { name: true, teacher: { select: { name: true } } } } } }),
+  ]);
+  const att = (g: { status: string; _count: { _all: number } }[]) => {
+    const n = (s: string) => g.filter((x) => x.status === s).reduce((a, x) => a + x._count._all, 0);
+    const present = n('PRESENT') + n('LATE'), excused = n('EXCUSED'), absent = n('ABSENT'), total = present + excused + absent;
+    return { present, excused, absent, total, rate: total ? Math.round((present / total) * 100) : null };
+  };
+  const weeks: MemoWeek[] = Array.from({ length: 12 }, (_, i) => ({ start: new Date(memoFrom.getTime() + i * 7 * DAY), end: new Date(memoFrom.getTime() + (i * 7 + 6) * DAY), newCount: 0, reviewCount: 0 }));
+  for (const g of memoGroups) {
+    const i = Math.floor((g.date.getTime() - memoFrom.getTime()) / (7 * DAY));
+    if (i < 0 || i > 11) continue;
+    if (g.kind === 'NEW') weeks[i].newCount += g._count._all; else weeks[i].reviewCount += g._count._all;
+  }
+  const kind = (g: { kind: string; _count: { _all: number } }[], k: string) => g.filter((x) => x.kind === k).reduce((a, x) => a + x._count._all, 0);
+  const ids = latest.map((s) => s.id);
+  const [lastMemo, lastAtt] = ids.length ? await Promise.all([
+    prisma.memorizationEntry.groupBy({ by: ['studentId'], where: { ...w, studentId: { in: ids } }, _max: { date: true } }),
+    prisma.attendanceRecord.groupBy({ by: ['studentId'], where: { ...w, studentId: { in: ids } }, _max: { date: true } }),
+  ]) : [[], []];
+  const last = (id: string) => {
+    const a = lastMemo.find((x) => x.studentId === id)?._max.date ?? null, b = lastAtt.find((x) => x.studentId === id)?._max.date ?? null;
+    return a && b ? (a > b ? a : b) : a ?? b;
+  };
+  void now;
+  return {
+    students: { value: students, prev: studentsPrev } as DeltaStat,
+    teachers: { value: teachers, prev: teachersPrev } as DeltaStat,
+    halaqat: { value: halaqat, prev: halaqatPrev } as DeltaStat,
+    attendance: { week: att(attWeek), prevWeek: att(attPrevWeek) },
+    memoWeeks: weeks,
+    ratings: { excellent: ratings.find((r) => r.rating === 'EXCELLENT')?._count._all ?? 0, good: ratings.find((r) => r.rating === 'GOOD')?._count._all ?? 0, repeat: ratings.find((r) => r.rating === 'NEEDS_REPEAT')?._count._all ?? 0 },
+    byHalaqa: byHalaqa.map((h) => ({ name: h.name, students: h._count.students })),
+    quick: {
+      reviews: { value: kind(memo30, 'REVIEW'), prev: kind(memoPrev30, 'REVIEW') } as DeltaStat,
+      news: { value: kind(memo30, 'NEW'), prev: kind(memoPrev30, 'NEW') } as DeltaStat,
+      pages: { value: pages30._sum.pages ?? 0, prev: pagesPrev30._sum.pages ?? 0 } as DeltaStat,
+      sessions: { value: sessions30.length, prev: sessionsPrev30.length } as DeltaStat,
+    },
+    latest: latest.map((s): LatestStudent => ({ id: s.id, name: s.name, halaqaName: s.halaqa?.name ?? null, teacherName: s.halaqa?.teacher?.name ?? null, section: s.section, status: s.status, lastActivity: last(s.id) })),
+  };
+});
+
 /* ---------------- المعلّم ---------------- */
 
 export const getTeacherOverview = cache(async (orgId: string, userId: string) => {

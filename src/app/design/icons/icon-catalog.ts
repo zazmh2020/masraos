@@ -18,6 +18,7 @@ export const ICON_GROUPS: { title: string; names: IconName[] }[] = [
 export const ICON_LABELS: Record<IconName, { ar: string; en: string }> = {
   home: { ar: 'الرئيسية', en: 'Home' },
   dashboard: { ar: 'لوحة التحكم', en: 'Dashboard' },
+  more: { ar: 'المزيد', en: 'More' },
   user: { ar: 'المستخدم', en: 'User' },
   profile: { ar: 'الملف الشخصي', en: 'Profile' },
   login: { ar: 'تسجيل الدخول', en: 'Sign in' },
