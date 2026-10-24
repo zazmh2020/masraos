@@ -12,7 +12,7 @@ import '@/styles/dash2.css';
 export const numFmt = new Intl.NumberFormat('en-US');
 
 /** مقياس: قيمة كبيرة + تسمية قصيرة + سياق. primary = المقياس المحوري الواحد في الشاشة. */
-export function DashboardMetric({ label, value, hint, primary, href, trend, chart, bar }: {
+export function DashboardMetric({ label, value, hint, primary, href, trend, chart, bar, className = '' }: {
   label: string; value: ReactNode; hint?: ReactNode; primary?: boolean; href?: string;
   /** شارة اتجاه (مثل «▲ 4%») بجانب القيمة. */
   trend?: { text: string; dir: 'up' | 'down' };
@@ -20,6 +20,7 @@ export function DashboardMetric({ label, value, hint, primary, href, trend, char
   chart?: ReactNode;
   /** شريط ملوّن أسفل المقياس الداعم (درجة من سلّم الهوية). */
   bar?: 1 | 2 | 3;
+  className?: string;
 }) {
   const body = (
     <>
@@ -34,7 +35,7 @@ export function DashboardMetric({ label, value, hint, primary, href, trend, char
       {bar && <span className={`d2-metric-bar b${bar}`} aria-hidden="true" />}
     </>
   );
-  const cls = `d2-metric ${primary ? 'is-primary' : ''}`;
+  const cls = `d2-metric ${primary ? 'is-primary' : ''} ${className}`;
   return href ? <Link href={href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 

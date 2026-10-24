@@ -24,6 +24,9 @@ export type ActivityRow = { name: string; text: string | null; pages: number | n
 export type AttendanceToday = { recorded: number; present: number };
 /** نسبة الحضور (0–100) لكل يوم من آخر 7 أيام؛ null = لا تسجيل في ذلك اليوم. */
 export type WeekPoint = { date: Date; rate: number | null };
+/** أسبوع في اتجاه الأداء: نافذة 7 أيام تنتهي في end. rate = null إن لم يُسجَّل حضور فيها. */
+export type TrendPoint = { start: Date; end: Date; rate: number | null; recorded: number; sessions: number };
+export const TREND_WEEKS = 8;
 
 /** تجميع حضور اليوم حسب الحلقة (حاضر + متأخر = حاضر). */
 function summarizeToday(groups: { halaqaId: string; status: string; _count: { _all: number } }[]) {
@@ -47,6 +50,26 @@ async function weekRates(orgId: string): Promise<WeekPoint[]> {
     for (const g of groups) if (g.date.getTime() === d.getTime()) { total += g._count._all; if (g.status === 'PRESENT' || g.status === 'LATE') present += g._count._all; }
     return { date: d, rate: total ? Math.round((present / total) * 100) : null };
   });
+}
+
+/** آخر 8 أسابيع (نوافذ 7 أيام متتالية تنتهي اليوم): نسبة الحضور وعدد جلسات التسميع — من السجلات الفعلية فقط. */
+async function trendWeeks(orgId: string): Promise<TrendPoint[]> {
+  const today = todayUtc();
+  const from = new Date(today.getTime() - (TREND_WEEKS * 7 - 1) * DAY);
+  const w = { organizationId: orgId, date: { gte: from } };
+  const [att, memo, daily] = await Promise.all([
+    prisma.attendanceRecord.groupBy({ by: ['date', 'status'], where: w, _count: { _all: true } }),
+    prisma.memorizationEntry.groupBy({ by: ['date'], where: w, _count: { _all: true } }),
+    prisma.quranDailyRecord.groupBy({ by: ['date'], where: w, _count: { _all: true } }),
+  ]);
+  const weekOf = (d: Date) => Math.floor((d.getTime() - from.getTime()) / (7 * DAY));
+  const pts: TrendPoint[] = Array.from({ length: TREND_WEEKS }, (_, i) => ({
+    start: new Date(from.getTime() + i * 7 * DAY), end: new Date(from.getTime() + (i * 7 + 6) * DAY), rate: null, recorded: 0, sessions: 0,
+  }));
+  const present = new Array(TREND_WEEKS).fill(0);
+  for (const g of att) { const i = weekOf(g.date); if (i < 0 || i >= TREND_WEEKS) continue; pts[i].recorded += g._count._all; if (g.status === 'PRESENT' || g.status === 'LATE') present[i] += g._count._all; }
+  for (const g of [...memo, ...daily]) { const i = weekOf(g.date); if (i >= 0 && i < TREND_WEEKS) pts[i].sessions += g._count._all; }
+  return pts.map((p, i) => ({ ...p, rate: p.recorded ? Math.round((present[i] / p.recorded) * 100) : null }));
 }
 
 async function absentees(orgId: string, halaqaIds: string[] | null, take: number): Promise<AttentionRow[]> {
@@ -94,7 +117,7 @@ async function recentActivity(orgId: string, studentIds: string[] | null, take: 
 export const getEducationOverview = cache(async (orgId: string) => {
   const today = todayUtc();
   const w = { organizationId: orgId };
-  const [students, teachers, halaqaCount, halaqat, todayGroups, anyAttendance, absent, recent, week] = await Promise.all([
+  const [students, teachers, halaqaCount, halaqat, todayGroups, anyAttendance, absent, recent, week, trend] = await Promise.all([
     prisma.student.count({ where: { ...w, status: 'ACTIVE' } }),
     prisma.teacher.count({ where: { ...w, isActive: true } }),
     prisma.halaqa.count({ where: w }),
@@ -107,13 +130,14 @@ export const getEducationOverview = cache(async (orgId: string) => {
     absentees(orgId, null, 5),
     recentActivity(orgId, null, 5),
     weekRates(orgId),
+    trendWeeks(orgId),
   ]);
   const { total, byHalaqa } = summarizeToday(todayGroups);
   const rows: HalaqaRow[] = halaqat.map((h) => ({
     id: h.id, name: h.name, schedule: h.schedule, teacherName: h.teacher?.name ?? null,
     students: h._count.students, recorded: byHalaqa.get(h.id) ?? 0,
   }));
-  return { students, teachers, halaqaCount, halaqat: rows, today: total, hasAttendance: !!anyAttendance, attention: absent, recent, week };
+  return { students, teachers, halaqaCount, halaqat: rows, today: total, hasAttendance: !!anyAttendance, attention: absent, recent, week, trend };
 });
 
 /* ---------------- المعلّم ---------------- */
