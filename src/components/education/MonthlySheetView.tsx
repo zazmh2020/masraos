@@ -76,6 +76,9 @@ export default function MonthlySheetView({
   const [sending, setSending] = useState<'month' | 'day' | null>(null);
   const [sendMsg, setSendMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [preview, setPreview] = useState(false);
+  // نموذج فارغ: كل أيام الشهر بخلايا خالية للتعبئة باليد، بلا بيانات الطالب ولا مجاميع
+  const [blank, setBlank] = useState(false);
+  const openPreview = (asBlank: boolean) => { setBlank(asBlank); setPreview(true); };
 
   async function sendReport(scope: 'month' | 'day') {
     if (sending) return;
@@ -191,7 +194,7 @@ export default function MonthlySheetView({
   };
   const num = (dateStr: string, field: string) => data[dateStr]?.[field] || '';
   // الأيام التي فيها نشاط فعلي (لعرضها في التقرير)
-  const docRows = rows.filter((r) => {
+  const docRows = blank ? rows : rows.filter((r) => {
     const d = data[r.dateStr];
     if (!d) return false;
     return !!(d.newFrom || d.reviewFrom || d.last5From || d.pages || d.errors || d.alerts ||
@@ -293,8 +296,11 @@ export default function MonthlySheetView({
         <div><strong>{studentName}</strong>{halaqaName && <span> — {halaqaName}</span>}</div>
         {selectedId && (
           <div className="qm-send">
-            <button className="org-btn org-btn-outline" onClick={() => setPreview(true)}>
+            <button className="org-btn org-btn-outline" onClick={() => openPreview(false)}>
               {t('qm.exportPdf')}
+            </button>
+            <button className="org-btn org-btn-outline" onClick={() => openPreview(true)}>
+              {t('qm.exportBlank')}
             </button>
             {canManage && (
               <>
@@ -467,14 +473,14 @@ export default function MonthlySheetView({
       {preview && typeof document !== 'undefined' && createPortal(
         <div className="qm-preview" role="dialog" aria-modal="true">
           <div className="qm-preview-bar">
-            <span className="qm-preview-name">{t('qm.title')} — {studentName}</span>
+            <span className="qm-preview-name">{t('qm.title')} — {blank ? t('qm.blankName') : studentName}</span>
             <div className="qm-preview-actions">
               <button className="org-btn org-btn-primary" onClick={() => window.print()}>{t('qm.exportPdf')}</button>
               <button className="org-btn org-btn-outline" onClick={() => setPreview(false)}>{t('qm.close')}</button>
             </div>
           </div>
           <div className="qm-preview-scroll">
-            <article className="qm-doc" lang="en">
+            <article className={`qm-doc${blank ? ' qm-doc-blank' : ''}`} lang="en">
               <header className="qm-doc-head">
                 {orgLogo && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -483,14 +489,16 @@ export default function MonthlySheetView({
                 <div className="qm-doc-org">{orgName}</div>
                 <h1 className="qm-doc-title">{t('qm.title')}</h1>
                 <div className="qm-doc-sub">
-                  {studentName}{halaqaName ? ` — ${halaqaName}` : ''} · {monthLabel} {year}
+                  {blank ? t('qm.blankStudent') : <>{studentName}{halaqaName ? ` — ${halaqaName}` : ''}</>} · {monthLabel} {year}
                 </div>
               </header>
-              <div className="qm-doc-summary">
-                <span>{t('qm.sumPages', { n: totalPages })}</span>
-                <span>{t('qm.sumScore', { n: totalScore })}</span>
-                <span>{t('qm.sumAttendance', { n: attendancePct })}</span>
-              </div>
+              {!blank && (
+                <div className="qm-doc-summary">
+                  <span>{t('qm.sumPages', { n: totalPages })}</span>
+                  <span>{t('qm.sumScore', { n: totalScore })}</span>
+                  <span>{t('qm.sumAttendance', { n: attendancePct })}</span>
+                </div>
+              )}
               {docRows.length === 0 ? (
                 <p className="qm-doc-empty">{t('qm.noData')}</p>
               ) : (
@@ -517,22 +525,22 @@ export default function MonthlySheetView({
                   </thead>
                   <tbody>
                     {docRows.map((r) => (
-                      <tr key={r.dateStr} className={data[r.dateStr]?.attendance === 'ABSENT' ? 'qm-absent' : ''}>
+                      <tr key={r.dateStr} className={!blank && data[r.dateStr]?.attendance === 'ABSENT' ? 'qm-absent' : ''}>
                         <td>{r.day}</td>
                         <td>{wdFmt.format(new Date(`${r.dateStr}T00:00:00Z`))}</td>
-                        <td>{surahLabel(r.dateStr)}</td>
-                        <td>{segLabelFor(MAJOR_SEGMENTS, r.dateStr, 'reviewFrom', 'reviewTo')}</td>
-                        <td>{segLabelFor(MINOR_SEGMENTS, r.dateStr, 'last5From', 'last5To')}</td>
-                        <td>{num(r.dateStr, 'pages')}</td>
-                        <td>{num(r.dateStr, 'errors')}</td>
-                        <td>{num(r.dateStr, 'alerts')}</td>
-                        <td>{num(r.dateStr, 'listener')}</td>
-                        <td>{num(r.dateStr, 'lessonScore')}</td>
-                        <td>{num(r.dateStr, 'reviewScore')}</td>
-                        <td>{num(r.dateStr, 'minorScore')}</td>
-                        <td>{conductOtherLabel(r.dateStr)}</td>
-                        <td className="qm-total">{total(r.dateStr) || ''}</td>
-                        <td className="qm-doc-notes">{num(r.dateStr, 'notes')}</td>
+                        <td>{blank ? '' : surahLabel(r.dateStr)}</td>
+                        <td>{blank ? '' : segLabelFor(MAJOR_SEGMENTS, r.dateStr, 'reviewFrom', 'reviewTo')}</td>
+                        <td>{blank ? '' : segLabelFor(MINOR_SEGMENTS, r.dateStr, 'last5From', 'last5To')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'pages')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'errors')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'alerts')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'listener')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'lessonScore')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'reviewScore')}</td>
+                        <td>{blank ? '' : num(r.dateStr, 'minorScore')}</td>
+                        <td>{blank ? '' : conductOtherLabel(r.dateStr)}</td>
+                        <td className="qm-total">{blank ? '' : total(r.dateStr) || ''}</td>
+                        <td className="qm-doc-notes">{blank ? '' : num(r.dateStr, 'notes')}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -546,20 +554,20 @@ export default function MonthlySheetView({
                   {SUMMARY_ROWS.map((r) => (
                     <tr key={r.key}>
                       <td className="qm-doc-me-label">{labels[r.key].ar} / {labels[r.key].en}</td>
-                      <td>{r.value}</td>
+                      <td>{blank ? '' : r.value}</td>
                     </tr>
                   ))}
                   <tr>
                     <td className="qm-doc-me-label">{labels.pageNumber.ar} / {labels.pageNumber.en}</td>
-                    <td>{pageNum || '—'}</td>
+                    <td>{blank ? '' : pageNum || '—'}</td>
                   </tr>
                   <tr className="qm-doc-me-foot">
                     <td className="qm-doc-me-label">{labels.generalScore.ar} / {labels.generalScore.en}</td>
-                    <td>{locale === 'en' ? generalScore.en : generalScore.ar}</td>
+                    <td>{blank ? '' : locale === 'en' ? generalScore.en : generalScore.ar}</td>
                   </tr>
                   <tr className="qm-doc-me-foot">
                     <td className="qm-doc-me-label">{labels.percentage.ar} / {labels.percentage.en}</td>
-                    <td>{monthSummary.percentage}%</td>
+                    <td>{blank ? '' : `${monthSummary.percentage}%`}</td>
                   </tr>
                 </tbody>
               </table>

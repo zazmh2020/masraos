@@ -1456,6 +1456,8 @@ a.org-module:hover {
 .qm-doc-combined th:nth-child(14) { width: 4.5%; }
 .qm-doc-combined th:nth-child(15) { width: 11%; }
 .qm-doc-empty { text-align: center; color: var(--text-secondary); padding: 2rem 0; }
+.qm-doc-blank .qm-doc-combined tbody td { block-size: 24px; }
+.qm-doc-blank .qm-doc-me td { block-size: 26px; }
 .qm-doc-foot { margin-top: 12px; text-align: end; color: var(--text-secondary); font-size: 0.76rem; }
 
 @media print {
