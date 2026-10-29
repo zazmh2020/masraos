@@ -97,3 +97,46 @@ export function Bars({ items, highlight }: { items: { label: string; v: number }
     </ol>
   );
 }
+
+/** خطوط نسب (0–100%) لعدة سلاسل عبر الأشهر؛ القيمة null تقطع الخط بدل اختراع قيمة. */
+export function PercentLines({ points, series, title }: {
+  points: { label: string; short: string; values: (number | null)[] }[];
+  series: { name: string; cls: string }[];
+  title: string;
+}) {
+  const n = points.length;
+  const x = (i: number) => ((i + 0.5) / n) * 100;
+  const segs = (k: number) => {
+    const out: string[][] = []; let cur: string[] = [];
+    points.forEach((p, i) => { const v = p.values[k]; if (v === null) { if (cur.length) out.push(cur); cur = []; } else cur.push(`${x(i).toFixed(2)},${(100 - v).toFixed(2)}`); });
+    if (cur.length) out.push(cur);
+    return out;
+  };
+  return (
+    <div className="hx-area">
+      <div className="hx-legend" aria-hidden="true">{series.map((s) => <span key={s.name}><i className={s.cls} />{s.name}</span>)}</div>
+      <div className="hx-plot">
+        <div className="hx-y" aria-hidden="true">{[100, 75, 50, 25, 0].map((v) => <span key={v} style={{ insetBlockStart: `${100 - v}%` }}>{v}</span>)}</div>
+        <div className="hx-canvas">
+          <svg className="hx-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {[0, 25, 50, 75, 100].map((g) => <line key={g} x1="0" x2="100" y1={g} y2={g} className="hx-grid" vectorEffect="non-scaling-stroke" />)}
+            {series.map((s, k) => segs(k).map((sg, j) => sg.length > 1 && <polyline key={`${k}-${j}`} points={sg.join(' ')} className={`hx-ln ${s.cls}`} vectorEffect="non-scaling-stroke" />))}
+          </svg>
+          <ol className="hx-cols">
+            {points.map((p, i) => (
+              <li key={i} className={`hx-col${i < n / 2 ? ' h-start' : ' h-end'}`} style={{ '--i': i, '--r': n - 1 - i } as CSSProperties}>
+                {series.map((s, k) => p.values[k] === null ? null : <span key={k} className={`hx-dot ${s.cls}`} style={{ insetBlockEnd: `${p.values[k]}%` }} aria-hidden="true" />)}
+                <button type="button" className="hx-hit" aria-label={`${p.label}: ${series.map((s, k) => `${s.name} ${p.values[k] === null ? '—' : `${p.values[k]}%`}`).join('، ')}`} />
+                <span className="hx-tip" role="tooltip"><b>{p.label}</b>{series.map((s, k) => <span key={k}><i className={s.cls} />{s.name}: <bdi className="num">{p.values[k] === null ? '—' : `${p.values[k]}%`}</bdi></span>)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <span aria-hidden="true" />
+        <ol className="hx-x" aria-hidden="true">{points.map((p, i) => <li key={i}>{p.short}</li>)}</ol>
+      </div>
+      <div className="sr-only"><table><caption>{title}</caption><thead><tr><th scope="col">—</th>{series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
+        <tbody>{points.map((p, i) => <tr key={i}><th scope="row">{p.label}</th>{p.values.map((v, k) => <td key={k}>{v === null ? '—' : `${v}%`}</td>)}</tr>)}</tbody></table></div>
+    </div>
+  );
+}

@@ -176,12 +176,11 @@ export default function OrgShell({ children, org, user, nav, inbox, assistant, d
           )}
         </nav>
         {org.type === 'MOSQUE' && (
-          <Link href={`${base}/education/statistics`} className="org-side-art" onClick={() => setOpen(false)}>
+          <figure className="org-side-art">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/art/side-mosque.png" alt="" width={180} height={170} loading="lazy" />
-            <b>{t('shell.art.title')}</b>
-            <span className="org-side-art-go" aria-hidden="true"><AppIcon name="back" size={18} /></span>
-          </Link>
+            <img src="/art/side-quran.png" alt="" width={230} height={230} loading="lazy" />
+            <figcaption><q>{t('shell.art.hadith')}</q><small>{t('shell.art.source')}</small></figcaption>
+          </figure>
         )}
       </aside>
 

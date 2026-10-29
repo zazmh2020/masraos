@@ -195,8 +195,46 @@ export const getHomeDashboard = cache(async (orgId: string) => {
     const a = lastMemo.find((x) => x.studentId === id)?._max.date ?? null, b = lastAtt.find((x) => x.studentId === id)?._max.date ?? null;
     return a && b ? (a > b ? a : b) : a ?? b;
   };
-  void now;
+  // ---- إضافات التخطيط المعتمد (28 أكتوبر 2026) ----
+  const monthStart = (k: number) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - k, 1));
+  const m6 = monthStart(5);
+  const [att30, attPrev30, attMonthly, memoMonthly, assessMonthly, reciters30, periods, events, tasks, recentMemo, recentStudents, recentSessions] = await Promise.all([
+    prisma.attendanceRecord.groupBy({ by: ['status'], where: { ...w, date: { gte: d30 } }, _count: { _all: true } }),
+    prisma.attendanceRecord.groupBy({ by: ['status'], where: { ...w, date: { gte: d60, lt: d30 } }, _count: { _all: true } }),
+    prisma.attendanceRecord.groupBy({ by: ['date', 'status'], where: { ...w, date: { gte: m6 } }, _count: { _all: true } }),
+    prisma.memorizationEntry.groupBy({ by: ['date', 'studentId'], where: { ...w, date: { gte: m6 } } }),
+    prisma.assessment.findMany({ where: { ...w, date: { gte: m6 }, score: { not: null } }, select: { date: true, score: true, maxScore: true } }),
+    prisma.memorizationEntry.groupBy({ by: ['studentId'], where: { ...w, date: { gte: d30 } } }),
+    prisma.halaqa.groupBy({ by: ['period'], where: w, _count: { _all: true } }),
+    prisma.event.findMany({ where: { ...w, startAt: { gte: now } }, orderBy: { startAt: 'asc' }, take: 4, select: { id: true, title: true, location: true, startAt: true } }),
+    prisma.task.findMany({ where: { ...w, dueDate: { gte: today }, status: { not: 'DONE' } }, orderBy: { dueDate: 'asc' }, take: 4, select: { id: true, title: true, dueDate: true, priority: true } }),
+    prisma.memorizationEntry.findMany({ where: w, orderBy: { date: 'desc' }, take: 4, select: { id: true, date: true, content: true, kind: true, student: { select: { name: true, halaqa: { select: { name: true } } } } } }),
+    prisma.student.findMany({ where: w, orderBy: { createdAt: 'desc' }, take: 2, select: { id: true, name: true, createdAt: true, halaqa: { select: { name: true } } } }),
+    prisma.attendanceRecord.groupBy({ by: ['halaqaId', 'date'], where: { ...w, date: { gte: wk } }, _max: { createdAt: true }, orderBy: { _max: { createdAt: 'desc' } }, take: 2 }),
+  ]);
+  const months = Array.from({ length: 6 }, (_, i) => monthStart(5 - i));
+  const mi = (d: Date) => months.findIndex((m, i) => d >= m && (i === 5 || d < months[i + 1]));
+  const mAtt = months.map(() => ({ p: 0, t: 0 })); for (const g of attMonthly) { const i = mi(g.date); if (i < 0) continue; mAtt[i].t += g._count._all; if (g.status === 'PRESENT' || g.status === 'LATE') mAtt[i].p += g._count._all; }
+  const mRec = months.map(() => new Set<string>()); for (const g of memoMonthly) { const i = mi(g.date); if (i >= 0) mRec[i].add(g.studentId); }
+  const mAs = months.map(() => ({ s: 0, n: 0 })); for (const a of assessMonthly) { const i = mi(a.date); if (i < 0 || !a.maxScore) continue; mAs[i].s += (a.score! / a.maxScore) * 100; mAs[i].n++; }
+  const halaqaIds = [...new Set(recentSessions.map((s) => s.halaqaId))];
+  const sessHalaqat = halaqaIds.length ? await prisma.halaqa.findMany({ where: { ...w, id: { in: halaqaIds } }, select: { id: true, name: true, teacher: { select: { name: true } } } }) : [];
+  const per = (p: string | null) => periods.filter((x) => x.period === p).reduce((a, x) => a + x._count._all, 0);
+  const activity = [
+    ...recentMemo.map((m) => ({ id: `m-${m.id}`, kind: 'memo' as const, title: m.student.name, detail: m.content, sub: m.student.halaqa?.name ?? null, at: m.date, memoKind: m.kind })),
+    ...recentStudents.map((s) => ({ id: `s-${s.id}`, kind: 'student' as const, title: s.name, detail: null, sub: s.halaqa?.name ?? null, at: s.createdAt, memoKind: null })),
+    ...recentSessions.map((s) => { const h = sessHalaqat.find((x) => x.id === s.halaqaId); return { id: `a-${s.halaqaId}-${s.date.toISOString()}`, kind: 'attendance' as const, title: h?.name ?? '—', detail: null, sub: h?.teacher?.name ?? null, at: s._max.createdAt ?? s.date, memoKind: null }; }),
+  ].sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 4);
+  const reminders = [
+    ...events.map((e) => ({ id: `e-${e.id}`, kind: 'event' as const, title: e.title, sub: e.location, at: e.startAt })),
+    ...tasks.map((t) => ({ id: `t-${t.id}`, kind: 'task' as const, title: t.title, sub: null as string | null, at: t.dueDate! })),
+  ].sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, 4);
   return {
+    attendance30: { now: att(att30), prev: att(attPrev30) },
+    monthly: months.map((m, i) => ({ month: m, attendance: mAtt[i].t ? Math.round((mAtt[i].p / mAtt[i].t) * 100) : null, recitation: students ? Math.round((mRec[i].size / students) * 100) : null, tests: mAs[i].n ? Math.round(mAs[i].s / mAs[i].n) : null })),
+    recitation30: { reciters: reciters30.length, active: students },
+    halaqatByPeriod: { morning: per('MORNING'), evening: per('EVENING1') + per('EVENING2'), none: per(null) },
+    reminders, activity,
     students: { value: students, prev: studentsPrev } as DeltaStat,
     teachers: { value: teachers, prev: teachersPrev } as DeltaStat,
     halaqat: { value: halaqat, prev: halaqatPrev } as DeltaStat,

@@ -421,13 +421,13 @@ body:has(.org-app) { background: #fff; }
 .org-app .org-side-brand .org-brand-logo { color: var(--c-brand); flex: none; }
 .org-app .org-side-brand-img { inline-size: 44px; block-size: 44px; object-fit: contain; flex: none; }
 .org-app .org-side-brand-name { font-weight: var(--fw-bold); font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
-.org-app .org-side-art { position: relative; margin-block-start: auto; display: grid; gap: 10px; padding: 0 16px 16px; border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--c-ink); background: linear-gradient(180deg, var(--c-p-10), var(--c-p-3)); }
+.org-app .org-side-art { position: relative; margin: auto 0 0; display: grid; gap: 8px; padding: 0 0 16px; border-radius: 20px; overflow: hidden; color: var(--sb-fg, var(--c-ink)); background: color-mix(in srgb, var(--c-brand) 70%, black); text-align: center; }
 .org-app .org-nav + .org-side-art { margin-block-start: 24px; }
-.org-app .org-side-art img { inline-size: calc(100% + 32px); margin-inline: -16px; block-size: auto; display: block; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
-.org-app .org-side-art b { font-size: 16px; font-weight: var(--fw-bold); line-height: 1.5; }
-.org-app .org-side-art-go { inline-size: 40px; block-size: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c-brand); color: var(--on-brand, #fff); }
-[dir='ltr'] .org-app .org-side-art-go { transform: scaleX(-1); }
-.org-app .org-side-art:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; }
+.org-app .org-side-art img { inline-size: 100%; block-size: auto; display: block; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+.org-app .org-side-art figcaption { display: grid; gap: 4px; padding-inline: 12px; }
+.org-app .org-side-art q { quotes: '«' '»'; font-size: 14px; font-weight: var(--fw-bold); line-height: 1.7; }
+.org-app .org-side-art small { font-size: 12px; opacity: .8; }
+.org-app[data-sidebar='white'] .org-side-art { background: linear-gradient(180deg, var(--c-p-10), var(--c-p-3)); color: var(--c-ink); }
 .org-app.is-collapsed :is(.org-side-brand-name, .org-side-art) { display: none; }
 .org-app:is([data-sidebar='brand'], [data-sidebar='deep']) .org-side-brand { color: var(--sb-fg); }
 .org-app:is([data-sidebar='brand'], [data-sidebar='deep']) .org-side-brand .org-brand-logo { color: var(--sb-fg); }

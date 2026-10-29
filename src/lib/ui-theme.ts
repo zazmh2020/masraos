@@ -17,10 +17,9 @@ export type UiTheme = {
   buttons: (typeof BUTTON_STYLES)[number];
 };
 
-/** الافتراضي لكل الجهات: شريط جانبي أبيض (تخطيط المالك المعتمد 24 أكتوبر 2026)، أيقونات ثنائية اللون، مربعات فاتحة، أزرار كبسولية.
- *  الجهات التي اختارت لون الهوية أو الداكن صراحةً تحتفظ باختيارها. */
+/** الافتراضي لكل الجهات: شريط جانبي بلون الهوية، أيقونات ثنائية اللون، مربعات فاتحة، أزرار كبسولية. */
 export const DEFAULT_UI_THEME: UiTheme = {
-  sidebar: 'white',
+  sidebar: 'brand',
   icons: 'duo',
   shape: 'soft',
   shapeForm: 'square',
