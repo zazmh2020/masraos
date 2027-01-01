@@ -416,24 +416,6 @@ body:has(.org-app) { background: var(--surface-card); }
    هذا للتجربة فقط؛ المنع الفعلي لكل تعديل في الخادم (src/proxy.ts → DEMO_READONLY). */
 .org-app[data-demo='true'] :is(.org-btn-danger, .ann-del, [data-demo-hide]) { display: none !important; }
 
-/* ---------- الإطار (التخطيط المعتمد 24 أكتوبر 2026): هوية الجهة أعلى الشريط، وبطاقة الرسالة أسفله ---------- */
-.org-app .org-side-brand { display: flex; align-items: center; gap: 12px; padding: 4px 12px 20px; text-decoration: none; color: var(--c-ink); }
-.org-app .org-side-brand .org-brand-logo { color: var(--c-brand); flex: none; }
-.org-app .org-side-brand-img { inline-size: 44px; block-size: 44px; object-fit: contain; flex: none; }
-.org-app .org-side-brand-name { font-weight: var(--fw-bold); font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
-.org-app .org-side-art { position: relative; margin: auto 0 0; display: grid; gap: 8px; padding: 0 0 16px; border-radius: 20px; overflow: hidden; color: var(--sb-fg, var(--c-ink)); background: color-mix(in srgb, var(--c-brand) 70%, var(--masra-ink)); text-align: center; }
-.org-app .org-nav + .org-side-art { margin-block-start: 24px; }
-.org-app .org-side-art img { inline-size: 100%; block-size: auto; display: block; -webkit-mask-image: linear-gradient(180deg, var(--masra-ink) 78%, transparent); mask-image: linear-gradient(180deg, var(--masra-ink) 78%, transparent); }
-.org-app .org-side-art figcaption { display: grid; gap: 4px; padding-inline: 12px; }
-.org-app .org-side-art q { quotes: '«' '»'; font-size: 14px; font-weight: var(--fw-bold); line-height: 1.7; }
-.org-app .org-side-art small { font-size: 12px; opacity: .8; }
-.org-app[data-sidebar='white'] .org-side-art { background: var(--state-selected-bg); color: var(--c-ink); }
-.org-app.is-collapsed :is(.org-side-brand-name, .org-side-art) { display: none; }
-.org-app:is([data-sidebar='brand'], [data-sidebar='deep']) .org-side-brand { color: var(--sb-fg); }
-.org-app:is([data-sidebar='brand'], [data-sidebar='deep']) .org-side-brand .org-brand-logo { color: var(--sb-fg); }
-@media (min-width: 861px) { .org-app .org-topbar-brand { display: none; } }
-@media (max-width: 860px) { .org-app .org-side-art { display: none; } }
-
 /* الدليل الشهري على الجوال: بطاقة يوم واحد بحقول 48px بدل الجدول العريض (الجدول يبقى عبر «عرض الشهر كاملًا») */
 .org-app .qm-day, .org-app .qm-viewtoggle { display: none; }
 @media (max-width: 860px) {

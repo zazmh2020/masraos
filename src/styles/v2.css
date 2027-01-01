@@ -121,15 +121,31 @@
 }
 .v2-nav-links a:hover { color: var(--white); background: color-mix(in srgb, var(--white) 8%, transparent); }
 .v2-nav-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+/* سطح المكتب: ثلاثة أعمدة متوازنة — الشعار في البداية، الروابط في منتصف الرأس، الإجراءات في النهاية */
+@media (min-width: 1081px) {
+  .v2-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  .v2-nav > .v2-brand { justify-self: start; }
+  .v2-nav-links { gap: 8px; margin-inline-start: 0; }
+  .v2-nav-actions { justify-self: end; margin-inline-start: 0; }
+}
 :is(.v2-nav-actions, .v2-drawer-pref) :is(.lang-toggle, .cur-toggle) {
   inline-size: 40px; block-size: 40px; color: var(--white); border-color: transparent; background: color-mix(in srgb, var(--white) 8%, transparent);
 }
+.v2-drawer-pref :is(.lang-toggle, .cur-toggle) { inline-size: 44px; block-size: 44px; } /* مساحة لمس ≥ 44px */
 :is(.v2-nav-actions, .v2-drawer-pref) :is(.lang-toggle, .cur-toggle):hover { color: var(--white); background: color-mix(in srgb, var(--white) 16%, transparent); border-color: transparent; }
 .v2-menu-btn, .v2-icon-btn {
   display: none; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%;
   border: 0; background: color-mix(in srgb, var(--white) 8%, transparent); color: var(--white); cursor: pointer;
 }
 .v2-icon-btn { display: inline-grid; }
+/* أيقونة الدخول المختصرة — للجوال فقط (على الأعرض يظهر زر «تسجيل الدخول» النصي) */
+.v2-login-icon {
+  display: none; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 8%, transparent); color: var(--white); text-decoration: none;
+  transition: background var(--dur) var(--ease);
+}
+:is(.v2-menu-btn, .v2-login-icon):hover { background: color-mix(in srgb, var(--white) 16%, transparent); }
+:is(.v2-menu-btn, .v2-login-icon, .v2-icon-btn):focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 
 .v2-drawer {
   margin: 0; padding: 0; border: 0; inset-block: 0; inset-inline-start: 0; inset-inline-end: auto;
@@ -413,14 +429,15 @@
   .v2-nav-actions .v2-btn-onDeep { display: none; }
   .v2-nav { gap: 12px; }
   /* الجوال: الشعار في منتصف الشاشة، زر القائمة في بداية السطر (يمين بالعربية، يسار بالإنجليزية)
-     واللغة في الجهة المقابلة، والعملة داخل القائمة الجانبية التي تنفتح من جهة زرها */
+     وأيقونة الدخول في الجهة المقابلة، واللغة والعملة داخل القائمة الجانبية التي تنفتح من جهة زرها */
   .v2-nav { position: relative; }
   .v2-nav > .v2-brand {
     position: absolute; inset: 0; z-index: 1; margin: auto; inline-size: fit-content; block-size: fit-content;
   }
   .v2-nav-actions { flex: 1; justify-content: space-between; margin-inline-start: 0; }
-  .v2-nav-actions .v2-menu-btn { order: -1; }
-  .v2-nav-actions .cur-toggle { display: none; }
+  .v2-nav-actions .v2-menu-btn { order: -1; inline-size: 44px; block-size: 44px; }
+  .v2-nav-actions :is(.cur-toggle, .lang-toggle) { display: none; }
+  .v2-nav-actions .v2-login-icon { display: inline-grid; }
   .v2-drawer-prefs { display: flex; }
   .v2-cta { padding-block: 72px; }
 }

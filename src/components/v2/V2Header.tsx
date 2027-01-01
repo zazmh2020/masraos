@@ -64,9 +64,13 @@ export default function V2Header({ announcement = null, solid = false, spacer = 
           <div className="v2-nav-actions">
             <CurrencyToggle /><LangToggle />
             <Link href="/login" className="v2-btn v2-btn-onDeep">{t('nav.login')}</Link>
-            <button ref={trigger} type="button" className="v2-menu-btn" aria-label={t('nav.menu')} aria-expanded={open} aria-controls="v2-menu"
+            {/* الجوال: دخول بضغطة واحدة — يوجّه المسجّل أصلًا إلى وجهته حسب جلسته (/api/auth/entry) */}
+            <a href="/api/auth/entry" className="v2-login-icon" aria-label={t('nav.login')} title={t('nav.login')}>
+              <Icon name="login" size={20} />
+            </a>
+            <button ref={trigger} type="button" className="v2-menu-btn" aria-label={t('nav.openMenu')} aria-expanded={open} aria-controls="v2-menu"
               onClick={() => { drawer.current?.showModal(); setOpen(true); }}>
-              <Icon name="menu" size={22} />
+              <Icon name="menu" size={20} />
             </button>
           </div>
         </nav>
@@ -79,8 +83,9 @@ export default function V2Header({ announcement = null, solid = false, spacer = 
               <button type="button" className="v2-icon-btn" onClick={close} aria-label={t('nav.closeMenu')}><Icon name="close" size={20} /></button>
             </div>
             {LINKS.map(([href, key]) => <a key={key} href={href} onClick={close}>{t(key)}</a>)}
-            {/* على الجوال تنتقل العملة من الشريط العلوي إلى القائمة الجانبية (اللغة تبقى في الجهة المقابلة لزر القائمة) */}
+            {/* على الجوال تنتقل اللغة والعملة من الشريط العلوي إلى القائمة الجانبية (مكان اللغة في الشريط أيقونة الدخول) */}
             <div className="v2-drawer-prefs">
+              <div className="v2-drawer-pref"><span>{t('oset.language')}</span><LangToggle /></div>
               <div className="v2-drawer-pref"><span>{t('plan.currencyLabel')}</span><CurrencyToggle /></div>
             </div>
             <Link href="/login" className="v2-btn v2-btn-primary" onClick={close}>{t('nav.login')}</Link>

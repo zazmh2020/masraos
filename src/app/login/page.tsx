@@ -60,19 +60,15 @@ export default function LoginPage() {
 
         <label className="lg-field">
           <span className="lg-label">{t('login.email')}</span>
-          <span className="lg-input-wrap has-icon">
-          <Icon name="user" size={20} className="lg-field-ic" />
           <input
             type="email" autoComplete="email" placeholder="name@example.com"
             value={email} onChange={(e) => setEmail(e.target.value)}
           />
-          </span>
         </label>
 
         <label className="lg-field">
           <span className="lg-label">{t('login.password')}</span>
-          <span className="lg-input-wrap has-icon">
-            <Icon name="lock" size={20} className="lg-field-ic" />
+          <span className="lg-input-wrap">
             <input
               type={showPw ? 'text' : 'password'} autoComplete="current-password" placeholder="••••••••"
               value={password} onChange={(e) => setPassword(e.target.value)}
@@ -83,17 +79,16 @@ export default function LoginPage() {
           </span>
         </label>
 
-        <div className="lg-row">
-          <label className="lg-remember">
-            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-            {t('login.remember')}
-          </label>
-          <Link href="/forgot-password" className="lg-forgot">{t('login.forgot')}</Link>
-        </div>
+        <Link href="/forgot-password" className="lg-forgot">{t('login.forgot')}</Link>
+
+        <label className="lg-remember">
+          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+          {t('login.remember')}
+        </label>
 
         <button className="lg-submit" type="submit" disabled={busy}>
-          {!busy && <Icon name="login" size={20} />}
           {busy ? t('login.submitting') : t('login.submit')}
+          {!busy && <span className="au-arrow" aria-hidden="true">←</span>}
         </button>
       </form>
 

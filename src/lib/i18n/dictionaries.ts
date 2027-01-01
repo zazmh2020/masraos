@@ -10,6 +10,7 @@ type Dict = Record<string, string>;
 
 const ar: Dict = {
   'nav.closeMenu': 'إغلاق القائمة',
+  'nav.openMenu': 'فتح القائمة',
   'contact.preview': 'نسخة تجريبية',
   'contact.title': 'خطوتك التالية مع مَسرى',
   'contact.lead': 'يمكنك الآن إنشاء حساب مركزك بنفسك، واستكشاف تجربة المركز ومقارنة الباقات المقترحة.',
@@ -2316,6 +2317,7 @@ const ar: Dict = {
 
 const en: Dict = {
   'nav.closeMenu': 'Close menu',
+  'nav.openMenu': 'Open menu',
   'contact.preview': 'Preview version',
   'contact.title': 'Your next step with Masra',
   'contact.lead': 'You can now create your center account yourself, explore the center experience and compare proposed plans.',

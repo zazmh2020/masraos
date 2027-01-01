@@ -145,16 +145,6 @@ export default function OrgShell({ children, org, user, nav, inbox, assistant, d
         >
           <AppIcon name={collapsed ? 'menu' : 'sidebar'} size={20} />
         </button>
-        {/* هوية الجهة أعلى الشريط الجانبي (سطح المكتب) — الشعار الرسمي أو شعار الجهة */}
-        <Link href={base} className="org-side-brand" onClick={() => setOpen(false)}>
-          {org.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={org.logoUrl} alt="" className="org-side-brand-img" />
-          ) : (
-            <LogoMark size={40} className="org-brand-logo" />
-          )}
-          <span className="org-side-brand-name">{org.name}</span>
-        </Link>
         <nav className="org-nav">
           {nav.map((entry, i) =>
             entry.kind === 'divider' ? (
@@ -176,13 +166,6 @@ export default function OrgShell({ children, org, user, nav, inbox, assistant, d
             ),
           )}
         </nav>
-        {org.type === 'MOSQUE' && (
-          <figure className="org-side-art">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/art/side-quran.png" alt="" width={230} height={230} loading="lazy" />
-            <figcaption><q>{t('shell.art.hadith')}</q><small>{t('shell.art.source')}</small></figcaption>
-          </figure>
-        )}
       </aside>
 
       <dialog ref={logoutDialog} className="org-logout-dialog" aria-labelledby="org-logout-title" onClose={() => { setConfirmLogout(false); profileTrigger.current?.focus(); }} onClick={event => { if (event.target === event.currentTarget) setConfirmLogout(false); }}>

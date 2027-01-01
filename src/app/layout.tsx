@@ -10,6 +10,7 @@ import { CurrencyProvider } from '@/components/CurrencyProvider';
 import { CURRENCY_COOKIE, DEFAULT_CURRENCY, isCurrency } from '@/lib/currency';
 import LangGate from '@/components/LangGate';
 import PWARegister from '@/components/PWARegister';
+import { splashSeenScript } from '@/lib/splash';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale} dir={dirFor(locale)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + splashSeenScript }} />
       </head>
       <body>
         <LocaleProvider initialLocale={locale}>
