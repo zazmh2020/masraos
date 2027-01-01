@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter, usePathname } from 'next/navigation';
+import Icon from '@/components/Icon';
 import { ATTENDANCE_STATUSES } from '@/lib/permissions';
 import { SURAHS, MAJOR_SEGMENTS, MINOR_SEGMENTS } from '@/lib/quran';
 import { useLocale } from '@/lib/i18n/LocaleProvider';
@@ -38,11 +39,11 @@ const NOTE_PRESETS: { group: string; keys: string[] }[] = [
 ];
 
 export default function MonthlySheetView({
-  students, selectedId, studentName, halaqaName, ym, rows, canManage,
+  students, selectedId, studentName, halaqaName, ym, rows, today, canManage,
   orgName, orgLogo = null, monthLabel, year, summaryLabels, canCustomize = false,
 }: {
   students: Student[]; selectedId: string; studentName: string; halaqaName: string | null;
-  ym: string; rows: Row[]; canManage: boolean;
+  ym: string; rows: Row[]; today: string; canManage: boolean;
   orgName: string; orgLogo?: string | null; monthLabel: string; year: string;
   summaryLabels: unknown; canCustomize?: boolean;
 }) {
@@ -79,6 +80,17 @@ export default function MonthlySheetView({
   // نموذج فارغ: كل أيام الشهر بخلايا خالية للتعبئة باليد، بلا بيانات الطالب ولا مجاميع
   const [blank, setBlank] = useState(false);
   const openPreview = (asBlank: boolean) => { setBlank(asBlank); setPreview(true); };
+
+  // الجوال: يوم واحد في بطاقة بدل الجدول العريض، مع إمكانية عرض الشهر كاملًا
+  const [dayIdx, setDayIdx] = useState(() => Math.max(0, rows.findIndex((r) => r.dateStr === today)));
+  const [monthView, setMonthView] = useState(false);
+  const dayStrip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = dayStrip.current, chip = strip?.children[dayIdx] as HTMLElement | undefined;
+    if (!strip || !chip) return;
+    const s = strip.getBoundingClientRect(), c = chip.getBoundingClientRect();
+    strip.scrollBy({ left: c.left + c.width / 2 - (s.left + s.width / 2) });
+  }, [dayIdx, monthView]);
 
   async function sendReport(scope: 'month' | 'day') {
     if (sending) return;
@@ -194,12 +206,13 @@ export default function MonthlySheetView({
   };
   const num = (dateStr: string, field: string) => data[dateStr]?.[field] || '';
   // الأيام التي فيها نشاط فعلي (لعرضها في التقرير)
-  const docRows = blank ? rows : rows.filter((r) => {
+  const hasEntry = (r: Row) => {
     const d = data[r.dateStr];
     if (!d) return false;
     return !!(d.newFrom || d.reviewFrom || d.last5From || d.pages || d.errors || d.alerts ||
       d.listener || d.notes || SCORE_FIELDS.some((f) => d[f]) || d.attendance !== 'PRESENT');
-  });
+  };
+  const docRows = blank ? rows : rows.filter(hasEntry);
   const printedAt = new Intl.DateTimeFormat(locale === 'en' ? 'en' : 'ar-u-nu-latn', {
     year: 'numeric', month: 'long', day: 'numeric',
   }).format(new Date());
@@ -223,6 +236,7 @@ export default function MonthlySheetView({
   const totalPages = rows.reduce((s, r) => s + (Number(data[r.dateStr]?.pages) || 0), 0);
   const totalScore = rows.reduce((s, r) => s + total(r.dateStr), 0);
   const attendancePct = activeDays ? Math.round((presentDays / activeDays) * 100) : 0;
+  const attendanceLabel = activeDays ? t('qm.sumAttendance', { n: attendancePct }) : t('qm.sumAttendanceNone');
 
   // ===== جدول نهاية الشهر: الحساب + المسميات + رقم الصفحة =====
   const monthSummary = computeMonthSummary(rows.map((r) => r.dateStr), data);
@@ -270,6 +284,10 @@ export default function MonthlySheetView({
       value={data[r.dateStr]?.[field] ?? ''} onChange={(e) => set(r.dateStr, field, e.target.value)} />
   );
 
+  const dayRow = rows[dayIdx];
+  const dayStatus = dayRow && saved[dayRow.dateStr];
+  const dayField = (label: string, cell: ReactNode, wide = false) => <label className={`qm-df${wide ? ' is-wide' : ''}`}><span>{label}</span>{cell}</label>;
+
   return (
     <>
       <div className="qm-toolbar">
@@ -288,7 +306,7 @@ export default function MonthlySheetView({
         <div className="qm-summary">
           <span>{t('qm.sumPages', { n: totalPages })}</span>
           <span>{t('qm.sumScore', { n: totalScore })}</span>
-          <span>{t('qm.sumAttendance', { n: attendancePct })}</span>
+          <span>{attendanceLabel}</span>
         </div>
       </div>
 
@@ -317,8 +335,59 @@ export default function MonthlySheetView({
       </div>
       {sendMsg && <div className={`qm-sendmsg ${sendMsg.ok ? 'is-ok' : 'is-err'}`}>{sendMsg.text}</div>}
 
+      {dayRow && (
+        <>
+          <button type="button" className="org-btn org-btn-outline qm-viewtoggle" onClick={() => setMonthView((v) => !v)}>
+            {monthView ? t('qm.showDay') : t('qm.showMonth')}
+          </button>
+          {!monthView && (
+            <section className="qm-day" aria-label={t('qm.col.day')}>
+              <div className="qm-day-strip" ref={dayStrip} role="group" aria-label={t('qm.pickDay')}>
+                {rows.map((r, i) => (
+                  <button key={r.dateStr} type="button" aria-pressed={i === dayIdx}
+                    aria-label={`${wdFmt.format(new Date(`${r.dateStr}T00:00:00Z`))} ${r.day}${hasEntry(r) ? ` — ${t('qm.dayFilled')}` : ''}`}
+                    className={`${i === dayIdx ? 'is-on' : ''} ${hasEntry(r) ? 'is-filled' : ''}`} onClick={() => setDayIdx(i)}>
+                    <small>{wdFmt.format(new Date(`${r.dateStr}T00:00:00Z`))}</small><b>{r.day}</b>
+                  </button>
+                ))}
+              </div>
+              {rows.slice(dayIdx, dayIdx + 1).map((day) => (
+              <div className="qm-day-card" key={day.dateStr}>
+                <div className="qm-day-hd">
+                  <button type="button" className="qm-day-nav" disabled={dayIdx === 0} onClick={() => setDayIdx(dayIdx - 1)} aria-label={t('qm.prevDay')}><Icon name="back" size={20} /></button>
+                  <h3>{wdFmt.format(new Date(`${day.dateStr}T00:00:00Z`))} {day.day} {monthLabel}</h3>
+                  <button type="button" className="qm-day-nav" disabled={dayIdx === rows.length - 1} onClick={() => setDayIdx(dayIdx + 1)} aria-label={t('qm.nextDay')}><Icon name="forward" size={20} /></button>
+                </div>
+                <div className="qm-day-grid">
+                  {dayField(t('qm.col.lesson'), surahCell(day), true)}
+                  {dayField(t('qm.col.major'), segCell(day, MAJOR_SEGMENTS, 'reviewFrom', 'reviewTo'), true)}
+                  {dayField(t('qm.col.minor'), segCell(day, MINOR_SEGMENTS, 'last5From', 'last5To'), true)}
+                  {dayField(t('qm.col.pages'), numCell(day, 'pages'))}
+                  {dayField(t('qm.col.errors'), numCell(day, 'errors'))}
+                  {dayField(t('qm.col.alerts'), numCell(day, 'alerts'))}
+                  {dayField(t('qm.col.listener'), <input className="qm-in qm-txt" disabled={!canManage}
+                    value={data[day.dateStr]?.listener ?? ''} onChange={(e) => set(day.dateStr, 'listener', e.target.value)} />, true)}
+                  {dayField(t('qm.col.notes'), notesCell(day), true)}
+                </div>
+                <h4>{t('qm.grades')} <b className="num">{t('qm.col.total')}: {total(day.dateStr)}</b></h4>
+                <div className="qm-day-grid">
+                  {dayField(t('qm.col.lessonScore'), numCell(day, 'lessonScore'))}
+                  {dayField(t('qm.col.reviewScore'), numCell(day, 'reviewScore'))}
+                  {dayField(t('qm.col.minorScore'), numCell(day, 'minorScore'))}
+                  {dayField(t('qm.col.conduct'), numCell(day, 'conductScore'))}
+                  {dayField(t('qm.col.other'), numCell(day, 'otherScore'))}
+                </div>
+                <p className={`qm-day-st${dayStatus === 'err' ? ' is-err' : ''}`} role="status">
+                  {dayStatus === 'saving' ? t('qm.saving') : dayStatus === 'ok' ? t('form.saved') : dayStatus === 'err' ? t('form.saveErr') : ''}
+                </p>
+              </div>
+              ))}
+            </section>
+          )}
+        </>
+      )}
       {/* ===== الجدولان جنبًا إلى جنب: المتابعة + الدرجات المستقلة ===== */}
-      <div className="qm-sheets">
+      <div className={`qm-sheets${monthView ? ' is-month' : ''}`}>
       <div className="qm-wrap qm-sheet-main" lang="en">
         <table className="qm-table qm-main">
           <thead>
@@ -496,7 +565,7 @@ export default function MonthlySheetView({
                 <div className="qm-doc-summary">
                   <span>{t('qm.sumPages', { n: totalPages })}</span>
                   <span>{t('qm.sumScore', { n: totalScore })}</span>
-                  <span>{t('qm.sumAttendance', { n: attendancePct })}</span>
+                  <span>{attendanceLabel}</span>
                 </div>
               )}
               {docRows.length === 0 ? (

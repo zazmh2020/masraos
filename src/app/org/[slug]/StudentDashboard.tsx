@@ -44,7 +44,7 @@ export default async function StudentDashboard({
     select: { status: true },
   });
   const present = att.filter((a) => a.status === 'PRESENT' || a.status === 'LATE').length;
-  const rate = att.length ? Math.round((present / att.length) * 100) : 0;
+  const rate = att.length ? Math.round((present / att.length) * 100) : null;
 
   return (
     <div className="org-page">
@@ -63,7 +63,7 @@ export default async function StudentDashboard({
           <div className="org-kv"><span>{t('sd.status')}</span><strong>{t(`status.student.${student.status}`)}</strong></div>
         </div>
         <div className="org-panel">
-          <div className="org-kv"><span>{t('sd.attendanceRate')}</span><strong>{rate}%</strong></div>
+          <div className="org-kv"><span>{t('sd.attendanceRate')}</span><strong>{rate === null ? t('hx.notRecorded') : `${rate}%`}</strong></div>
         </div>
       </div>
 

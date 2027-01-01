@@ -100,6 +100,7 @@ export default async function MonthlySheetPage({
           halaqaName={selectedStudent?.halaqa?.name ?? null}
           ym={ym}
           rows={rows}
+          today={new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' }).format(new Date())}
           canManage={canManage}
           orgName={org.name}
           orgLogo={org.logoUrl}

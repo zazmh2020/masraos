@@ -231,7 +231,7 @@ export const getHomeDashboard = cache(async (orgId: string) => {
   ].sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, 4);
   return {
     attendance30: { now: att(att30), prev: att(attPrev30) },
-    monthly: months.map((m, i) => ({ month: m, attendance: mAtt[i].t ? Math.round((mAtt[i].p / mAtt[i].t) * 100) : null, recitation: students ? Math.round((mRec[i].size / students) * 100) : null, tests: mAs[i].n ? Math.round(mAs[i].s / mAs[i].n) : null })),
+    monthly: months.map((m, i) => ({ month: m, attendance: mAtt[i].t ? Math.round((mAtt[i].p / mAtt[i].t) * 100) : null, recitation: students && mRec[i].size ? Math.round((mRec[i].size / students) * 100) : null, tests: mAs[i].n ? Math.round(mAs[i].s / mAs[i].n) : null })),
     recitation30: { reciters: reciters30.length, active: students },
     halaqatByPeriod: { morning: per('MORNING'), evening: per('EVENING1') + per('EVENING2'), none: per(null) },
     reminders, activity,

@@ -433,3 +433,29 @@ body:has(.org-app) { background: #fff; }
 .org-app:is([data-sidebar='brand'], [data-sidebar='deep']) .org-side-brand .org-brand-logo { color: var(--sb-fg); }
 @media (min-width: 861px) { .org-app .org-topbar-brand { display: none; } }
 @media (max-width: 860px) { .org-app .org-side-art { display: none; } }
+
+/* الدليل الشهري على الجوال: بطاقة يوم واحد بحقول 48px بدل الجدول العريض (الجدول يبقى عبر «عرض الشهر كاملًا») */
+.org-app .qm-day, .org-app .qm-viewtoggle { display: none; }
+@media (max-width: 860px) {
+  .org-app .qm-viewtoggle { display: flex; inline-size: 100%; justify-content: center; margin-block: 12px; }
+  .org-app .qm-sheets:not(.is-month) { display: none; }
+  .org-app .qm-day { display: grid; gap: 12px; min-inline-size: 0; }
+  .qm-day-strip { display: flex; gap: 8px; overflow-x: auto; padding-block: 4px; scrollbar-width: none; }
+  .qm-day-strip::-webkit-scrollbar { display: none; }
+  .qm-day-strip button { position: relative; flex: none; inline-size: 56px; min-block-size: 60px; display: grid; place-content: center; gap: 2px; border: 1px solid var(--c-line); border-radius: var(--cr-md); background: #fff; color: var(--c-text); font: inherit; }
+  .qm-day-strip small { font-size: 11.5px; color: var(--c-muted); } .qm-day-strip b { font-size: 16px; font-weight: var(--fw-bold); }
+  .qm-day-strip .is-filled::after { content: ''; position: absolute; inset-block-end: 5px; inset-inline-start: calc(50% - 3px); inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--success); }
+  .qm-day-strip .is-on { background: var(--c-brand); border-color: var(--c-brand); color: var(--on-brand, #fff); } .qm-day-strip .is-on small { color: inherit; } .qm-day-strip .is-on::after { background: currentColor; }
+  .qm-day-card { border: 1px solid var(--c-line); border-radius: var(--cr-lg); background: #fff; padding: 16px; }
+  .qm-day-hd { display: flex; align-items: center; justify-content: space-between; margin-block-end: 12px; }
+  .qm-day-hd h3, .qm-day-card h4 { margin: 0; font-size: 17px; font-weight: var(--fw-bold); color: var(--c-ink); }
+  .qm-day-card h4 { display: flex; justify-content: space-between; margin-block: 24px 12px; font-size: 15px; } .qm-day-card h4 b { color: var(--c-brand); }
+  .qm-day-nav { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border: 1px solid var(--c-line); border-radius: 50%; background: #fff; color: var(--c-brand); } .qm-day-nav:disabled { opacity: .4; }
+  [dir='rtl'] .qm-day-nav svg { transform: scaleX(-1); }
+  .qm-day-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+  .qm-df { display: grid; gap: 4px; min-inline-size: 0; } .qm-df.is-wide { grid-column: 1 / -1; }
+  .qm-df > span { font-size: 13px; font-weight: var(--fw-medium); color: var(--c-text-2); }
+  .org-app .qm-df .qm-in { inline-size: 100%; min-block-size: 48px; padding-inline: 12px; border: 1px solid var(--c-line-2); border-radius: 10px; background: #fff; font-size: 16px; }
+  .org-app .qm-df .qm-in:disabled { background: var(--c-surface-2); color: var(--c-text-2); }
+  .qm-day-st { min-block-size: 22px; margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--success); } .qm-day-st.is-err { color: var(--error); }
+}

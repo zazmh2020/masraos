@@ -16,6 +16,7 @@ import { orgKey } from '@/lib/i18n/dictionaries';
 import type { OrgInbox } from '@/lib/inbox';
 import { brandVars } from '@/lib/brand-palette';
 import { normalizeUiTheme, uiThemeAttrs } from '@/lib/ui-theme';
+import { activeNavHref } from '@/lib/nav-active';
 import '@/styles/welcome.css';
 
 export type NavChild = { href: string; label: string; match?: string[] };
@@ -159,7 +160,7 @@ export default function OrgShell({ children, org, user, nav, inbox, assistant, d
             entry.kind === 'divider' ? (
               <div key={`d-${i}`} className="org-nav-divider">{entry.label}</div>
             ) : entry.kind === 'group' ? (
-              <NavGroup key={`g-${entry.label}`} entry={entry} isActive={isActive} onNavigate={() => setOpen(false)} collapsed={collapsed} />
+              <NavGroup key={`g-${entry.label}`} entry={entry} pathname={pathname} onNavigate={() => setOpen(false)} collapsed={collapsed} />
             ) : (
               <Link
                 key={entry.href}
@@ -288,14 +289,15 @@ export default function OrgShell({ children, org, user, nav, inbox, assistant, d
 
 /** مجموعة تنقّل قابلة للطيّ — تُفتح تلقائيًا إن كان أحد عناصرها نشطًا. */
 function NavGroup({
-  entry, isActive, onNavigate, collapsed,
+  entry, pathname, onNavigate, collapsed,
 }: {
   entry: Extract<NavEntry, { kind: 'group' }>;
-  isActive: (href: string, match?: string[]) => boolean;
+  pathname: string;
   onNavigate: () => void;
   collapsed: boolean;
 }) {
-  const anyActive = entry.children.some((c) => isActive(c.href, c.match));
+  const activeHref = activeNavHref(pathname, entry.children);
+  const anyActive = activeHref !== null;
   const [open, setOpen] = useState(anyActive);
   // يُفتح تلقائيًا عند الانتقال لعنصر نشط، مع إتاحة الطيّ/الفرد يدويًا بعدها
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -323,8 +325,8 @@ function NavGroup({
             <Link
               key={c.href}
               href={c.href}
-              className={`org-nav-child ${isActive(c.href, c.match) ? 'is-active' : ''}`}
-              aria-current={isActive(c.href, c.match) ? 'page' : undefined}
+              className={`org-nav-child ${c.href === activeHref ? 'is-active' : ''}`}
+              aria-current={c.href === activeHref ? 'page' : undefined}
               onClick={onNavigate}
             >
               <span className="org-nav-dot" aria-hidden="true" />

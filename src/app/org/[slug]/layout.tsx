@@ -83,7 +83,17 @@ export default async function OrgLayout({
       ? ([{
           kind: 'group', label: t('onav.education'), icon: 'education',
           children: [
-            { href: `${base}/education`, label: t('onav.eduOverview'), match: [`${base}/education`] },
+            { href: `${base}/education`, label: t('onav.eduOverview') },
+            // الصفحات اليومية — بنفس شرط دخول صفحاتها (canViewEducation)
+            ...(canViewEducation(r)
+              ? [
+                  { href: `${base}/education/students`, label: t('pg.students.title') },
+                  { href: `${base}/education/halaqat`, label: t('pg.halaqat.title') },
+                  { href: `${base}/education/attendance`, label: t('pg.attendance.title') },
+                  { href: `${base}/education/memorization`, label: t('pg.memorization.title') },
+                  { href: `${base}/education/monthly`, label: t('qm.title') },
+                ]
+              : []),
             { href: `${base}/education/my-halaqat`, label: t('onav.myHalaqat') },
             { href: `${base}/education/plans`, label: t('onav.plans') },
             { href: `${base}/education/competitions`, label: t('onav.competitions') },

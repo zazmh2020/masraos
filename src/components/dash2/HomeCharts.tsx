@@ -75,7 +75,7 @@ export function Ring({ parts, center, sub, size = 132, tone }: {
     <div className={`hx-ring ${tone ?? ''}`} style={{ inlineSize: size, blockSize: size }}>
       <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <circle cx="50" cy="50" r={r} className="hx-ring-track" />
-        {total > 0 && parts.map((p, i) => { const len = (p.v / total) * c; const el = <circle key={i} cx="50" cy="50" r={r} className={`hx-ring-seg ${p.cls}`} strokeDasharray={`${Math.max(0, len - (parts.length > 1 ? 2 : 0))} ${c}`} strokeDashoffset={-off} transform="rotate(-90 50 50)" />; off += len; return el; })}
+        {total > 0 && parts.filter((p) => p.v > 0).map((p, i) => { const len = (p.v / total) * c; const el = <circle key={i} cx="50" cy="50" r={r} className={`hx-ring-seg ${p.cls}`} strokeDasharray={`${Math.max(0, len - (parts.length > 1 ? 2 : 0))} ${c}`} strokeDashoffset={-off} transform="rotate(-90 50 50)" />; off += len; return el; })}
       </svg>
       <span className="hx-ring-c"><b className="num">{center}</b><small>{sub}</small></span>
     </div>
