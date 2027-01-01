@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8">
+<!-- فيلم هوية مسرى: كل إطار محسوب من الزمن (window.draw(t)) ليُصدَّر بدقة. مسارات الشعار من الملفات الرسمية. -->
+<style>
+@font-face{font-family:Q;src:url(/fonts/FONTFILE)}
+html,body{margin:0;overflow:hidden;background:#1B0140}
+#s{position:relative;width:100vw;height:100vh;overflow:hidden;background:#1B0140}
+#s>*{position:absolute;inset:0}
+svg{width:100%;height:100%;display:block}
+.w{display:grid;place-items:center;font:700 var(--fs)/1.5 Q;color:#fff;direction:rtl;text-align:center}
+.w span{display:block;padding:0 .1em}
+</style>
+<div id="s"><svg id="v"></svg><div id="words"></div><svg id="end"></svg></div>
+<script>
+const G=GEOMETRY,W=innerWidth,H=innerHeight,tall=H>W,DUR=10.5;
+const WORDS=['الطلاب','الحلقات','الحضور','الحفظ والمراجعة'];
+const c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const bez=(x1,y1,x2,y2)=>x=>{x=c(x);let l=0,h=1,m;for(let i=0;i<30;i++){m=(l+h)/2;const X=3*x1*m*(1-m)**2+3*x2*m*m*(1-m)+m**3;X<x?l=m:h=m}return 3*y1*m*(1-m)**2+3*y2*m*m*(1-m)+m**3};
+const out=bez(.23,1,.32,1),io=bez(.77,0,.175,1),p=(t,a,d,e=out)=>e((t-a)/d);
+const sh=s=>s.t==='path'?`<path d="${s.d}"/>`:s.t==='polygon'?`<polygon points="${s.points}"/>`:`<rect x="${s.x}" y="${s.y}" width="${s.width}" height="${s.height}"/>`;
+const g=G.rtl,L=tall?G.stacked:G.rtl;
+document.documentElement.style.setProperty('--fs',(tall?W*.13:H*.2)+'px');
+const mark=(q)=>`<path class="a" d="${q.legs[0]}"/><path class="b" d="${q.legs[1]}"/><path class="wg" pathLength="1" d="${q.wings}"/><circle class="d" cx="${q.dot.cx}" cy="${q.dot.cy}" r="${q.dot.r}"/>`;
+const $=(r,x)=>r.querySelector(x),v=document.getElementById('v'),end=document.getElementById('end'),words=document.getElementById('words');
+const mw=tall?150:190,mh=mw*H/W;v.setAttribute('viewBox',`${362.45-mw/2} ${50-mh/2} ${mw} ${mh}`);
+v.innerHTML=`<g id="m" fill="#fff">${mark(g)}</g>`;
+words.innerHTML=WORDS.map(w=>`<div class="w" style="position:absolute;inset:0"><span>${w}</span></div>`).join('');
+const box=tall?[63,137,294,146]:[24,22,373,56],ew=box[2]/(tall?.74:.56),eh=ew*H/W;
+end.setAttribute('viewBox',`${box[0]+box[2]/2-ew/2} ${box[1]+box[3]/2-eh/2} ${ew} ${eh}`);
+end.innerHTML=`<defs><clipPath id="cp"><rect id="cr" x="${box[0]}" y="${box[1]-10}" width="${box[2]}" height="${box[3]+20}"/></clipPath></defs><circle id="cover" fill="#1B0140"/><g fill="#fff"><g clip-path="url(#cp)">${L.ar.map(sh).join('')}</g><g id="en">${L.en.map(sh).join('')}</g><g id="em">${mark(L)}</g></g>`;
+const build=(r,t)=>{for(const[k,at]of[['.a',.15],['.b',.27]]){const e=$(r,k),b=e.getBBox(),q=p(t,at,.7),y=b.y+b.height;e.setAttribute('transform',`translate(0 ${y}) scale(1 ${q}) translate(0 ${-y})`);e.style.opacity=c(q*3)}
+const w=$(r,'.wg'),d=p(t,.5,1,io),f=c((t-1.2)/.4);w.style.cssText=`stroke:#fff;stroke-width:.7;stroke-dasharray:1;stroke-dashoffset:${1-d};fill-opacity:${f};stroke-opacity:${d>0?1-f:0}`;
+const e=$(r,'.d'),q=p(t,1.25,.8);e.setAttribute('transform',`translate(0 ${20*(1-q)})`);e.style.opacity=c((t-1.25)/.2)};
+const words0=2.9,step=.95,wordsEnd=words0+step*WORDS.length+.25;
+window.draw=t=>{
+ // 1 بناء الرمز · 2 النقطة تكبر وتملأ الشاشة
+ const m=document.getElementById('m');build(m,t);const gr=p(t,2.35,.75,io),dot=$(m,'.d');
+ const far=Math.hypot(mw,mh);dot.setAttribute('r',g.dot.r+gr*far);
+ const mix=c((t-2.35)/.45),C=(a,b)=>Math.round(a+(b-a)*mix);dot.setAttribute('fill',`rgb(${C(255,97)},${C(255,66)},${C(255,140)})`);
+ v.style.visibility=t<wordsEnd+1?'visible':'hidden';
+ // 3 كلمات المنتج
+ [...words.children].forEach((w,i)=>{const a=words0+i*step,i0=p(t,a,.45),o=i===WORDS.length-1?0:p(t,a+step-.28,.28,io);w.style.visibility=t>=a&&o<1&&t<wordsEnd+.7?'visible':'hidden';w.firstChild.style.cssText=`opacity:${c(i0*1.4)*(1-o)};transform:translateY(${(1-i0)*38-o*30}%)`});
+ // 4 الشعار الكامل يعود من النقطة
+ const s=t-wordsEnd,cv=document.getElementById('cover');end.style.visibility=s>0?'visible':'hidden';
+ const cq=p(s,0,.75,io);cv.setAttribute('cx',L.dot.cx);cv.setAttribute('cy',L.dot.cy);cv.setAttribute('r',cq*Math.hypot(ew,eh));
+ const em=document.getElementById('em');build(em,s-.3<0?-1:(s-.3)*1.25);
+ const arq=p(s,1.35,.9,io),cr=document.getElementById('cr');cr.setAttribute('x',box[0]+box[2]*(1-arq));
+ [...document.getElementById('en').children].forEach((e,i)=>{const q=p(s,1.85+i*.03,.45);e.style.opacity=q;e.setAttribute('transform',`translate(0 ${6*(1-q)})`)});
+};
+draw(0);window.DUR=DUR;
+</script>
