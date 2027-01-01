@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { sendEmail } from '@/lib/email';
@@ -15,7 +16,7 @@ const RULES = {
 const generic = () => NextResponse.json({ ok: true, message: 'إن كان البريد مسجّلًا لدينا فستصلك رسالة بخطوات الاستعادة.' });
 
 function resetEmail(link: string) {
-  const html = `<html lang="ar" dir="rtl"><body style="margin:0;padding:24px;background:#FAF7FE;font-family:Arial,sans-serif;color:#1A1126"><div style="max-width:480px;margin:auto;background:#fff;padding:32px;border-radius:16px"><h1 style="color:#61428C;font-size:24px">${BRAND.ar.name}</h1><h2 style="font-size:20px">استعادة كلمة المرور</h2><p>طلبت إعادة تعيين كلمة المرور. الرابط صالح لمدة 30 دقيقة ويُستعمل مرة واحدة:</p><p style="text-align:center;margin:28px 0"><a href="${link}" style="background:#61428C;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700">تعيين كلمة مرور جديدة</a></p><p style="font-size:13px;color:#555">إذا لم تطلب ذلك فتجاهل الرسالة؛ كلمة مرورك الحالية لم تتغير.</p></div></body></html>`;
+  const html = `<html lang="ar" dir="rtl"><body style="margin:0;padding:24px;background:${BRAND_COLORS.offWhite};font-family:Arial,sans-serif;color:${BRAND_COLORS.ink}"><div style="max-width:480px;margin:auto;background:${BRAND_COLORS.white};padding:32px;border-radius:16px"><h1 style="color:${BRAND_COLORS.primary};font-size:24px">${BRAND.ar.name}</h1><h2 style="font-size:20px">استعادة كلمة المرور</h2><p>طلبت إعادة تعيين كلمة المرور. الرابط صالح لمدة 30 دقيقة ويُستعمل مرة واحدة:</p><p style="text-align:center;margin:28px 0"><a href="${link}" style="background:${BRAND_COLORS.primary};color:${BRAND_COLORS.white};padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700">تعيين كلمة مرور جديدة</a></p><p style="font-size:13px;color:${BRAND_COLORS.charcoal}">إذا لم تطلب ذلك فتجاهل الرسالة؛ كلمة مرورك الحالية لم تتغير.</p></div></body></html>`;
   const text = `${BRAND.ar.name} — استعادة كلمة المرور\n\nالرابط صالح لمدة 30 دقيقة ويُستعمل مرة واحدة:\n${link}\n\nإذا لم تطلب ذلك فتجاهل الرسالة.`;
   return { subject: `${BRAND.ar.name} — استعادة كلمة المرور`, html, text };
 }

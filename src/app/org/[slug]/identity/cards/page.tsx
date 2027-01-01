@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { IconShape } from '@/components/Icon';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
@@ -31,7 +32,7 @@ export default async function CardsPage({ params }: { params: Promise<{ slug: st
   const h = await headers();
   const host = h.get('host') ?? '';
   const proto = h.get('x-forwarded-proto') ?? (host.includes('localhost') ? 'http' : 'https');
-  const color = org.brandColor && /^#[0-9a-fA-F]{6}$/.test(org.brandColor) ? org.brandColor : '#61428C';
+  const color = org.brandColor && /^#[0-9a-fA-F]{6}$/.test(org.brandColor) ? org.brandColor : BRAND_COLORS.primary;
 
   const cards = await Promise.all(
     members.map(async (m) => {

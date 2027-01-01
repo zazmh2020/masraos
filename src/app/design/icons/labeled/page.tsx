@@ -47,7 +47,7 @@ export default function LabeledIconsPreview() {
         .icl .cell { display: inline-grid; justify-items: center; gap: 8px; color: var(--brand-primary-dark); }
         .icl .cell span.lb { font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--text-primary); }
         .icl td.deep { background: var(--brand-primary-dark); }
-        .icl td.deep .lb { color: #FFFFFF; }
+        .icl td.deep .lb { color: var(--white); }
       `}</style>
       <h1>أيقونات مسرى مع المسميات</h1>
       <p>{all.length} أيقونة · كل أيقونة بمسمّاها كما يظهر في الواجهة · 3 أنماط · 4 أشكال · على خلفية فاتحة وداكنة.</p>

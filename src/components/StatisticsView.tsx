@@ -47,7 +47,7 @@ function Chart({ labels, a, b }: { labels: string[]; a: number[]; b: number[] })
           <stop offset="100%" stopColor={NEW_C} stopOpacity="0" />
         </linearGradient>
       </defs>
-      {grid.map((y, i) => <line key={i} x1="0" y1={y} x2={W} y2={y} stroke="rgba(43,26,78,0.08)" strokeDasharray="3 5" />)}
+      {grid.map((y, i) => <line key={i} x1="0" y1={y} x2={W} y2={y} stroke="var(--chart-grid)" strokeDasharray="3 5" />)}
       <path d={area(a)} fill="url(#statArea)" />
       <path d={line(a)} fill="none" stroke={NEW_C} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d={line(b)} fill="none" stroke={REV_C} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="6 4" />

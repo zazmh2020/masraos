@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const tokens = readFileSync('src/styles/tokens.css', 'utf8');
+const tokens = readFileSync('src/styles/colors.css', 'utf8');
 function luminance(hex: string) {
   const rgb = hex.match(/[a-f\d]{2}/gi)!.map(v => parseInt(v, 16) / 255)
     .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);

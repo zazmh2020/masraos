@@ -40,92 +40,6 @@
 }
 
 :root {
-  /* ---------- نظام الألوان الرسمي لمسرى (Brand Color System) ----------
-     القاعدة: 80% ألوان محايدة (خلفيات، نصوص، مساحات، بطاقات) و20% ألوان الهوية
-     (عناصر بارزة، أزرار، تفاصيل). المرجع: DESIGN.md §2. */
-  --masra-soft: #D3B3F2;      /* Soft Purple — خلفيات خفيفة، مساحات ثانوية، حالات Hover، عناصر توضيحية */
-  --masra-primary: #61428C;   /* Primary Purple — الأزرار الرئيسية، العناصر المهمة، الروابط البارزة، هوية العلامة */
-  --masra-deep: #1B0140;      /* Deep Purple — خلفيات الهيرو، الفوتر، العناصر الداكنة، العناوين القوية */
-  --masra-support: #AE8FD9;   /* Support Purple — عناصر تفاعلية، أزرار ثانوية، تدرجات، رسوم بيانية */
-  --masra-ink: #1A1126;       /* Near Black — النصوص الرئيسية، العناوين المهمة، بيانات الرسوم */
-
-  /* سلّم البنفسجي (يعيد OrgShell تعريفه لكل جهة بلون هويتها داخل لوحتها) */
-  --purple-100: var(--masra-soft);
-  --purple-300: var(--masra-support);
-  --purple-500: var(--masra-primary);
-  --purple-700: var(--masra-primary);
-  --purple-900: var(--masra-deep);
-
-  /* أدوار ثابتة للعلامة */
-  --brand-primary: var(--masra-primary);
-  --brand-primary-dark: var(--masra-deep);
-  --brand-primary-medium: var(--masra-support);
-  --brand-primary-soft: var(--masra-soft);
-  --brand-primary-subtle: #F8F5FF; /* نهاية «التدرج الخفيف» — أسطح ملوّنة خفيفة جدًا */
-
-  /* التدرجات اللونية الرسمية — للهيرو والخلفيات والعناصر البصرية */
-  --gradient-primary: linear-gradient(135deg, var(--masra-primary), var(--masra-deep));
-  --gradient-soft: linear-gradient(135deg, var(--masra-soft), var(--masra-support));
-  --gradient-subtle: linear-gradient(180deg, #FFFFFF, #F8F5FF);
-
-  /* ألوان المناسبات والحملات — للتصاميم الموسمية والمناسبات الخاصة فقط، لا للواجهة اليومية */
-  --occasion-golden: #C9A86A; /* رمضان، تميز، القيم، مناسبات رسمية */
-  --occasion-green: #6F9B7A;  /* اليوم الوطني، المبادرات، النمو، الاستدامة */
-  --occasion-blue: #7FA7D9;   /* المحتوى التعليمي، الهدوء، التطبيقات، المعلومات */
-  --occasion-pink: #C78FBF;   /* المناسبات الاجتماعية، المجتمع، الأسرة، الحملات */
-  --occasion-beige: #E7D9C8;  /* خلفيات المطبوعات، تصاميم الإنفوجرافيك */
-
-  /* ---------- الألوان المحايدة (للخلفيات والبطاقات والحدود والنصوص) ---------- */
-  --white: #FFFFFF;
-  --gray-50: #FAF7FE;   /* Off White */
-  --gray-100: #F0F5F9;  /* Light Gray */
-  --gray-200: color-mix(in srgb, #94A3B8 32%, #FFFFFF); /* حدود — مشتق من Gray ليبقى ظاهرًا */
-  --gray-400: #94A3B8;  /* Gray — للمعطّل والزخرفي فقط (تباينه أقل من 4.5:1) */
-  --gray-600: color-mix(in srgb, #334155 78%, #94A3B8); /* نص ثانوي مقروء (مشتق من Charcoal) */
-  --gray-800: #334155;  /* Charcoal */
-  --gray-950: var(--masra-ink); /* Near Black */
-  --off-white: var(--gray-50);
-  --gray-300: var(--gray-200);
-  --gray-500: var(--gray-600);
-  --gray-700: var(--gray-800);
-  --gray-900: var(--gray-950);
-
-  --text-primary: var(--gray-950);
-  --text-secondary: var(--gray-600);
-  /* Gray 400 is reserved for disabled/decorative content, not readable metadata. */
-  --text-disabled: var(--gray-400);
-  --surface-page: var(--gray-50);
-  --surface-secondary: var(--gray-100);
-  --surface-card: #FFFFFF;
-  --surface-brand-soft: var(--brand-primary-subtle);
-  --border-default: var(--gray-200);
-  --border-brand: var(--brand-primary-soft);
-  --icon-default: var(--gray-600);
-  --icon-muted: var(--gray-400);
-  --icon-brand: var(--brand-primary);
-  --focus-ring: var(--brand-primary);
-  --on-brand: #FFFFFF;
-  --shadow-card-subtle: 0 2px 6px -2px color-mix(in srgb, var(--gray-950) 6%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--brand-primary-dark) 12%, transparent);
-  --on-brand-muted: var(--brand-primary-subtle);
-
-  /* ---------- الأدوار ---------- */
-  --bg: var(--white);
-  --bg-deep: var(--purple-900);
-  --surface: var(--white);
-
-  --text: var(--text-primary);
-  --text-strong: var(--purple-900);
-  --text-muted: var(--gray-500);
-  --text-on-deep: rgba(255, 255, 255, 0.78);
-  --text-on-deep-strong: var(--white);
-  --text-on-deep-muted: var(--purple-100);
-
-  --accent: var(--brand-primary);
-  --accent-strong: var(--brand-primary-dark);
-
-  --line: var(--border-default);
-  --line-strong: var(--border-brand);
-  --line-on-deep: rgba(255, 255, 255, 0.14);
 
   /* ---------- الخطوط ---------- */
   --font-display: 'Qomra', 'Segoe UI', system-ui, sans-serif;
@@ -180,16 +94,6 @@
   --radius: var(--r-md);
   --radius-lg: var(--r-lg);
 
-  /* ---------- سُلّم الظلال الموحّد (4 مستويات فقط) ---------- */
-  /* ظلال محايدة (رمادية داكنة — بلا مسحة بنفسجية) */
-  --sh-1: 0 1px 2px rgba(23, 21, 28, 0.06);
-  --sh-2: 0 1px 2px rgba(23, 21, 28, 0.06), 0 10px 26px -18px rgba(23, 21, 28, 0.24);
-  --sh-3: 0 2px 4px rgba(23, 21, 28, 0.07), 0 22px 48px -28px rgba(23, 21, 28, 0.35);
-  --sh-4: 0 8px 24px -8px rgba(23, 21, 28, 0.22), 0 30px 60px -30px rgba(23, 21, 28, 0.4);
-  /* أسماء قديمة تبقى للتوافق */
-  --shadow-soft: var(--sh-2);
-  --shadow-lift: var(--sh-3);
-
   /* ---------- سُلّم الحركة (Motion tokens) ---------- */
   --dur-fast: 150ms;
   --dur: 200ms;
@@ -197,25 +101,6 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ---------- لون ثانوي مقنَّن (ذهبي) ---------- */
-  --gold-500: var(--brand-primary-medium);
-  --gold-600: var(--brand-primary);
-  --gold-soft: var(--surface-brand-soft);
-
-  /* ---------- الألوان الدلالية (الحالات) — للتنبيهات والرسائل فقط ----------
-     *-base هو اللون الرسمي (نقاط، أيقونات، حدود). اللون النصي مشتق أغمق ليحقق تباين 4.5:1. */
-  --success-base: #22C55E;
-  --error-base: #EF4444;
-  --warning-base: #F59E0B;
-  --info-base: #3B82F6;
-  --success: color-mix(in srgb, var(--success-base) 52%, #000);
-  --success-soft: color-mix(in srgb, var(--success-base) 12%, #FFFFFF);
-  --warning: color-mix(in srgb, var(--warning-base) 50%, #000);
-  --warning-soft: color-mix(in srgb, var(--warning-base) 12%, #FFFFFF);
-  --error: color-mix(in srgb, var(--error-base) 72%, #000);
-  --error-soft: color-mix(in srgb, var(--error-base) 10%, #FFFFFF);
-  --info: color-mix(in srgb, var(--info-base) 72%, #000);
-  --info-soft: color-mix(in srgb, var(--info-base) 10%, #FFFFFF);
 }
 
 /* احترام تفضيل تقليل الحركة على مستوى النظام */

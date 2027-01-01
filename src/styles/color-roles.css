@@ -4,15 +4,7 @@
   --control-background: var(--surface-card);
   --control-text: var(--text-primary);
 }
-:root[data-theme='dark'] {
-  --text-primary: var(--gray-50);
-  --text-secondary: var(--gray-200);
-  --surface-page: var(--gray-950);
-  --surface-card: var(--gray-800);
-  --surface-secondary: var(--gray-950);
-  --border-default: var(--gray-600);
-  --icon-default: var(--gray-200);
-}
+
 .org-app .org-btn-primary,
 .admin-app .btn-admin-primary,
 .dash .dash-btn,
@@ -29,8 +21,8 @@
 .mdl .plan-cta.is-primary:is(:hover,:active),
 .plan-card .plan-cta.is-primary:is(:hover,:active),
 .mdl .mdl-btn-primary:is(:hover,:active) {
-  background: var(--brand-primary-dark);
-  border-color: var(--brand-primary-dark);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
   color: var(--on-brand);
 }
 .org-app .org-btn-outline,
@@ -44,7 +36,7 @@
 .lg-page .lg-field input {
   background: var(--control-background);
   color: var(--control-text);
-  border-color: var(--border-default);
+  border-color: var(--field-border);
 }
 .org-app .org-field :is(input,select,textarea):hover,
 .admin-app .admin-form :is(input,select,textarea):hover {
@@ -54,14 +46,14 @@
 .admin-app .admin-form :is(input,select,textarea):focus,
 .lg-page .lg-field input:focus {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px var(--surface-brand-soft);
+  box-shadow: 0 0 0 3px var(--focus-halo);
 }
 /* Readable hint text: approved Gray 400 does not meet text contrast on white. */
 .org-app input::placeholder, .admin-app input::placeholder,
 .lg-page input::placeholder { color: var(--text-secondary); opacity: 1; }
 .org-app .org-field :is(input,select,textarea):disabled {
-  background: var(--surface-secondary);
-  color: var(--text-disabled);
+  background: var(--state-disabled-bg);
+  color: var(--state-disabled-text);
 }
 .org-app .org-table th, .dash .dash-table th {
   background: var(--surface-secondary);
@@ -71,7 +63,7 @@
   border-bottom-color: var(--border-default);
 }
 .org-app .org-table tbody tr:hover, .dash .dash-table tbody tr:hover td {
-  background: var(--surface-page);
+  background: var(--state-hover-bg);
 }
 .billing-toggle .billing-opt.is-active {
   background: var(--brand-primary);
@@ -79,4 +71,44 @@
 }
 .masra-ui :is(button,a,input,select,textarea,summary):focus-visible {
   outline-color: var(--focus-ring);
+}
+
+/* ============================================================
+   حالات موحّدة لكل المكوّنات — القيم من colors.css (قسم 3)
+   ============================================================ */
+/* مرور: الأزرار الثانوية والخفيفة وأزرار الأيقونات */
+.org-app :is(.org-btn-outline, .org-btn-quiet, .org-btn-ghost, .org-icon-btn):hover:not(:disabled),
+.admin-app .btn-admin-outline:hover:not(:disabled),
+.masra-ui .calm-btn-soft:hover:not(:disabled) {
+  background: var(--state-hover-bg);
+  color: var(--state-selected-text);
+}
+.org-app :is(.org-btn-outline, .org-btn-quiet, .org-icon-btn):hover:not(:disabled),
+.admin-app .btn-admin-outline:hover:not(:disabled) { border-color: var(--state-selected-border); }
+/* ضغط */
+.org-app .org-btn-primary:active:not(:disabled),
+.admin-app .btn-admin-primary:active:not(:disabled),
+.dash .dash-btn:active,
+.mdl .mdl-btn-primary:active,
+.mdl .plan-cta.is-primary:active,
+.lg-page .lg-submit:active:not(:disabled) { background: var(--btn-bg-active); border-color: var(--btn-bg-active); }
+.org-app :is(.org-btn-outline, .org-btn-quiet, .org-btn-ghost, .org-icon-btn):active:not(:disabled),
+.admin-app .btn-admin-outline:active:not(:disabled) { background: var(--state-active-bg); }
+/* محدَّد */
+.masra-ui .calm-pill.is-active,
+.org-app .fin-filter-opt.is-active { background: var(--brand-primary); color: var(--on-brand); }
+.org-app .msg-convo:hover { background: var(--state-hover-bg); }
+.org-app .msg-convo.is-active { background: var(--state-selected-bg); }
+/* خطِر */
+.org-app .org-btn-danger:hover:not(:disabled) { background: var(--error-soft); border-color: var(--error-line); color: var(--btn-danger); }
+/* معطّل: لون واضح مقروء بدل الشفافية */
+.org-app.org-app :is(.org-btn, .dash-btn, .calm-btn):disabled,
+.admin-app :is(.btn-admin-primary, .btn-admin-outline, .btn-admin-danger):disabled,
+.lg-page .lg-submit:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: var(--state-disabled-bg);
+  border-color: var(--field-border);
+  color: var(--state-disabled-text);
+  box-shadow: none;
 }

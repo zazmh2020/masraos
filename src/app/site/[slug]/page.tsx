@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import type { Metadata } from 'next';
 import { cache } from 'react';
 import { BRAND } from '@/lib/brand';
@@ -18,7 +19,7 @@ const TYPE_KEY: Record<string, string> = {
 
 /** ألوان الموقع من هوية الجهة عبر brandPalette (نفس اشتقاق اللوحة): تباين مضمون للنص الأبيض مهما كان اللون المختار. */
 function siteVars(hex: string | null): CSSProperties {
-  const p = brandPalette(hex) ?? brandPalette('#61428C')!;
+  const p = brandPalette(hex) ?? brandPalette(BRAND_COLORS.primary)!;
   return {
     ['--ps-primary' as string]: p.primary, ['--ps-deep' as string]: p.deep, ['--ps-soft' as string]: p.soft,
     ['--ps-support' as string]: p.support, ['--ps-subtle' as string]: p.subtle, ['--ps-on' as string]: p.onBrand,

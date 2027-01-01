@@ -11,7 +11,7 @@ import {
   IconLogin, IconLogout, IconMenu2, IconMessages, IconMicrophone, IconNotes, IconPin, IconPlus,
   IconPresentation, IconQrcode, IconRefresh, IconReportAnalytics,
   IconSchool, IconSearch, IconSettings, IconShield, IconShieldCheck, IconSitemap, IconSpeakerphone,
-  IconSparkles, IconStar, IconTarget, IconTrendingUp, IconUserCheck, IconUserHeart,
+  IconSparkles, IconStar, IconTarget, IconDots, IconTrendingUp, IconUserCheck, IconUserHeart,
   IconUser, IconUsers, IconUsersGroup, IconWorld, IconX,
   type TablerIcon,
 } from '@tabler/icons-react';
@@ -23,6 +23,7 @@ import {
 /** Semantic icon names used by new code. Keep all Tabler imports in this file. */
 export const icons = {
   dashboard: IconLayoutDashboard,
+  more: IconDots,
   organization: IconBuilding,
   operations: IconArrowsShuffle,
   resources: IconBriefcase,

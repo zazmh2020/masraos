@@ -24,14 +24,14 @@
 .d2-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .d2-metric {
   display: grid; align-content: start; gap: 2px; padding: 16px; border: 1px solid var(--gray-200); border-radius: 16px;
-  background: #fff; color: var(--gray-950); text-decoration: none; min-inline-size: 0;
+  background: var(--surface-card); color: var(--gray-950); text-decoration: none; min-inline-size: 0;
 }
 .d2-metric-label { font-size: 13px; color: var(--gray-600); }
 .d2-metric-value { font-size: 30px; line-height: 1.2; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; color: var(--gray-950); overflow-wrap: anywhere; }
 .d2-metric-hint { font-size: 12.5px; color: var(--gray-600); }
 /* المقياس المحوري: يشغل العرض كاملًا ويُلوَّن بالهوية */
 .d2-metric.is-primary { grid-column: 1 / -1; padding: 20px; border-color: transparent; background: var(--c-brand, var(--brand-primary)); }
-.d2-metric.is-primary :is(.d2-metric-label, .d2-metric-value, .d2-metric-hint) { color: var(--on-brand, #fff); }
+.d2-metric.is-primary :is(.d2-metric-label, .d2-metric-value, .d2-metric-hint) { color: var(--on-brand); }
 .d2-metric.is-primary .d2-metric-value { font-size: 44px; }
 /* قيمة نصية (لا رقم): حجم عنوان — يبقى الرقم الكبير للأرقام فقط */
 .d2-metric-value.is-text { font-size: 20px; line-height: var(--lh-heading); overflow-wrap: normal; }
@@ -41,7 +41,7 @@
 .d2 a.d2-metric.is-primary:hover { filter: brightness(.95); }
 
 /* ---------- البطاقات (الأقسام) ---------- */
-.d2-panel { padding: 16px; border: 1px solid var(--gray-200); border-radius: 16px; background: #fff; min-inline-size: 0; }
+.d2-panel { padding: 16px; border: 1px solid var(--gray-200); border-radius: 16px; background: var(--surface-card); min-inline-size: 0; }
 .d2-panel-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 8px; min-block-size: 40px; }
 .d2-panel-hd h2 { margin: 0; font-size: 17px; font-weight: var(--fw-bold); color: var(--gray-950); }
 .d2-panel-hd .d2-link { font-size: 13.5px; display: inline-flex; align-items: center; min-block-size: 44px; white-space: nowrap; }
@@ -79,11 +79,11 @@
 .d2-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .d2-action {
   display: flex; align-items: center; gap: 10px; min-block-size: 56px; padding: 12px 16px; border: 1px solid var(--gray-200); border-radius: 16px;
-  background: #fff; color: var(--gray-950); font-weight: var(--fw-bold); font-size: 15px; text-decoration: none;
+  background: var(--surface-card); color: var(--gray-950); font-weight: var(--fw-bold); font-size: 15px; text-decoration: none;
   transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .d2-action:hover { border-color: var(--c-brand, var(--brand-primary)); background: var(--brand-primary-subtle); }
-.d2-action.is-primary { border-color: transparent; background: var(--c-brand, var(--brand-primary)); color: var(--on-brand, #fff); }
+.d2-action.is-primary { border-color: transparent; background: var(--c-brand, var(--brand-primary)); color: var(--on-brand); }
 .d2-action.is-primary:hover { filter: brightness(.95); }
 .d2-action:active { transform: translateY(1px); }
 
@@ -93,10 +93,10 @@
 .d2-steps li a { color: inherit; text-decoration: none; font-weight: var(--fw-medium); }
 .d2-step-n { flex: none; display: grid; place-items: center; inline-size: 26px; block-size: 26px; border-radius: 50%; font-size: 13px; font-weight: var(--fw-bold); color: var(--c-brand, var(--brand-primary)); border: 1.5px solid var(--brand-primary-medium); }
 .d2-steps li.is-done { color: var(--gray-500); }
-.d2-steps li.is-done .d2-step-n { color: var(--on-brand, #fff); background: var(--c-brand, var(--brand-primary)); border-color: transparent; }
+.d2-steps li.is-done .d2-step-n { color: var(--on-brand); background: var(--c-brand, var(--brand-primary)); border-color: transparent; }
 
 /* وليّ الأمر: بطاقة ابن */
-.d2-child { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--gray-200); border-radius: 16px; background: #fff; }
+.d2-child { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--gray-200); border-radius: 16px; background: var(--surface-card); }
 .d2-child-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .d2-child-hd h3 { margin: 0; font-size: 18px; font-weight: var(--fw-bold); overflow-wrap: anywhere; }
 .d2-child-line { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
@@ -112,7 +112,7 @@
 /* ---------- شريط الإجراء الثابت (جوال فقط) ---------- */
 .d2-actionbar {
   position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 40; display: flex; gap: 12px;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-block-start: 1px solid var(--gray-200);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface-card); border-block-start: 1px solid var(--gray-200);
 }
 .d2-actionbar .d2-action { flex: 1; justify-content: center; min-block-size: 52px; }
 
@@ -153,7 +153,7 @@
 /* ---------- التنقل السفلي (جوال) ---------- */
 .d2-bottomnav {
   position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 45; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: #fff; border-block-start: 1px solid var(--gray-200);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--surface-card); border-block-start: 1px solid var(--gray-200);
 }
 .d2-bottomnav a, .d2-bottomnav button {
   display: grid; justify-items: center; align-content: center; gap: 2px; min-block-size: 52px; padding: 4px 2px; border: 0; border-radius: 12px;
@@ -201,7 +201,7 @@
 
 /* ---------- حالة التحميل ---------- */
 .d2-skel { display: grid; gap: 16px; }
-.d2-skel > span { display: block; border-radius: 16px; background: linear-gradient(90deg, var(--gray-100) 0%, var(--gray-50) 50%, var(--gray-100) 100%); background-size: 200% 100%; animation: d2-shimmer 1.4s linear infinite; }
+.d2-skel > span { display: block; border-radius: 16px; background: var(--surface-card); background-size: 200% 100%; animation: d2-shimmer 1.4s linear infinite; }
 .d2-skel .h { block-size: 56px; } .d2-skel .m { block-size: 120px; } .d2-skel .p { block-size: 180px; }
 @keyframes d2-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .d2-skel > span { animation: none; } }
@@ -224,10 +224,10 @@
 .d2-trend { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .d2-trend.is-up { color: var(--success); background: var(--success-soft); }
 .d2-trend.is-down { color: var(--warning); background: var(--warning-soft); }
-.d2-metric.is-primary .d2-trend { color: var(--on-brand, #fff); background: color-mix(in srgb, #fff 20%, transparent); }
+.d2-metric.is-primary .d2-trend { color: var(--on-brand); background: color-mix(in srgb, var(--white) 20%, transparent); }
 .d2-spark { display: block; inline-size: 100%; block-size: 56px; margin-block-start: 12px; overflow: visible; }
-.d2-spark-line { fill: none; stroke: var(--on-brand, #fff); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.d2-spark-area { fill: color-mix(in srgb, #fff 16%, transparent); stroke: none; }
+.d2-spark-line { fill: none; stroke: var(--on-brand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.d2-spark-area { fill: color-mix(in srgb, var(--white) 16%, transparent); stroke: none; }
 .d2-metric-bar { display: block; block-size: 4px; margin-block-start: 12px; border-radius: 999px; background: var(--brand-primary-soft); }
 .d2-metric-bar.b2 { background: var(--brand-primary-medium); }
 .d2-metric-bar.b3 { background: var(--c-brand, var(--brand-primary)); }

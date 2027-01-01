@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { BRAND } from '@/lib/brand';
 import { getLocale } from '@/lib/i18n/server';
 import type { Metadata, Viewport } from 'next';
@@ -9,6 +10,7 @@ import { CurrencyProvider } from '@/components/CurrencyProvider';
 import { CURRENCY_COOKIE, DEFAULT_CURRENCY, isCurrency } from '@/lib/currency';
 import LangGate from '@/components/LangGate';
 import PWARegister from '@/components/PWARegister';
+import { splashSeenScript } from '@/lib/splash';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#61428C',
+  themeColor: BRAND_COLORS.primary,
   viewportFit: 'cover', // يتيح env(safe-area-inset-*) — النتوء والشريط السفلي في الجوالات
 };
 
@@ -44,7 +46,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale} dir={dirFor(locale)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + splashSeenScript }} />
       </head>
       <body>
         <LocaleProvider initialLocale={locale}>

@@ -16,7 +16,7 @@
   color: var(--dark, var(--brand-primary-dark));
   margin: 0.4rem 0 0.3rem;
 }
-.legal-updated { font-size: 0.85rem; color: var(--muted, #8b8598); margin-bottom: 1rem; }
+.legal-updated { font-size: 0.85rem; color: var(--muted, var(--text-secondary)); margin-bottom: 1rem; }
 .legal-note {
   background: var(--p-08, color-mix(in srgb, var(--brand-primary) 8%, transparent));
   border: 1px solid var(--p-12, color-mix(in srgb, var(--brand-primary) 16%, transparent));
@@ -35,7 +35,7 @@
 .legal-foot {
   margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border, var(--surface-brand-soft));
   display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
-  font-size: 0.85rem; color: var(--muted, #8b8598);
+  font-size: 0.85rem; color: var(--muted, var(--text-secondary));
 }
 .legal-foot a { font-weight: var(--fw-medium); }
 /* أهداف لمس ≥ 40px */

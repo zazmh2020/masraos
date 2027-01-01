@@ -7,12 +7,12 @@
    ============================================================ */
 
 /* ---------- الهيكل: خلفية بيضاء ---------- */
-.org-app { background: #fff; gap: 12px; padding: 12px; }
-body:has(.org-app) { background: #fff; }
+.org-app { background: var(--surface-card); gap: 12px; padding: 12px; }
+body:has(.org-app) { background: var(--surface-card); }
 
 /* ---------- الشريط الجانبي: أبيض هادئ (بدل الداكن العائم) ---------- */
 .org-app .org-sidebar {
-  background: #fff;
+  background: var(--surface-card);
   color: var(--c-text);
   border: 0;
   border-radius: 0;
@@ -24,14 +24,14 @@ body:has(.org-app) { background: #fff; }
 }
 .org-app .org-fold-toggle {
   width: 36px; height: 36px; border-radius: var(--cr-pill);
-  border: 1px solid var(--c-line-2); background: #fff; color: var(--c-text-2);
+  border: 1px solid var(--c-line-2); background: var(--surface-card); color: var(--c-text-2);
 }
 .org-app .org-fold-toggle:hover { border-color: var(--c-p-30); background: var(--c-p-3); color: var(--c-text); }
 
 .org-app .org-side-profile { border: 1px solid var(--c-line); background: var(--c-surface-2); border-radius: var(--cr-lg); }
 .org-app .org-user-name { color: var(--c-text); }
 .org-app .org-user-role { color: var(--c-muted); font-size: 12.5px; }
-.org-app .org-user-avatar.org-user-avatar-lg { border: 2px solid #fff; box-shadow: 0 0 0 1px var(--c-line-2); }
+.org-app .org-user-avatar.org-user-avatar-lg { border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--c-line-2); }
 
 .org-app .org-nav-divider {
   font-size: 12px; font-weight: var(--fw-medium); letter-spacing: 0; opacity: 1;
@@ -48,7 +48,7 @@ body:has(.org-app) { background: #fff; }
 .org-app .org-nav-child { color: var(--c-text-2); font-size: 13.5px; border-radius: var(--cr-pill); }
 .org-app .org-nav-child:hover { background: var(--c-p-6); color: var(--c-text); }
 .org-app .org-nav-child.is-active { background: var(--c-p-10); color: var(--c-ink); font-weight: var(--fw-medium); }
-.org-app .org-module-count { background: var(--c-ink); color: #fff; }
+.org-app .org-module-count { background: var(--c-ink); color: var(--white); }
 
 @media (min-width: 961px) {
   .org-app.is-collapsed .org-nav-item.is-active { background: var(--c-p-10); }
@@ -57,7 +57,7 @@ body:has(.org-app) { background: #fff; }
 
 /* ---------- الشريط العلوي: شريط مسار نظيف ---------- */
 .org-app .org-topbar {
-  background: #fff;
+  background: var(--surface-card);
   border: 1px solid var(--c-line);
   border-radius: var(--cr-lg);
   box-shadow: none;
@@ -111,7 +111,7 @@ body:has(.org-app) { background: #fff; }
 /* ---------- الأزرار: كبسولات، والأساسي بأعمق درجات الهوية ---------- */
 .org-app .org-btn { min-height: 40px; border-radius: var(--cr-pill); font-size: 14px; padding: 0 18px; }
 /* الزر الرئيسي بلون الهوية الأساسي (نظام الألوان الرسمي)، والداكن عند التمرير */
-.org-app .org-btn-primary { background: var(--c-brand); color: var(--on-brand, #fff); }
+.org-app .org-btn-primary { background: var(--c-brand); color: var(--on-brand); }
 .org-app .org-btn-primary:is(:hover, :active):not(:disabled) { background: var(--c-ink); }
 .org-app .org-btn-outline { border: 1px solid var(--c-line-2); color: var(--c-text); }
 .org-app .org-btn-outline:hover { border-color: var(--c-p-30); color: var(--c-ink); background: var(--c-p-3); }
@@ -133,7 +133,7 @@ body:has(.org-app) { background: #fff; }
 .org-app .dash::before { display: none; }
 .org-app .dash .dash-card,
 .org-app .dash .dash-stat {
-  background: #fff;
+  background: var(--surface-card);
   border: 1px solid var(--c-line);
   border-radius: var(--cr-lg);
   box-shadow: none;
@@ -144,7 +144,7 @@ body:has(.org-app) { background: #fff; }
 .org-app .dash .dash-stat-ic { background: var(--c-p-10); border: 0; color: var(--c-brand); }
 .org-app .dash .dash-ann,
 .org-app .dash .dash-module { background: var(--c-surface-2); border-color: var(--c-line); }
-.org-app .dash .dash-btn { background: var(--c-brand); color: var(--on-brand, #fff); box-shadow: none; }
+.org-app .dash .dash-btn { background: var(--c-brand); color: var(--on-brand); box-shadow: none; }
 .org-app .dash .dash-btn:hover { background: var(--c-ink); }
 .org-app .dash .dash-table th,
 .org-app .dash .dash-table td { border-bottom-color: var(--c-line); }
@@ -278,20 +278,20 @@ body:has(.org-app) { background: #fff; }
    ============================================================ */
 
 /* ---------- ألوان الأيقونات الثنائية داخل لوحة الجهة ---------- */
-.org-app .icon-duo { --icon-line: var(--c-brand); --icon-fill: color-mix(in srgb, var(--c-brand) 26%, #fff); }
-.org-app .icon-shape.is-soft { background: var(--c-p-6); color: var(--c-brand); --icon-fill: color-mix(in srgb, var(--c-brand) 26%, #fff); }
-.org-app .icon-shape.is-solid { background: var(--c-brand); --icon-line: var(--on-brand, #fff); --icon-fill: color-mix(in srgb, var(--on-brand, #fff) 28%, var(--c-brand)); }
-.org-app .icon-shape.is-deep { background: var(--c-ink); --icon-line: #fff; --icon-fill: color-mix(in srgb, var(--c-brand) 60%, #fff); }
+.org-app .icon-duo { --icon-line: var(--c-brand); --icon-fill: color-mix(in srgb, var(--c-brand) 26%, var(--white)); }
+.org-app .icon-shape.is-soft { background: var(--c-p-6); color: var(--c-brand); --icon-fill: color-mix(in srgb, var(--c-brand) 26%, var(--white)); }
+.org-app .icon-shape.is-solid { background: var(--c-brand); --icon-line: var(--on-brand); --icon-fill: color-mix(in srgb, var(--on-brand) 28%, var(--c-brand)); }
+.org-app .icon-shape.is-deep { background: var(--c-ink); --icon-line: var(--white); --icon-fill: color-mix(in srgb, var(--c-brand) 60%, var(--white)); }
 .org-app .icon-shape.is-outline { border-color: var(--c-p-30); color: var(--c-brand); }
 
 /* ---------- القائمة الجانبية: مربع أبيض صغير خلف أيقونة الرابط النشط ---------- */
 .org-app .org-nav-item .org-nav-ic { border-radius: 8px; transition: background-color .15s, box-shadow .15s; }
 .org-app .org-nav-item.is-active .org-nav-ic,
-.org-app .org-nav-grouphd.is-parent-active .org-nav-ic { background: #fff; box-shadow: 0 0 0 6px #fff; }
+.org-app .org-nav-grouphd.is-parent-active .org-nav-ic { background: var(--surface-card); box-shadow: 0 0 0 6px var(--white); }
 
 /* ---------- الشريط العلوي: دوائر بحد ---------- */
 .org-app .tbt-btn,
-.org-app .tbt .lang-toggle { border: 1.5px solid var(--c-p-30); border-radius: 50%; background: #fff; color: var(--c-brand); }
+.org-app .tbt .lang-toggle { border: 1.5px solid var(--c-p-30); border-radius: 50%; background: var(--surface-card); color: var(--c-brand); }
 .org-app .tbt-btn:hover,
 .org-app .tbt .lang-toggle:hover { border-color: var(--c-brand); background: var(--c-p-3); color: var(--c-ink); }
 
@@ -328,26 +328,26 @@ body:has(.org-app) { background: #fff; }
 .org-app :is(.org-btn, .dash-btn, .dash-promo-btn, .calm-btn, .org-icon-btn, .tbt-btn):focus-visible {
   outline: 2px solid var(--c-brand); outline-offset: 2px;
 }
-.org-app :is(.org-btn, .dash-btn, .calm-btn):disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.org-app :is(.org-btn, .dash-btn, .calm-btn):disabled { cursor: not-allowed; transform: none; }
 .org-app .org-btn-sm { min-height: 32px; padding-inline: 12px; font-size: 13px; }
 .org-app .org-btn-lg { min-height: 48px; padding-inline: 24px; font-size: 15px; }
 .org-app :is(.org-btn, .dash-btn) .app-icon { width: 16px; height: 16px; }
 
 /* المتغيّرات */
 .org-app .org-btn-outline,
-.org-app .org-btn-quiet { background: #fff; border: 1px solid var(--c-line-2); color: var(--c-text); }
+.org-app .org-btn-quiet { background: var(--surface-card); border: 1px solid var(--c-line-2); color: var(--c-text); }
 .org-app .org-btn-outline:hover:not(:disabled),
 .org-app .org-btn-quiet:hover:not(:disabled) { border-color: var(--c-brand); color: var(--c-ink); background: var(--c-p-3); }
 .org-app .org-btn-ghost { background: transparent; border: 0; color: var(--c-brand); }
 .org-app .org-btn-ghost:hover:not(:disabled) { background: var(--c-p-6); }
-.org-app .org-btn-danger { background: #fff; border: 1px solid var(--t-rose-2); color: var(--t-rose-ink); }
+.org-app .org-btn-danger { background: var(--surface-card); border: 1px solid var(--t-rose-2); color: var(--t-rose-ink); }
 .org-app .org-btn-danger:hover:not(:disabled) { background: var(--t-rose); }
-.org-app .dash-promo-btn { background: #fff; color: var(--c-ink); }
+.org-app .dash-promo-btn { background: var(--surface-card); color: var(--c-ink); }
 
 /* زر أيقونة فقط: دائرة 40 (و44 على الجوال) — يحتاج aria-label */
 .org-icon-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  border: 1.5px solid var(--c-p-30, var(--brand-primary-medium)); background: #fff; color: var(--c-brand, var(--brand-primary)); cursor: pointer;
+  border: 1.5px solid var(--c-p-30, var(--brand-primary-medium)); background: var(--surface-card); color: var(--c-brand, var(--brand-primary)); cursor: pointer;
 }
 .org-icon-btn:hover { border-color: var(--c-brand, var(--brand-primary)); background: var(--c-p-3, var(--brand-primary-subtle)); }
 
@@ -366,11 +366,11 @@ body:has(.org-app) { background: #fff; }
    ============================================================ */
 
 /* ---------- الشريط الجانبي: بلون الهوية (الافتراضي) أو داكن أو أبيض ---------- */
-[data-sidebar='brand'] { --sb-bg: var(--c-brand); --sb-fg: var(--on-brand, #fff); }
-[data-sidebar='deep'] { --sb-bg: var(--c-ink); --sb-fg: #fff; }
+[data-sidebar='brand'] { --sb-bg: var(--c-brand); --sb-fg: var(--on-brand); }
+[data-sidebar='deep'] { --sb-bg: var(--c-ink); --sb-fg: var(--white); }
 :is([data-sidebar='brand'], [data-sidebar='deep']) {
   --sb-fg-2: color-mix(in srgb, var(--sb-fg) 82%, transparent);
-  --sb-fg-3: color-mix(in srgb, var(--sb-fg) 62%, transparent);
+  --sb-fg-3: color-mix(in srgb, var(--sb-fg) 74%, transparent);
   --sb-hover: color-mix(in srgb, var(--sb-fg) 12%, transparent);
   --sb-line: color-mix(in srgb, var(--sb-fg) 18%, transparent);
 }
@@ -397,12 +397,12 @@ body:has(.org-app) { background: #fff; }
 /* ---------- نمط الأيقونات (للأيقونات المهيّأة: القائمة والأشكال) ---------- */
 [data-icons='line'] .icon-duo .icon-duo-fill { display: none; }
 [data-icons='solid'] .icon-duo.is-tabler-fill { --icon-fill: var(--icon-line); }
-[data-icons='solid'] .icon-duo.is-path-fill { --icon-fill: color-mix(in srgb, var(--icon-line) 45%, #fff); }
+[data-icons='solid'] .icon-duo.is-path-fill { --icon-fill: color-mix(in srgb, var(--icon-line) 45%, var(--white)); }
 
 /* ---------- شكل الأيقونة: النمط المختار يحلّ محلّ «الفاتح» الافتراضي ---------- */
-[data-shape='solid'] .icon-shape.is-soft { background: var(--c-brand); color: var(--on-brand, #fff); --icon-line: var(--on-brand, #fff); --icon-fill: color-mix(in srgb, var(--on-brand, #fff) 28%, var(--c-brand)); }
-[data-shape='deep'] .icon-shape.is-soft { background: var(--c-ink); color: #fff; --icon-line: #fff; --icon-fill: color-mix(in srgb, var(--c-brand) 60%, #fff); }
-[data-shape='outline'] .icon-shape.is-soft { background: #fff; border: 1.5px solid var(--c-p-30); }
+[data-shape='solid'] .icon-shape.is-soft { background: var(--c-brand); color: var(--on-brand); --icon-line: var(--on-brand); --icon-fill: color-mix(in srgb, var(--on-brand) 28%, var(--c-brand)); }
+[data-shape='deep'] .icon-shape.is-soft { background: var(--c-ink); color: var(--white); --icon-line: var(--white); --icon-fill: color-mix(in srgb, var(--c-brand) 60%, var(--white)); }
+[data-shape='outline'] .icon-shape.is-soft { background: var(--surface-card); border: 1.5px solid var(--c-p-30); }
 [data-shape-form='circle'] .icon-shape { border-radius: 50%; }
 
 /* ---------- شكل الأزرار: كبسولة (الافتراضي) أو حواف دائرية ---------- */
@@ -410,8 +410,34 @@ body:has(.org-app) { background: #fff; }
 
 /* لا نمط زجاجي: أسطح الهيكل صلبة دائمًا */
 .org-app .org-content, .org-app .org-topbar, .org-app .org-sidebar { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.org-app .org-content { background: #fff; }
+.org-app .org-content { background: var(--surface-card); }
 
 /* العرض التجريبي: للاستعراض فقط — نُخفي أزرار الحذف كي لا تبدو قابلة للتنفيذ.
    هذا للتجربة فقط؛ المنع الفعلي لكل تعديل في الخادم (src/proxy.ts → DEMO_READONLY). */
 .org-app[data-demo='true'] :is(.org-btn-danger, .ann-del, [data-demo-hide]) { display: none !important; }
+
+/* الدليل الشهري على الجوال: بطاقة يوم واحد بحقول 48px بدل الجدول العريض (الجدول يبقى عبر «عرض الشهر كاملًا») */
+.org-app .qm-day, .org-app .qm-viewtoggle { display: none; }
+@media (max-width: 860px) {
+  .org-app .qm-viewtoggle { display: flex; inline-size: 100%; justify-content: center; margin-block: 12px; }
+  .org-app .qm-sheets:not(.is-month) { display: none; }
+  .org-app .qm-day { display: grid; gap: 12px; min-inline-size: 0; }
+  .qm-day-strip { display: flex; gap: 8px; overflow-x: auto; padding-block: 4px; scrollbar-width: none; }
+  .qm-day-strip::-webkit-scrollbar { display: none; }
+  .qm-day-strip button { position: relative; flex: none; inline-size: 56px; min-block-size: 60px; display: grid; place-content: center; gap: 2px; border: 1px solid var(--c-line); border-radius: var(--cr-md); background: var(--surface-card); color: var(--c-text); font: inherit; }
+  .qm-day-strip small { font-size: 11.5px; color: var(--c-muted); } .qm-day-strip b { font-size: 16px; font-weight: var(--fw-bold); }
+  .qm-day-strip .is-filled::after { content: ''; position: absolute; inset-block-end: 5px; inset-inline-start: calc(50% - 3px); inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--success); }
+  .qm-day-strip .is-on { background: var(--c-brand); border-color: var(--c-brand); color: var(--on-brand); } .qm-day-strip .is-on small { color: inherit; } .qm-day-strip .is-on::after { background: currentColor; }
+  .qm-day-card { border: 1px solid var(--c-line); border-radius: var(--cr-lg); background: var(--surface-card); padding: 16px; }
+  .qm-day-hd { display: flex; align-items: center; justify-content: space-between; margin-block-end: 12px; }
+  .qm-day-hd h3, .qm-day-card h4 { margin: 0; font-size: 17px; font-weight: var(--fw-bold); color: var(--c-ink); }
+  .qm-day-card h4 { display: flex; justify-content: space-between; margin-block: 24px 12px; font-size: 15px; } .qm-day-card h4 b { color: var(--c-brand); }
+  .qm-day-nav { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border: 1px solid var(--c-line); border-radius: 50%; background: var(--surface-card); color: var(--c-brand); } .qm-day-nav:disabled { opacity: .4; }
+  [dir='rtl'] .qm-day-nav svg { transform: scaleX(-1); }
+  .qm-day-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+  .qm-df { display: grid; gap: 4px; min-inline-size: 0; } .qm-df.is-wide { grid-column: 1 / -1; }
+  .qm-df > span { font-size: 13px; font-weight: var(--fw-medium); color: var(--c-text-2); }
+  .org-app .qm-df .qm-in { inline-size: 100%; min-block-size: 48px; padding-inline: 12px; border: 1px solid var(--c-line-2); border-radius: 10px; background: var(--surface-card); font-size: 16px; }
+  .org-app .qm-df .qm-in:disabled { background: var(--c-surface-2); color: var(--c-text-2); }
+  .qm-day-st { min-block-size: 22px; margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--success); } .qm-day-st.is-err { color: var(--error); }
+}

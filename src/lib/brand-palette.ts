@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import type { CSSProperties } from 'react';
 
 /* ============================================================
@@ -62,8 +63,8 @@ export type BrandPalette = {
 
 /** القيم الرسمية (نظام الألوان المعتمد). */
 const OFFICIAL: BrandPalette = {
-  soft: '#D3B3F2', support: '#AE8FD9', primary: '#61428C', deep: '#1B0140',
-  hover: '#42246D', subtle: '#F8F5FF', onBrand: '#ffffff',
+  soft: BRAND_COLORS.soft, support: BRAND_COLORS.support, primary: BRAND_COLORS.primary, deep: BRAND_COLORS.deep,
+  hover: BRAND_COLORS.primary, subtle: BRAND_COLORS.subtle, onBrand: BRAND_COLORS.white,
 };
 
 /** لوحة كاملة من لون واحد — أو null إن كان اللون غير صالح. */
@@ -71,14 +72,14 @@ export function brandPalette(hex?: string | null): BrandPalette | null {
   if (!hex || !HEX_RE.test(hex)) return null;
   const base = hex.startsWith('#') ? hex : `#${hex}`;
   // لون الهوية الرسمي لمسرى: القيم الرسمية حرفيًا
-  if (base.toUpperCase() === '#61428C') return { ...OFFICIAL };
+  if (base.toUpperCase() === BRAND_COLORS.primary) return { ...OFFICIAL };
   const [h, s0, l0] = rgbToHsl(...hexToRgb(base));
   const s = clamp(s0, 0.12, 0.95);
   const mk = (l: number, sat: number) => toHex(...hslToRgb(h, clamp(sat, 0, 1), l / 100));
   // الأساسي: لون الجهة نفسه مع سقف للسطوع حتى يبقى النص الأبيض بتباين ≥ 4.5:1
   let primaryL = clamp(l0 * 100, 18, 46);
   let primary = mk(primaryL, s);
-  while (contrastRatio(primary, '#ffffff') < 4.5 && primaryL > 18) { primaryL -= 2; primary = mk(primaryL, s); }
+  while (contrastRatio(primary, BRAND_COLORS.white) < 4.5 && primaryL > 18) { primaryL -= 2; primary = mk(primaryL, s); }
   return {
     // سقف للتشبّع في الدرجات الفاتحة حتى تبقى هادئة مع الألوان المشبعة
     soft: mk(83, Math.min(s * 2.1, 0.72)),     // ≈ #D3B3F2 للون الرسمي
@@ -87,7 +88,7 @@ export function brandPalette(hex?: string | null): BrandPalette | null {
     deep: mk(13, s * 2.6),          // ≈ #1B0140
     hover: mk(Math.max(primaryL - 12, 10), s * 1.4),
     subtle: mk(97.5, Math.min(s * 2.1, 0.72)), // ≈ #F8F5FF
-    onBrand: contrastRatio(primary, '#ffffff') >= 4.5 ? '#ffffff' : '#1a1126',
+    onBrand: contrastRatio(primary, BRAND_COLORS.white) >= 4.5 ? BRAND_COLORS.white : BRAND_COLORS.ink,
   };
 }
 

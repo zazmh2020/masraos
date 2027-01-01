@@ -1,6 +1,7 @@
+@import '../styles/colors.css';
 @import '../styles/tokens.css';
+@import '../styles/latin.css';
 @import '../styles/base.css';
-@import '../styles/dark.css';
 @import '../styles/interface-system.css';
 @import '../styles/color-roles.css';
 
@@ -61,7 +62,7 @@
 .icon-duo .icon-duo-fill { color: var(--icon-fill); }
 .icon-duo .icon-duo-line { color: var(--icon-line); }
 /* على الأسطح الداكنة */
-.on-deep .icon-duo, .icon-duo.on-deep { --icon-line: #FFFFFF; --icon-fill: var(--brand-primary-medium); }
+.on-deep .icon-duo, .icon-duo.on-deep { --icon-line: var(--white); --icon-fill: var(--brand-primary-medium); }
 .icon-solid { color: var(--icon-line, var(--brand-primary)); }
 
 /* أيقونة داخل شكل (<IconShape />) — مسافات من شبكة 4px */
@@ -74,8 +75,8 @@
 .icon-shape.is-square { border-radius: 12px; }
 .icon-shape.is-square.is-xl { border-radius: 16px; }
 .icon-shape.is-soft { background: var(--brand-primary-subtle); color: var(--brand-primary); --icon-fill: var(--brand-primary-soft); }
-.icon-shape.is-solid { background: var(--brand-primary); color: var(--on-brand, #FFFFFF); --icon-line: #FFFFFF; --icon-fill: var(--brand-primary-medium); }
-.icon-shape.is-deep { background: var(--brand-primary-dark); color: var(--brand-primary-soft); --icon-line: #FFFFFF; --icon-fill: var(--brand-primary-medium); }
+.icon-shape.is-solid { background: var(--brand-primary); color: var(--on-brand); --icon-line: var(--white); --icon-fill: var(--brand-primary-medium); }
+.icon-shape.is-deep { background: var(--brand-primary-dark); color: var(--brand-primary-soft); --icon-line: var(--white); --icon-fill: var(--brand-primary-medium); }
 .icon-shape.is-outline { background: var(--white); border: 1.5px solid var(--brand-primary-medium); color: var(--brand-primary); }
 /* المعبّأ المركّب: التعبئة والخط بلون واحد */
 .icon-solid-composite { --icon-fill: var(--brand-primary-medium); } /* تعبئة مساندة قوية تحت خط أساسي: معبّأ مع بقاء التفاصيل */

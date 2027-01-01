@@ -1,7 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 interface RevealProps {
   children: ReactNode;
@@ -11,21 +10,28 @@ interface RevealProps {
 }
 
 /**
- * غلاف بسيط: يُدخل عناصره بلطف عند ظهورها في النافذة.
- * الحركة هادئة ودقيقة — 0.5s + إزاحة صغيرة للأعلى، وتُلغى لمن يفضّل تقليل الحركة.
+ * يُدخل محتواه بلطف عند ظهوره في النافذة (0.5s + إزاحة صغيرة).
+ * المحتوى ظاهر أصلًا في HTML: يُخفى بعد تشغيل JavaScript فقط إن كان أسفل الشاشة،
+ * ويظهر أيضًا إن تجاوزه المستخدم بتمرير سريع أو برابط داخلي — فلا يبقى قسم فارغ.
  */
 export default function Reveal({ children, delay = 0, y = 20, className }: RevealProps) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 0.61, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    const clear = () => { el.style.opacity = ''; el.style.transform = ''; el.style.transition = ''; };
+    el.style.opacity = '0';
+    el.style.transform = `translateY(${y}px)`;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      el.style.transition = `opacity 0.5s var(--ease-out) ${delay}s, transform 0.5s var(--ease-out) ${delay}s`;
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }, { rootMargin: '1000000px 0px -50px 0px' });
+    io.observe(el);
+    return () => { io.disconnect(); clear(); };
+  }, [delay, y]);
+  return <div ref={ref} className={className}>{children}</div>;
 }

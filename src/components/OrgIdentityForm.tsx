@@ -1,5 +1,6 @@
 'use client';
 
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useT } from '@/lib/i18n/LocaleProvider';
@@ -31,8 +32,8 @@ export default function OrgIdentityForm(p: Props) {
   const router = useRouter();
 
   const [enabled, setEnabled] = useState(!!p.brandColor);
-  const [color, setColor] = useState((p.brandColor ?? '') || '#61428C');
-  const [accent, setAccent] = useState((p.brandAccent ?? '') || '#2F9E7E');
+  const [color, setColor] = useState((p.brandColor ?? '') || BRAND_COLORS.primary);
+  const [accent, setAccent] = useState((p.brandAccent ?? '') || BRAND_COLORS.deep);
   const [logoUrl, setLogoUrl] = useState(p.logoUrl ?? '');
   const [faviconUrl, setFaviconUrl] = useState(p.faviconUrl ?? '');
   const [coverUrl, setCoverUrl] = useState(p.coverUrl ?? '');
@@ -73,8 +74,8 @@ export default function OrgIdentityForm(p: Props) {
     } finally { setBusy(false); }
   }
 
-  const primary = enabled ? color : '#61428C';
-  const secondary = enabled ? accent : '#2F9E7E';
+  const primary = enabled ? color : BRAND_COLORS.primary;
+  const secondary = enabled ? accent : BRAND_COLORS.deep;
 
   return (
     <form className="org-form oid-form" onSubmit={save}>
@@ -116,14 +117,14 @@ export default function OrgIdentityForm(p: Props) {
             <label htmlFor="oid-color">{t('brand.primaryColor')}</label>
             <div className="brand-color-row">
               <input id="oid-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} />
-              <input type="text" dir="ltr" value={color} onChange={(e) => setColor(e.target.value)} placeholder="#61428C" />
+              <input type="text" dir="ltr" value={color} onChange={(e) => setColor(e.target.value)} placeholder={BRAND_COLORS.primary} />
             </div>
           </div>
           <div className="org-field">
             <label htmlFor="oid-accent">{t('aorg.id.accent')}</label>
             <div className="brand-color-row">
               <input id="oid-accent" type="color" value={accent} onChange={(e) => setAccent(e.target.value)} />
-              <input type="text" dir="ltr" value={accent} onChange={(e) => setAccent(e.target.value)} placeholder="#2F9E7E" />
+              <input type="text" dir="ltr" value={accent} onChange={(e) => setAccent(e.target.value)} placeholder={BRAND_COLORS.deep} />
             </div>
           </div>
         </div>

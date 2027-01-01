@@ -12,9 +12,9 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
-export default function AttendanceView({ halaqat }: { halaqat: Halaqa[] }) {
+export default function AttendanceView({ halaqat, initialId }: { halaqat: Halaqa[]; initialId?: string }) {
   const { t } = useLocale();
-  const [halaqaId, setHalaqaId] = useState(halaqat[0]?.id ?? '');
+  const [halaqaId, setHalaqaId] = useState((halaqat.find((h) => h.id === initialId) ?? halaqat[0])?.id ?? '');
   const [date, setDate] = useState(today());
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);

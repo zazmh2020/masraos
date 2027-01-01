@@ -83,7 +83,17 @@ export default async function OrgLayout({
       ? ([{
           kind: 'group', label: t('onav.education'), icon: 'education',
           children: [
-            { href: `${base}/education`, label: t('onav.eduOverview'), match: [`${base}/education`] },
+            { href: `${base}/education`, label: t('onav.eduOverview') },
+            // الصفحات اليومية — بنفس شرط دخول صفحاتها (canViewEducation)
+            ...(canViewEducation(r)
+              ? [
+                  { href: `${base}/education/students`, label: t('pg.students.title') },
+                  { href: `${base}/education/halaqat`, label: t('pg.halaqat.title') },
+                  { href: `${base}/education/attendance`, label: t('pg.attendance.title') },
+                  { href: `${base}/education/memorization`, label: t('pg.memorization.title') },
+                  { href: `${base}/education/monthly`, label: t('qm.title') },
+                ]
+              : []),
             { href: `${base}/education/my-halaqat`, label: t('onav.myHalaqat') },
             { href: `${base}/education/plans`, label: t('onav.plans') },
             { href: `${base}/education/competitions`, label: t('onav.competitions') },
@@ -158,7 +168,14 @@ export default async function OrgLayout({
           { href: `${base}/guardian`, label: t('bn.children'), icon: 'users' as const },
           { href: `${base}/notifications`, label: t('bn.alerts'), icon: 'notifications' as const },
         ]
-      : undefined;
+      : user.role === 'STUDENT'
+        ? [
+            { href: base, label: t('bn.home'), icon: 'home' as const },
+            ...(moduleEnabled(md, 'events') ? [{ href: `${base}/events`, label: t('onav.events'), icon: 'events' as const }] : []),
+            { href: `${base}/messages`, label: t('onav.messages'), icon: 'messages' as const },
+            { href: `${base}/notifications`, label: t('bn.alerts'), icon: 'notifications' as const },
+          ]
+        : undefined;
 
   return (
     <OrgShell

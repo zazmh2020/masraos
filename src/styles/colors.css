@@ -1,0 +1,181 @@
+/* ============================================================
+   مَسرى | MASRA — ملف الألوان المركزي (المصدر الوحيد للألوان)
+   ------------------------------------------------------------
+   · لا يُكتب أي لون مباشر (HEX / rgb / white / black) خارج هذا الملف.
+     يفحص ذلك تلقائيًا: src/lib/color-guard.test.ts
+   · في المكوّنات استخدم «الأدوار» (القسم 2 وما بعده) لا القيم الخام.
+   · القيم نفسها للسياقات التي لا تقرأ CSS (البريد، manifest): src/lib/brand-colors.ts
+   · المعاينة الحيّة: /design/style-guide
+   ============================================================ */
+
+/* ---------- 1) اللوحة الرسمية: القيم الخام ---------- */
+:root {
+  /* الهوية */
+  --masra-primary: #61428C; /* الأساسي */
+  --masra-deep: #1B0140;    /* الداكن */
+  --masra-support: #AE8FD9; /* المساند */
+  --masra-soft: #D3B3F2;    /* الفاتح */
+  --masra-ink: #1A1126;     /* الحبري */
+
+  /* المحايدة */
+  --white: #FFFFFF;
+  --gray-50: #FAF7FE;  /* Off White */
+  --gray-100: #F0F5F9; /* Light Gray */
+  --gray-400: #94A3B8; /* Gray: للمعطّل والزخرفي فقط، تباينه أقل من 4.5:1 */
+  --gray-800: #334155; /* Charcoal */
+
+  /* الحالات: للتنبيهات والرسائل والشارات فقط */
+  --success-base: #22C55E;
+  --error-base: #EF4444;
+  --warning-base: #F59E0B;
+  --info-base: #3B82F6;
+
+  /* المناسبات والحملات: للتصاميم الموسمية فقط، لا للواجهة اليومية */
+  --occasion-golden: #C9A86A;
+  --occasion-green: #6F9B7A;
+  --occasion-blue: #7FA7D9;
+  --occasion-pink: #C78FBF;
+  --occasion-beige: #E7D9C8;
+
+  /* درجات مشتقة من القيم أعلاه (لا ألوان جديدة) */
+  --gray-200: color-mix(in srgb, var(--gray-400) 32%, var(--white));
+  --gray-600: color-mix(in srgb, var(--gray-800) 78%, var(--gray-400));
+  --gray-950: var(--masra-ink);
+  --off-white: var(--gray-50);
+  --gray-300: var(--gray-200);
+  --gray-500: var(--gray-600);
+  --gray-700: var(--gray-800);
+  --gray-900: var(--gray-950);
+
+  /* نص الحالة أغمق من لونها الرسمي ليحقق تباين 4.5:1، والخلفية أفتح */
+  --success: color-mix(in srgb, var(--success-base) 52%, #000);
+  --success-soft: color-mix(in srgb, var(--success-base) 12%, var(--white));
+  --success-line: color-mix(in srgb, var(--success-base) 38%, var(--white));
+  --warning: color-mix(in srgb, var(--warning-base) 50%, #000);
+  --warning-soft: color-mix(in srgb, var(--warning-base) 12%, var(--white));
+  --warning-line: color-mix(in srgb, var(--warning-base) 42%, var(--white));
+  --error: color-mix(in srgb, var(--error-base) 72%, #000);
+  --error-soft: color-mix(in srgb, var(--error-base) 10%, var(--white));
+  --error-line: color-mix(in srgb, var(--error-base) 34%, var(--white));
+  --info: color-mix(in srgb, var(--info-base) 72%, #000);
+  --info-soft: color-mix(in srgb, var(--info-base) 10%, var(--white));
+  --info-line: color-mix(in srgb, var(--info-base) 34%, var(--white));
+}
+
+/* ---------- لون الهوية الفعّال ----------
+   لوحة كل جهة (.org-app) تعيد تعريف هذه المجموعة بلون الجهة عبر brandVars().
+   لذلك تُحسب كل الأدوار التالية على الجذر وعلى غلاف الجهة معًا. */
+:root {
+  --purple-100: var(--masra-soft);
+  --purple-300: var(--masra-support);
+  --purple-500: var(--masra-primary);
+  --purple-700: var(--masra-primary);
+  --purple-900: var(--masra-deep);
+
+  --brand-primary: var(--masra-primary);
+  --brand-primary-dark: var(--masra-deep);
+  --brand-primary-medium: var(--masra-support);
+  --brand-primary-soft: var(--masra-soft);
+  --brand-primary-subtle: #F8F5FF; /* نهاية التدرج الخفيف الرسمي */
+  --on-brand: var(--white);
+}
+
+/* ---------- 2) الأدوار: وظيفة كل لون ---------- */
+:root, .org-app, .brand-scope {
+  /* الأساسي والثانوي والتمييز */
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-primary-dark);
+  --color-accent: var(--brand-primary-medium);
+  --accent: var(--brand-primary);
+  --accent-strong: var(--brand-primary-dark);
+
+  /* الخلفيات */
+  --bg: var(--white);
+  --bg-deep: var(--brand-primary-dark);
+  --surface-page: var(--gray-50);
+  --surface-secondary: var(--gray-100);
+  --surface-brand-soft: var(--brand-primary-subtle);
+
+  /* البطاقات والنوافذ */
+  --surface: var(--white);
+  --surface-card: var(--white);
+  --overlay: color-mix(in srgb, var(--masra-ink) 55%, transparent);
+
+  /* النصوص */
+  --text: var(--text-primary);
+  --text-primary: var(--gray-950);
+  --text-strong: var(--brand-primary-dark);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-500);
+  --text-disabled: var(--gray-400);
+  --text-link: var(--brand-primary);
+  --text-on-deep: color-mix(in srgb, var(--white) 78%, transparent);
+  --text-on-deep-strong: var(--white);
+  --text-on-deep-muted: var(--brand-primary-soft);
+  --on-brand-muted: var(--brand-primary-subtle);
+
+  /* الحدود */
+  --border-default: var(--gray-200);
+  --border-brand: var(--brand-primary-soft);
+  --line: var(--border-default);
+  --line-strong: var(--border-brand);
+  --line-on-deep: color-mix(in srgb, var(--white) 14%, transparent);
+
+  /* الأيقونات */
+  --icon-default: var(--gray-600);
+  --icon-muted: var(--gray-400);
+  --icon-brand: var(--brand-primary);
+
+  /* لون التمييز القديم (ذهبي سابقًا) يشير إلى المساند الرسمي */
+  --gold-500: var(--brand-primary-medium);
+  --gold-600: var(--brand-primary);
+  --gold-soft: var(--surface-brand-soft);
+
+  /* ---------- 3) حالات التفاعل الموحّدة ---------- */
+  --state-hover-bg: color-mix(in srgb, var(--brand-primary) 6%, var(--white));
+  --state-active-bg: color-mix(in srgb, var(--brand-primary) 14%, var(--white));
+  --state-selected-bg: color-mix(in srgb, var(--brand-primary) 10%, var(--white));
+  --state-selected-text: var(--brand-primary-dark);
+  --state-selected-border: var(--brand-primary);
+  --state-disabled-bg: var(--surface-secondary);
+  --state-disabled-text: var(--gray-600);
+  --state-disabled-border: var(--border-default);
+  --focus-ring: var(--brand-primary);
+  --focus-ring-on-deep: var(--brand-primary-soft);
+  --focus-halo: color-mix(in srgb, var(--brand-primary) 18%, transparent);
+
+  --btn-bg: var(--brand-primary);
+  --btn-bg-hover: color-mix(in srgb, var(--brand-primary) 72%, var(--brand-primary-dark));
+  --btn-bg-active: var(--brand-primary-dark);
+  --btn-text: var(--on-brand);
+  --btn-danger: var(--error);
+  --btn-danger-hover: color-mix(in srgb, var(--error) 82%, var(--masra-ink));
+
+  --field-bg: var(--surface-card);
+  --field-border: var(--gray-400);
+  --field-border-hover: var(--brand-primary-medium);
+  --field-border-focus: var(--brand-primary);
+  --field-border-error: var(--error);
+
+  /* ---------- 4) الرسوم البيانية: درجات الهوية فقط ---------- */
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-primary-medium);
+  --chart-3: var(--brand-primary-dark);
+  --chart-4: var(--brand-primary-soft);
+  --chart-grid: var(--border-default);
+  --chart-label: var(--text-secondary);
+
+  /* ---------- 5) التدرجات الرسمية ---------- */
+  --gradient-primary: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
+  --gradient-soft: linear-gradient(135deg, var(--brand-primary-soft), var(--brand-primary-medium));
+  --gradient-subtle: linear-gradient(180deg, var(--white), var(--brand-primary-subtle));
+
+  /* ---------- 6) الظلال: من الحبري ---------- */
+  --shadow-card-subtle: 0 2px 6px -2px color-mix(in srgb, var(--masra-ink) 6%, transparent), 0 10px 24px -12px color-mix(in srgb, var(--brand-primary-dark) 12%, transparent);
+  --sh-1: 0 1px 2px color-mix(in srgb, var(--masra-ink) 6%, transparent);
+  --sh-2: 0 1px 2px color-mix(in srgb, var(--masra-ink) 6%, transparent), 0 10px 26px -18px color-mix(in srgb, var(--masra-ink) 24%, transparent);
+  --sh-3: 0 2px 4px color-mix(in srgb, var(--masra-ink) 7%, transparent), 0 22px 48px -28px color-mix(in srgb, var(--masra-ink) 35%, transparent);
+  --sh-4: 0 8px 24px -8px color-mix(in srgb, var(--masra-ink) 22%, transparent), 0 30px 60px -30px color-mix(in srgb, var(--masra-ink) 40%, transparent);
+  --shadow-soft: var(--sh-2);
+  --shadow-lift: var(--sh-3);
+}

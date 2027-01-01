@@ -1,3 +1,5 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
+
 /* ============================================================
    Code 39 — توليد باركود SVG (بلا مكتبة أو خط خارجي)
    يقرأه قارئ USB الليزري كالنظام القديم. لكل رمز 9 عناصر (5 أعمدة + 4 فراغات)
@@ -60,5 +62,5 @@ export function code39Svg(
     x += N; // فراغ فاصل ضيّق بين الرموز
   }
   const totalW = x - N + quiet;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW.toFixed(2)} ${height}" width="100%" height="${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${String(value)}"><rect x="0" y="0" width="${totalW.toFixed(2)}" height="${height}" fill="#fff"/><g fill="#000">${bars.join('')}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW.toFixed(2)} ${height}" width="100%" height="${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${String(value)}"><rect x="0" y="0" width="${totalW.toFixed(2)}" height="${height}" fill="${BRAND_COLORS.white}"/><g fill="${BRAND_COLORS.ink}">${bars.join('')}</g></svg>`;
 }
