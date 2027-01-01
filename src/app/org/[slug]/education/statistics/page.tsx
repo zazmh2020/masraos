@@ -87,15 +87,15 @@ export default async function StatisticsPage({ params }: { params: Promise<{ slu
         {/* منحنى الحفظ والمراجعة */}
         <section className="org-panel">
           <div className="astat-head"><h3>{t('astat.memoTrend')}</h3>
-            <span className="fin-legend"><span className="fin-dot" style={{ background: '#61428C' }} />{t('status.memoKind.NEW')}<span className="fin-dot" style={{ background: '#2f9e7e', marginInlineStart: '0.5rem' }} />{t('status.memoKind.REVIEW')}</span>
+            <span className="fin-legend"><span className="fin-dot" style={{ background: 'var(--chart-1)' }} />{t('status.memoKind.NEW')}<span className="fin-dot" style={{ background: 'var(--chart-2)', marginInlineStart: '0.5rem' }} />{t('status.memoKind.REVIEW')}</span>
           </div>
           {memos.length === 0 ? <p className="org-panel-sub">{t('rep.noData')}</p> : (
             <div className="astat-bars">
               {months.map((m, i) => (
                 <div key={m.key} className="astat-bar-col">
                   <div className="astat-stack" title={`${memoNew[i]} + ${memoReview[i]}`}>
-                    <span className="astat-seg" style={{ height: `${(memoReview[i] / memoMax) * 100}%`, background: '#2f9e7e' }} />
-                    <span className="astat-seg" style={{ height: `${(memoNew[i] / memoMax) * 100}%`, background: '#61428C' }} />
+                    <span className="astat-seg" style={{ height: `${(memoReview[i] / memoMax) * 100}%`, background: 'var(--chart-2)' }} />
+                    <span className="astat-seg" style={{ height: `${(memoNew[i] / memoMax) * 100}%`, background: 'var(--chart-1)' }} />
                   </div>
                   <span className="astat-lbl">{m.label}</span>
                 </div>
@@ -109,10 +109,10 @@ export default async function StatisticsPage({ params }: { params: Promise<{ slu
           <div className="astat-head"><h3>{t('astat.consistency')}</h3></div>
           {!line ? <p className="org-panel-sub">{t('rep.noData')}</p> : (
             <svg className="astat-line" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={t('astat.consistency')}>
-              {[0, 50, 100].map((g) => { const y = top0 + usableH * (1 - g / 100); return <line key={g} x1="0" y1={y} x2={W} y2={y} stroke="rgba(43,26,78,0.08)" strokeDasharray="3 5" />; })}
-              <path d={line} fill="none" stroke="#1f7a5a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              {pts.map((p, i) => attRate[i] !== null ? <g key={i}><circle cx={p[0]} cy={p[1]} r="3.5" fill="#1f7a5a" /><text x={p[0]} y={p[1] - 8} textAnchor="middle" fontSize="11" fill="#1f7a5a">{attRate[i]}%</text></g> : null)}
-              {months.map((m, i) => <text key={m.key} x={pts[i][0]} y={H - 8} textAnchor="middle" fontSize="12" fill="#8a83a0">{m.label}</text>)}
+              {[0, 50, 100].map((g) => { const y = top0 + usableH * (1 - g / 100); return <line key={g} x1="0" y1={y} x2={W} y2={y} stroke="var(--chart-grid)" strokeDasharray="3 5" />; })}
+              <path d={line} fill="none" stroke="var(--chart-1)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              {pts.map((p, i) => attRate[i] !== null ? <g key={i}><circle cx={p[0]} cy={p[1]} r="3.5" fill="var(--chart-1)" /><text x={p[0]} y={p[1] - 8} textAnchor="middle" fontSize="11" fill="var(--chart-1)">{attRate[i]}%</text></g> : null)}
+              {months.map((m, i) => <text key={m.key} x={pts[i][0]} y={H - 8} textAnchor="middle" fontSize="12" fill="var(--chart-label)">{m.label}</text>)}
             </svg>
           )}
         </section>

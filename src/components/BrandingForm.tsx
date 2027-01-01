@@ -1,5 +1,6 @@
 'use client';
 
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useT } from '@/lib/i18n/LocaleProvider';
@@ -26,7 +27,7 @@ export default function BrandingForm({
 }) {
   const t = useT();
   const router = useRouter();
-  const [color, setColor] = useState((initialColor ?? '') || '#61428C');
+  const [color, setColor] = useState((initialColor ?? '') || BRAND_COLORS.primary);
   const [enabled, setEnabled] = useState(!!initialColor);
   const [logoUrl, setLogoUrl] = useState(initialLogo ?? '');
   const [status, setStatus] = useState<{ kind: 'ok' | 'error'; msg: string } | null>(null);
@@ -66,7 +67,7 @@ export default function BrandingForm({
     } finally { setBusy(false); }
   }
 
-  const shown = enabled ? color : '#61428C';
+  const shown = enabled ? color : BRAND_COLORS.primary;
 
   return (
     <form className="org-form brand-form" onSubmit={save}>
@@ -93,7 +94,7 @@ export default function BrandingForm({
           <label htmlFor="bc">{t('brand.primaryColor')}</label>
           <div className="brand-color-row">
             <input id="bc" type="color" value={color} onChange={(e) => setColor(e.target.value)} />
-            <input type="text" dir="ltr" value={color} onChange={(e) => setColor(e.target.value)} placeholder="#61428C" />
+            <input type="text" dir="ltr" value={color} onChange={(e) => setColor(e.target.value)} placeholder={BRAND_COLORS.primary} />
           </div>
         </div>
       )}

@@ -41,7 +41,7 @@
 
 .billing-opt.is-active {
   background: var(--purple-500);
-  color: #fff;
+  color: var(--white);
   box-shadow: var(--shadow-soft);
 }
 
@@ -51,13 +51,13 @@
   font-size: 0.65rem;
   padding: 0.1rem 0.45rem;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.22);
+  background: color-mix(in srgb, var(--white) 22%, transparent);
   color: inherit;
   white-space: nowrap;
 }
 .billing-opt:not(.is-active) .billing-save {
   background: var(--purple-500);
-  color: #fff;
+  color: var(--white);
 }
 
 .pricing-grid {
@@ -85,7 +85,7 @@
 
 .plan-card.is-featured {
   border-color: transparent;
-  background: linear-gradient(180deg, #ffffff 0%, var(--surface-brand-soft) 100%);
+  background: var(--surface-card);
   box-shadow: 0 30px 70px -34px color-mix(in srgb, var(--brand-primary-dark) 55%, transparent), 0 0 0 1.5px var(--purple-500);
   transform: translateY(-8px);
 }
@@ -96,7 +96,7 @@
   inset-inline-start: 50%;
   transform: translateX(50%);
   background: var(--purple-900);
-  color: #fff;
+  color: var(--white);
   font-family: var(--font-display);
   font-weight: var(--fw-bold);
   font-size: 0.72rem;
@@ -203,7 +203,7 @@
 .plan-cta:hover { background: var(--purple-100); }
 .plan-cta.is-primary {
   background: var(--purple-500);
-  color: #fff;
+  color: var(--white);
   border-color: var(--purple-500);
 }
 .plan-cta.is-primary:hover { background: var(--purple-700); border-color: var(--purple-700); }
@@ -224,12 +224,12 @@
 /* ---------- ضبط داخل الواجهة الرئيسية (.mdl) ---------- */
 .mdl .mdl-pricing { margin-top: 2.5rem; }
 .mdl .plan-cta { color: var(--purple-700); border-color: var(--purple-500); }
-.mdl .plan-cta.is-primary { color: #fff; background: var(--purple-500); border-color: var(--purple-500); }
-.mdl .plan-cta.is-primary:hover { color: #fff; background: var(--purple-700); border-color: var(--purple-700); }
+.mdl .plan-cta.is-primary { color: var(--white); background: var(--purple-500); border-color: var(--purple-500); }
+.mdl .plan-cta.is-primary:hover { color: var(--white); background: var(--purple-700); border-color: var(--purple-700); }
 .mdl .plan-name, .mdl .plan-amount { color: var(--purple-900); }
 
 /* مؤشّر الاستحقاق الدائم في بطاقة الباقة — كتلة واضحة مكوّنة من عنوان + وصف */
-.plan-entitlement { display: flex; flex-direction: column; gap: 0.4rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--border, #ececf0); text-align: start; }
+.plan-entitlement { display: flex; flex-direction: column; gap: 0.4rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--border, var(--border-default)); text-align: start; }
 .plan-ent-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .plan-ent-title { font-size: 0.92rem; font-weight: var(--fw-bold); color: var(--p, var(--brand-primary)); }
 .plan-ent-optional { font-size: 0.66rem; font-weight: var(--fw-bold); color: var(--p, var(--brand-primary)); background: color-mix(in srgb, var(--brand-primary) 10%, transparent); border-radius: 100px; padding: 0.12rem 0.55rem; white-space: nowrap; }
@@ -245,13 +245,13 @@
   gap: 1rem 1.5rem; flex-wrap: wrap;
   max-width: 820px; margin: 0 auto 2.2rem; text-align: start;
   padding: 1.3rem 1.6rem; border-radius: var(--radius-lg, 22px);
-  background: linear-gradient(135deg, var(--p-08, color-mix(in srgb, var(--brand-primary) 8%, transparent)), var(--p-12, color-mix(in srgb, var(--brand-primary) 12%, transparent)));
+  background: var(--state-hover-bg);
   border: 1px solid var(--border, var(--border-default));
 }
 .mdl .adv-cta-tx { flex: 1 1 260px; min-width: 0; }
 .mdl .adv-cta-badge {
   display: inline-block; font-size: 0.72rem; font-weight: var(--fw-bold); letter-spacing: 0.02em;
-  color: var(--p, var(--brand-primary)); background: var(--white, #fff);
+  color: var(--p, var(--brand-primary)); background: var(--white);
   border: 1px solid var(--border, var(--border-default)); border-radius: 100px; padding: 0.2rem 0.7rem; margin-bottom: 0.6rem;
 }
 .mdl .adv-cta h3 { font-size: clamp(1.1rem, 2.4vw, 1.35rem); margin: 0 0 0.35rem; }
@@ -267,7 +267,7 @@
 .mdl .adv-modal {
   position: relative; display: flex; flex-direction: column;
   width: min(560px, 100%); max-height: min(90vh, 760px);
-  background: var(--white, #fff); border-radius: var(--radius-lg, 22px);
+  background: var(--white); border-radius: var(--radius-lg, 22px);
   box-shadow: var(--shadow-lg, 0 30px 80px -40px color-mix(in srgb, var(--brand-primary-dark) 55%, transparent));
   overflow: hidden;
 }
@@ -284,7 +284,7 @@
 .mdl .adv-head h2 { font-size: 1.15rem; }
 .mdl .adv-x {
   flex: 0 0 auto; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 10px; border: 1px solid var(--border, var(--border-default)); background: var(--white, #fff);
+  border-radius: 10px; border: 1px solid var(--border, var(--border-default)); background: var(--white);
   color: var(--muted, var(--text-secondary)); cursor: pointer; transition: all 0.18s var(--ease, ease);
 }
 .mdl .adv-x:hover { color: var(--dark, var(--brand-primary-dark)); border-color: var(--p, var(--brand-primary)); }
@@ -306,7 +306,7 @@
 .mdl .adv-opt {
   display: flex; align-items: center; gap: 0.75rem; width: 100%; text-align: start;
   min-height: 52px; padding: 0.75rem 0.95rem; cursor: pointer;
-  background: var(--white, #fff); border: 1.5px solid var(--border, var(--border-default)); border-radius: 14px;
+  background: var(--white); border: 1.5px solid var(--border, var(--border-default)); border-radius: 14px;
   font-family: inherit; font-size: 0.98rem; font-weight: var(--fw-bold); color: var(--text, var(--text-primary));
   transition: border-color 0.16s var(--ease, ease), background 0.16s var(--ease, ease), transform 0.12s var(--ease, ease);
 }
@@ -315,7 +315,7 @@
 .mdl .adv-opt.is-selected { border-color: var(--p, var(--brand-primary)); background: var(--p-08, color-mix(in srgb, var(--brand-primary) 8%, transparent)); color: var(--dark, var(--brand-primary-dark)); }
 .mdl .adv-opt-mark {
   flex: 0 0 auto; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 50%; border: 2px solid var(--border, var(--border-default)); color: #fff; transition: all 0.16s var(--ease, ease);
+  border-radius: 50%; border: 2px solid var(--border, var(--border-default)); color: var(--white); transition: all 0.16s var(--ease, ease);
 }
 .mdl .adv-opt.is-multi .adv-opt-mark { border-radius: 7px; }
 .mdl .adv-opt.is-selected .adv-opt-mark { background: var(--p, var(--brand-primary)); border-color: var(--p, var(--brand-primary)); }
@@ -378,9 +378,9 @@
   width: 100%; padding: 0.7rem 0.85rem; font-family: inherit; font-size: 0.95rem; color: var(--text, var(--text-primary));
   background: var(--bg, var(--surface-page)); border: 1.5px solid var(--border, var(--border-default)); border-radius: 12px; transition: border-color 0.16s var(--ease, ease);
 }
-.mdl .adv-field input:focus, .mdl .adv-field textarea:focus { outline: none; border-color: var(--p, var(--brand-primary)); background: var(--white, #fff); }
+.mdl .adv-field input:focus, .mdl .adv-field textarea:focus { outline: none; border-color: var(--p, var(--brand-primary)); background: var(--white); }
 .mdl .adv-field textarea { resize: vertical; min-height: 68px; }
-.mdl .adv-alert { background: #fdecec; color: #b42318; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.85rem; margin-bottom: 0.8rem; }
+.mdl .adv-alert { background: var(--error-soft); color: var(--error); border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.85rem; margin-bottom: 0.8rem; }
 .mdl .adv-consult-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.4rem; }
 .mdl .adv-consult-actions .mdl-btn { margin-inline-start: auto; }
 
@@ -409,3 +409,6 @@
 }
 /* أهداف لمس ≥ 40px */
 .billing-opt { min-height: 40px; }
+
+/* نص الخيار غير المحدَّد داكن ليُقرأ على الخلفية الفاتحة */
+.billing-toggle .billing-opt:not(.is-active) { color: var(--text-strong); }

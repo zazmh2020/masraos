@@ -1,0 +1,49 @@
+/* تنسيق صفحة الدليل فقط؛ الألوان كلها من colors.css */
+.org-app.sg { display: block; min-block-size: 100vh; padding: 32px clamp(16px, 4vw, 48px) 64px; background: var(--surface-page); color: var(--text-primary); }
+.sg > * { max-inline-size: 1120px; margin-inline: auto; }
+.sg h1 { font-size: 28px; font-weight: var(--fw-bold); color: var(--text-strong); margin: 0 0 8px; }
+.sg h2 { font-size: 17px; font-weight: var(--fw-bold); color: var(--text-strong); margin: 0 0 12px; }
+.sg h3 { font-size: 16px; font-weight: var(--fw-bold); margin: 0 0 8px; }
+.sg p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: var(--lh-body); }
+.sg code { font-size: 12px; color: var(--text-secondary); }
+.sg small { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+.sg-sec { margin-block-start: 40px; }
+.sg .org-stat { display: grid; align-content: start; gap: 8px; margin: 0; }
+.sg .org-modal p { margin-block-end: 24px; }
+.sg .sg-note { margin-block-end: 12px; }
+.sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.sg-swatch { display: grid; gap: 4px; align-content: start; }
+.sg-swatch b { font-size: 15px; font-weight: var(--fw-bold); }
+.sg-swatch code { text-align: end; }
+.sg-chip { block-size: 96px; border-radius: 14px; border: 1px solid var(--border-default); margin-block-end: 8px; }
+.sg-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 32px; }
+.sg-roles > div { display: grid; grid-template-columns: 32px 1fr auto; column-gap: 12px; align-items: center; padding-block: 12px; border-block-end: 1px solid var(--border-default); }
+.sg-roles b { font-size: 14px; font-weight: var(--fw-medium); }
+.sg-roles small { grid-column: 2; grid-row: 2; }
+.sg-roles code { grid-column: 3; grid-row: 1 / 3; }
+.sg-dot { inline-size: 32px; block-size: 32px; border-radius: 50%; border: 1px solid var(--border-default); grid-row: 1 / 3; }
+.sg-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.sg-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px 16px; }
+.sg-states > div { display: grid; gap: 12px; }
+.sg-states .org-btn { inline-size: 100%; justify-content: center; }
+.sg-field { min-block-size: 44px; display: flex; align-items: center; padding-inline: 12px; border: 1px solid var(--field-border); border-radius: 8px; background: var(--field-bg); font-size: 14px; }
+.sg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.sg-cards .org-panel { margin: 0; }
+.sg-cards .org-panel p { margin-block-end: 12px; }
+.sg-deep { background: var(--color-secondary); border-radius: 18px; padding: 24px; }
+.sg-deep h3 { color: var(--text-on-deep-strong); }
+.sg .sg-deep p { color: var(--text-on-deep); }
+.sg-deep a { display: inline-flex; align-items: center; min-block-size: 40px; color: var(--text-on-deep-muted); font-size: 14px; }
+.sg-err { color: var(--error); font-size: 12.5px; }
+.sg .org-field input[aria-invalid='true'] { border-color: var(--field-border-error); }
+.sg-badge { display: inline-flex; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: var(--fw-medium); }
+.sg-msgs { display: grid; gap: 12px; }
+.sg .sg-msg { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border: 1px solid; border-radius: 12px; }
+.sg :is(.sg-badge, .sg-msg).is-ok { background: var(--success-soft); color: var(--success); border-color: var(--success-line); }
+.sg :is(.sg-badge, .sg-msg).is-bad { background: var(--error-soft); color: var(--error); border-color: var(--error-line); }
+.sg :is(.sg-badge, .sg-msg).is-wait { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-line); }
+.sg .sg-msg.is-info { background: var(--info-soft); color: var(--info); border-color: var(--info-line); }
+.sg-overlay { display: grid; place-items: center; padding: 40px 16px; border-radius: 18px; background: var(--overlay); }
+.sg-bars { display: flex; align-items: end; gap: 16px; block-size: 180px; border-block-end: 1px solid var(--chart-grid); }
+.sg-bars span { inline-size: 56px; border-radius: 8px 8px 0 0; }
+@media (max-width: 480px) { .sg-roles { grid-template-columns: minmax(0, 1fr); } .sg-swatches { grid-template-columns: 1fr 1fr; } .sg-swatch code { font-size: 11.5px; } }

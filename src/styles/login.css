@@ -20,7 +20,7 @@
   content: '';
   position: absolute; inset: 0;
   background:
-    radial-gradient(120% 120% at 82% -8%, var(--brand-primary) 0%, var(--brand-primary) 42%, var(--brand-primary-dark) 100%);
+    var(--brand-primary-dark);
 }
 .lg-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; }
 .lg-blob-1 { width: 420px; height: 420px; background: var(--brand-primary); top: -120px; inset-inline-end: -80px; animation: lgFloat 11s ease-in-out infinite; }
@@ -28,10 +28,10 @@
 @keyframes lgFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18px,24px) scale(1.1); } }
 .lg-grid {
   position: absolute; inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--white) 5%, transparent) 1px, transparent 0);
   background-size: 30px 30px;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%);
-  mask-image: linear-gradient(180deg, #000, transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, var(--masra-ink), transparent 75%);
+  mask-image: linear-gradient(180deg, var(--masra-ink), transparent 75%);
 }
 
 /* ---------- البطاقة ---------- */
@@ -40,8 +40,8 @@
   z-index: 1;
   width: 100%;
   max-width: 410px;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: var(--surface-card);
+  border: 1px solid color-mix(in srgb, var(--white) 60%, transparent);
   border-radius: 22px;
   box-shadow: var(--shadow-card-subtle);
   padding: 2.4rem 2.2rem 2rem;
@@ -50,7 +50,7 @@
 .lg-brand { display: flex; justify-content: center; align-items: center; gap: 0.55rem; margin-bottom: 1.6rem; }
 .lg-brand-mark {
   width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(140deg, var(--purple-500), var(--purple-900)); color: #fff;
+  background: var(--brand-primary); color: var(--white);
   box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--brand-primary) 80%, transparent);
 }
 .lg-brand-name { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.35rem; color: var(--purple-900); }
@@ -65,7 +65,7 @@
 .lg-field input,
 .lg-input-wrap input {
   width: 100%; padding: 0.75rem 0.9rem; font-family: var(--font-body); font-size: 0.9rem;
-  color: var(--gray-900); background: #fff; border: 1.5px solid var(--gray-300); border-radius: 11px;
+  color: var(--gray-900); background: var(--surface-card); border: 1.5px solid var(--gray-300); border-radius: 11px;
   transition: border-color 0.18s, box-shadow 0.18s;
 }
 .lg-field input[dir='ltr'] { text-align: left; }
@@ -103,7 +103,7 @@
 
 .lg-error {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.8rem; margin-bottom: 1rem;
-  background: #fdecec; border: 1px solid #f5c6c6; border-radius: 10px; color: #c0392b; font-size: 0.82rem;
+  background: var(--error-soft); border: 1px solid var(--error-line); border-radius: 10px; color: var(--error); font-size: 0.82rem;
 }
 
 .lg-home {
@@ -127,18 +127,18 @@
 /* حقوق النشر أسفل صفحة الدخول */
 .lg-copyright {
   position: absolute; bottom: 1.2rem; inset-inline: 0; text-align: center;
-  font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); z-index: 2;
+  font-size: 0.78rem; color: color-mix(in srgb, var(--white) 50%, transparent); z-index: 2;
 }
 
 /* رابط العودة للرئيسية — عند بداية السطر (يمين في RTL) بمنطق منطقي يعكس مع الاتجاه */
 .lg-home-top {
   position: absolute; top: 1.5rem; inset-inline-start: 1.5rem; z-index: 2; height: 34px;
   display: inline-flex; align-items: center; gap: 0.4rem; padding: 0 1rem;
-  border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.28); background: transparent;
-  font-size: 0.82rem; font-weight: var(--fw-medium); color: rgba(255, 255, 255, 0.85);
+  border-radius: 100px; border: 1px solid color-mix(in srgb, var(--white) 28%, transparent); background: transparent;
+  font-size: 0.82rem; font-weight: var(--fw-medium); color: color-mix(in srgb, var(--white) 85%, transparent);
   transition: color 0.2s, background 0.2s, border-color 0.2s;
 }
-.lg-home-top:hover { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.5); }
+.lg-home-top:hover { color: var(--white); background: color-mix(in srgb, var(--white) 14%, transparent); border-color: color-mix(in srgb, var(--white) 50%, transparent); }
 
 /* رابط الانتقال إلى إنشاء الحساب */
 .lg-switch { text-align: center; margin: 1.1rem 0 0; font-size: 0.86rem; color: var(--gray-500); }

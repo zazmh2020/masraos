@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { BRAND } from '@/lib/brand';
 import { getLocale } from '@/lib/i18n/server';
 import type { Metadata, Viewport } from 'next';
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#61428C',
+  themeColor: BRAND_COLORS.primary,
   viewportFit: 'cover', // يتيح env(safe-area-inset-*) — النتوء والشريط السفلي في الجوالات
 };
 

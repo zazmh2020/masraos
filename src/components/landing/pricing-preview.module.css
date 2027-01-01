@@ -7,7 +7,7 @@
 .preview .planCard {
   --card-text: var(--text-primary); --card-muted: var(--text-secondary); --card-line: var(--border-default);
   display: flex; flex-direction: column; min-width: 0; padding: 1.65rem 1.5rem;
-  background: #fff; color: var(--card-text); border: 1px solid transparent;
+  background: var(--surface-card); color: var(--card-text); border: 1px solid transparent;
   border-radius: 17px; scroll-margin-top: 110px;
 }
 .preview .growthCard { background: var(--surface-brand-soft); }
@@ -17,7 +17,7 @@
 }
 .cardIntro { display: flex; flex-direction: column; align-items: flex-start; }
 .planIcon { display: block; width: 38px; height: 38px; color: var(--brand-primary-medium); margin-bottom: 1.3rem; flex-shrink: 0; }
-.empowerCard .planIcon { color: #fff; }
+.empowerCard .planIcon { color: var(--white); }
 .preview .planName { color: var(--card-text); margin: 0 0 .9rem; font-size: 1.55rem; font-weight: var(--fw-medium); line-height: 1.5; }
 .planPrice { container-type: inline-size; width: 100%; display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .6rem; min-height: 3.8rem; }
 .planAmount { color: var(--card-text); font-size: clamp(2.5rem, 3.6vw, 3.25rem); font-size: min(clamp(2.5rem,3.6vw,3.25rem),19cqi); font-weight: var(--fw-medium); line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -35,7 +35,7 @@
 .preview .empowerCard .cardAction { background: var(--surface-brand-soft); border-color: var(--border-brand); color: var(--brand-primary); }
 .preview .empowerCard .cardAction:hover { background: var(--surface-brand-soft); }
 .preview .cardAction:focus-visible, .preview .planCard:focus-visible { outline: 3px solid var(--brand-primary-soft); outline-offset: 4px; }
-.preview .empowerCard :focus-visible { outline-color: #fff; }
+.preview .empowerCard :focus-visible { outline-color: var(--white); }
 .cardDetails { border-top: 1px solid transparent; margin-top: 1.25rem; padding-top: 1.1rem; }
 .preview .cardDetails h4 { color: var(--card-muted); margin: 0; font-size: .85rem; font-weight: var(--fw-medium); }
 .preview .aiNote { margin: .25rem 0 .8rem; color: var(--card-muted); font-size: .75rem; line-height: 1.6; }
@@ -76,17 +76,17 @@
 .preview .policyGrid { font-size: .8125rem; line-height: 1.9; }
 @media(max-width:1000px) { .preview :global(.pricing-grid) { grid-template-columns: minmax(0,1fr); max-width: 580px; } .preview :global(.plan-card.is-featured) { transform: none; } .preview :global(.plan-tagline) { min-height: auto; } }
 .preview .spaciousCard { padding: 2rem clamp(.75rem,4vw,1.5rem) 1.5rem; gap: .55rem; min-width: 0; }
-.preview .spaciousCard { scroll-margin-top: 110px; border-top: 4px solid #b8a4d7; }
+.preview .spaciousCard { scroll-margin-top: 110px; border-top: 4px solid var(--purple-300); }
 .preview .spaciousCard:global(.is-featured) { border-top-color: var(--brand-primary); }
 .spaciousCard :global(.plan-amount) { font-size: clamp(2.8rem, 4vw, 3.5rem); font-size: min(clamp(2.8rem,4vw,3.5rem),18cqi); font-variant-numeric: tabular-nums; letter-spacing: normal; }
-.spaciousCard :global(.plan-price) { container-type: inline-size; background: linear-gradient(120deg, var(--surface-brand-soft), #fff); border-radius: 12px; padding: .9rem .7rem; }
+.spaciousCard :global(.plan-price) { container-type: inline-size; background: var(--surface-card); border-radius: 12px; padding: .9rem .7rem; }
 .advisor { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--brand-primary-soft); border-radius: 16px; background: var(--surface-brand-soft); }
 .advisor summary { cursor: pointer; font-size: 1.1rem; font-weight: var(--fw-bold); color: var(--brand-primary); }
 .questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .questions label { display: flex; flex-direction: column; gap: .5rem; font-size: .95rem; }
-.questions select { width: 100%; min-width: 0; height: 46px; padding: .4rem; font: inherit; border: 1px solid var(--brand-primary-soft); border-radius: 8px; background: #fff; color: var(--text-primary); }
+.questions select { width: 100%; min-width: 0; height: 46px; padding: .4rem; font: inherit; border: 1px solid var(--brand-primary-soft); border-radius: 8px; background: var(--surface-card); color: var(--text-primary); }
 .advisorSubmit { margin-top: 1rem; cursor: pointer; }
-.recommendation { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--brand-primary-soft); }
+.recommendation { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--surface-card); border: 1px solid var(--brand-primary-soft); }
 .recommendation h3 { margin: 0; }
 @media (max-width: 700px) { .questions { grid-template-columns: 1fr; } }
 .spaciousCard .tag { display: block; line-height: 1.6; }
@@ -102,15 +102,15 @@
 .billingControls p { margin: .5rem 0 0; font-size: .85rem; color: var(--text-secondary); }
 .subscribe { width: 100%; cursor: pointer; background: transparent; min-height: 48px; }
 .subscribe:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 4px; }
-.subscriptionDialog { width: min(92vw, 500px); max-height: 85vh; overflow-y: auto; padding: 2rem; border: 1px solid var(--border-default); border-radius: 20px; color: var(--text-primary); background: #fff; font-family: inherit; line-height: 1.9; }
-.subscriptionDialog::backdrop { background: rgba(28, 18, 44, .55); }
+.subscriptionDialog { width: min(92vw, 500px); max-height: 85vh; overflow-y: auto; padding: 2rem; border: 1px solid var(--border-default); border-radius: 20px; color: var(--text-primary); background: var(--surface-card); font-family: inherit; line-height: 1.9; }
+.subscriptionDialog::backdrop { background: color-mix(in srgb, var(--masra-ink) 55%, transparent); }
 .subscriptionDialog h3 { font-size: 1.6rem; margin: .6rem 0; }
 .dialogPrice { font-size: 1.3rem; }
 .shared { line-height: 2; margin-block: 1.5rem; }
-.notice { padding: 1.2rem 1.5rem; border: 1px solid #d9c897; border-radius: 16px; background: #fffbef; margin: 1.5rem 0; }
+.notice { padding: 1.2rem 1.5rem; border: 1px solid var(--warning-line); border-radius: 16px; background: var(--warning-soft); margin: 1.5rem 0; }
 .notice p { margin: .4rem 0 0; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.card { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--border-default); border-radius: 20px; background: #fff; min-width: 0; }
+.card { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--border-default); border-radius: 20px; background: var(--surface-card); min-width: 0; }
 .featured { border: 2px solid var(--brand-primary); background: var(--surface-brand-soft); }
 .tag { color: var(--brand-primary); font-size: .85rem; font-weight: var(--fw-medium); }
 .card h3 { font-size: 1.7rem; margin: .6rem 0 0; }
@@ -133,7 +133,7 @@
 .policyToggle:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 5px; }
 .policy[open] .policyToggle { margin-bottom: 1.5rem; }
 .durations { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
-.durations > div { flex: 1 1 180px; padding: .8rem; background: #fff; border: 1px solid var(--border-default); border-radius: 12px; }
+.durations > div { flex: 1 1 180px; padding: .8rem; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 12px; }
 .durations span { display: block; }
 .policyGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .policyGrid h4 { margin: .5rem 0; }
@@ -147,7 +147,7 @@
 
 /* ===== هيئة الموقع الجديد (v2): لوحة واحدة بأعمدة وخطوط فاصلة، الوسطى مميّزة، زر أساسي واحد ===== */
 .preview .planGrid {
-  gap: 0; padding: 0; border: 1px solid var(--gray-200); border-radius: 18px; overflow: hidden; background: #fff;
+  gap: 0; padding: 0; border: 1px solid var(--gray-200); border-radius: 18px; overflow: hidden; background: var(--surface-card);
 }
 .preview .planCard,
 .preview .planGrid .planCard {
@@ -182,6 +182,6 @@
 }
 /* برنامج الاستحقاق: لوحة مسطّحة بحدّ خفيف بدل البطاقة الطافية */
 .preview .policy, .preview .durations > div { border: 1px solid var(--gray-200); box-shadow: none; }
-.preview .policy { background: #fff; border-radius: 18px; }
+.preview .policy { background: var(--surface-card); border-radius: 18px; }
 /* هدف لمس ≥ 40px لزر طيّ برنامج الاستحقاق */
 .preview .policyToggle { display: flex; align-items: center; gap: .5rem; min-height: 44px; }

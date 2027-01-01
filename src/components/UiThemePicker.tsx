@@ -1,5 +1,6 @@
 'use client';
 
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import type { KeyboardEvent } from 'react';
 import Icon, { IconShape } from '@/components/Icon';
 import { useT } from '@/lib/i18n/LocaleProvider';
@@ -60,7 +61,7 @@ export function UiThemeOptions({ theme, onChange, color }: { theme: UiTheme; onC
         <span className="org-hint">{t('theme.hint')}</span>
       </div>
       <ThemeChoice legend={t('theme.sidebar')} value={theme.sidebar} options={SIDEBAR_STYLES} label={(v) => t(`theme.sidebar.${v}`)} onChange={(v) => set('sidebar', v)}
-        swatch={(v) => (v === 'brand' ? color : v === 'deep' ? (brandVars(color) as Record<string, string> | undefined)?.['--purple-900'] ?? '#1B0140' : '#ffffff')} />
+        swatch={(v) => (v === 'brand' ? color : v === 'deep' ? (brandVars(color) as Record<string, string> | undefined)?.['--purple-900'] ?? BRAND_COLORS.deep : BRAND_COLORS.white)} />
       <ThemeChoice legend={t('theme.icons')} value={theme.icons} options={ICON_STYLES} label={(v) => t(`theme.icons.${v}`)} onChange={(v) => set('icons', v)} />
       <ThemeChoice legend={t('theme.shape')} value={theme.shape} options={SHAPE_STYLES} label={(v) => t(`theme.shape.${v}`)} onChange={(v) => set('shape', v)} />
       <ThemeChoice legend={t('theme.shapeForm')} value={theme.shapeForm} options={SHAPE_FORMS} label={(v) => t(`theme.shapeForm.${v}`)} onChange={(v) => set('shapeForm', v)} />

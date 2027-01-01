@@ -11,8 +11,8 @@
   --v2-ink: var(--masra-ink);
   --v2-line: var(--gray-200);
   --v2-muted: var(--gray-600);
-  --v2-on-deep: color-mix(in srgb, #fff 78%, transparent);
-  --v2-line-deep: color-mix(in srgb, #fff 14%, transparent);
+  --v2-on-deep: color-mix(in srgb, var(--white) 78%, transparent);
+  --v2-line-deep: color-mix(in srgb, var(--white) 14%, transparent);
 }
 .v2-header, .v2-footer { font-family: var(--font-body); line-height: 1.7; }
 /* لون صريح لعناصر الرأس/التذييل — صفحات .mdl تفرض .mdl a { color: inherit } فيرث الرابط لونًا داكنًا */
@@ -65,8 +65,8 @@
 .v2-btn-light:hover { background: var(--brand-primary-soft); }
 .v2-btn-primary { background: var(--brand-primary); color: var(--on-brand); }
 .v2-btn-primary:hover { background: var(--v2-deep); }
-.v2-btn-onDeep { min-height: 40px; padding-inline: 18px; color: var(--white); border-color: color-mix(in srgb, #fff 28%, transparent); }
-.v2-btn-onDeep:hover { background: color-mix(in srgb, #fff 8%, transparent); }
+.v2-btn-onDeep { min-height: 40px; padding-inline: 18px; color: var(--white); border-color: color-mix(in srgb, var(--white) 28%, transparent); }
+.v2-btn-onDeep:hover { background: color-mix(in srgb, var(--white) 8%, transparent); }
 
 .v2-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
@@ -119,15 +119,15 @@
   padding: 8px 12px; border-radius: 999px; font-size: 14.5px; font-weight: var(--fw-medium);
   color: var(--v2-on-deep); text-decoration: none; transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
-.v2-nav-links a:hover { color: var(--white); background: color-mix(in srgb, #fff 8%, transparent); }
+.v2-nav-links a:hover { color: var(--white); background: color-mix(in srgb, var(--white) 8%, transparent); }
 .v2-nav-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
 :is(.v2-nav-actions, .v2-drawer-pref) :is(.lang-toggle, .cur-toggle) {
-  inline-size: 40px; block-size: 40px; color: var(--white); border-color: transparent; background: color-mix(in srgb, #fff 8%, transparent);
+  inline-size: 40px; block-size: 40px; color: var(--white); border-color: transparent; background: color-mix(in srgb, var(--white) 8%, transparent);
 }
-:is(.v2-nav-actions, .v2-drawer-pref) :is(.lang-toggle, .cur-toggle):hover { color: var(--white); background: color-mix(in srgb, #fff 16%, transparent); border-color: transparent; }
+:is(.v2-nav-actions, .v2-drawer-pref) :is(.lang-toggle, .cur-toggle):hover { color: var(--white); background: color-mix(in srgb, var(--white) 16%, transparent); border-color: transparent; }
 .v2-menu-btn, .v2-icon-btn {
   display: none; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%;
-  border: 0; background: color-mix(in srgb, #fff 8%, transparent); color: var(--white); cursor: pointer;
+  border: 0; background: color-mix(in srgb, var(--white) 8%, transparent); color: var(--white); cursor: pointer;
 }
 .v2-icon-btn { display: inline-grid; }
 
@@ -147,7 +147,7 @@
   display: flex; align-items: center; min-block-size: 48px; padding-inline: 12px; border-radius: 12px;
   color: var(--white); text-decoration: none; font-size: 16px; font-weight: var(--fw-medium);
 }
-.v2-drawer-panel > a:not(.v2-btn):hover { background: color-mix(in srgb, #fff 8%, transparent); }
+.v2-drawer-panel > a:not(.v2-btn):hover { background: color-mix(in srgb, var(--white) 8%, transparent); }
 .v2-drawer-panel .v2-btn { margin-block-start: 16px; }
 /* اللغة والعملة داخل القائمة — تظهر على الجوال فقط (على الأعرض هي في الشريط العلوي) */
 .v2-drawer-prefs {
@@ -211,7 +211,7 @@
 /* 02 المشكلة: قائمة مرقّمة بخطوط فاصلة لا بطاقات */
 .v2-numbered { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--v2-line); }
 .v2-numbered li { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding-block: 22px; border-block-start: 1px solid var(--v2-line); font-size: 18px; font-weight: var(--fw-medium); }
-.v2-num { font-size: 15px; font-weight: var(--fw-bold); color: var(--brand-primary-medium); }
+.v2-num { font-size: 15px; font-weight: var(--fw-bold); color: var(--brand-primary); }
 
 /* 03 الجولة */
 .v2-tour-tabs {
@@ -228,7 +228,7 @@
 .v2-tour-tab { position: relative; isolation: isolate; }
 .v2-tour-tab[aria-selected='true'] { color: var(--on-brand); background: transparent; }
 .v2-tab-pill { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--brand-primary); }
-.v2-tour-tab[aria-selected='true'] .icon-duo { --icon-line: var(--on-brand); --icon-fill: color-mix(in srgb, #fff 30%, transparent); }
+.v2-tour-tab[aria-selected='true'] .icon-duo { --icon-line: var(--on-brand); --icon-fill: color-mix(in srgb, var(--white) 30%, transparent); }
 .v2-tour-panel { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 56px; align-items: center; margin-block-start: 40px; }
 .v2-tour-copy h3 { font-size: 26px; font-weight: var(--fw-bold); color: var(--v2-deep); }
 .v2-tour-copy p { margin-block: 12px 24px; font-size: 16px; color: var(--v2-muted); }
@@ -278,9 +278,9 @@
 .v2-duo > div:first-child .v2-duo-col { padding-inline-end: 56px; }
 .v2-duo > div:last-child .v2-duo-col { padding-inline-start: 56px; border-inline-start: 1px solid var(--v2-line-deep); }
 .v2-sec-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
-.v2-sec-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14.5px; color: color-mix(in srgb, #fff 90%, transparent); }
+.v2-sec-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14.5px; color: color-mix(in srgb, var(--white) 90%, transparent); }
 .v2-sec-list li svg { flex: none; color: var(--brand-primary-soft); }
-.v2-soon { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: var(--fw-medium); color: var(--brand-primary-soft); background: color-mix(in srgb, #fff 10%, transparent); }
+.v2-soon { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: var(--fw-medium); color: var(--brand-primary-soft); background: color-mix(in srgb, var(--white) 10%, transparent); }
 
 /* 07 الباقات */
 .v2-draft {
@@ -304,21 +304,21 @@
 .v2-plan h3 { font-size: 22px; font-weight: var(--fw-bold); color: var(--v2-deep); }
 .v2-plan.is-featured h3 { color: var(--white); }
 .v2-plan-desc { margin: 6px 0 20px; font-size: 14.5px; color: var(--v2-muted); min-block-size: 3.4em; text-wrap: balance; }
-.v2-plan.is-featured .v2-plan-desc { color: color-mix(in srgb, #fff 78%, transparent); }
+.v2-plan.is-featured .v2-plan-desc { color: color-mix(in srgb, var(--white) 78%, transparent); }
 .v2-plan-rule { block-size: 1px; background: var(--v2-line); margin-block-end: 20px; }
 .v2-plan.is-featured .v2-plan-rule { background: var(--v2-line-deep); }
 .v2-plan-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
 .v2-plan-price b { font-size: 48px; font-weight: var(--fw-bold); line-height: 1; color: var(--v2-deep); font-variant-numeric: tabular-nums; }
 .v2-plan-price span { font-size: 14px; color: var(--v2-muted); }
 .v2-plan.is-featured .v2-plan-price b { color: var(--white); }
-.v2-plan.is-featured .v2-plan-price span, .v2-plan.is-featured .v2-muted { color: color-mix(in srgb, #fff 70%, transparent); }
+.v2-plan.is-featured .v2-plan-price span, .v2-plan.is-featured .v2-muted { color: color-mix(in srgb, var(--white) 70%, transparent); }
 .v2-plan .v2-muted { margin-block: 8px 24px; }
 .v2-plan-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; text-align: start; }
 .v2-plan-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.6; }
 .v2-tick { flex: none; display: grid; place-items: center; inline-size: 22px; block-size: 22px; margin-block-start: 1px; border-radius: 50%; color: var(--brand-primary); background: var(--brand-primary-subtle); }
 .v2-plan.is-featured .v2-tick { color: var(--v2-deep); background: var(--brand-primary-soft); }
 .v2-plan-limits { margin: auto 0 20px !important; padding-block-start: 16px; border-block-start: 1px solid var(--v2-line); font-size: 12.5px; color: var(--gray-500); }
-.v2-plan.is-featured .v2-plan-limits { border-block-start-color: var(--v2-line-deep); color: color-mix(in srgb, #fff 60%, transparent); }
+.v2-plan.is-featured .v2-plan-limits { border-block-start-color: var(--v2-line-deep); color: color-mix(in srgb, var(--white) 60%, transparent); }
 .v2-plan-cta { inline-size: 100%; }
 .v2-btn-outline { color: var(--brand-primary); border-color: var(--brand-primary-soft); background: transparent; }
 .v2-btn-outline:hover { background: var(--brand-primary-subtle); border-color: var(--brand-primary-medium); }
@@ -369,7 +369,7 @@
 .v2-scribble path { fill: none; stroke: var(--brand-primary-medium); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s cubic-bezier(0.7, 0, 0.3, 1); }
 .v2-flink:is(:hover, :focus-visible) .v2-scribble path { stroke-dashoffset: 0; transition-duration: 0.3s; transition-timing-function: cubic-bezier(0.8, 1, 0.7, 1); }
 [dir='rtl'] .v2 .v2-scribble { transform: scaleX(-1); }
-.v2-footer-base { padding-block: 20px; border-block-start: 1px solid var(--v2-line-deep); font-size: 13px; color: color-mix(in srgb, #fff 60%, transparent); }
+.v2-footer-base { padding-block: 20px; border-block-start: 1px solid var(--v2-line-deep); font-size: 13px; color: color-mix(in srgb, var(--white) 60%, transparent); }
 
 /* ---------- الاستجابة ---------- */
 @media (max-width: 1080px) {
@@ -462,7 +462,7 @@
 .page-header .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: var(--fw-medium); letter-spacing: normal; color: var(--brand-primary-soft); }
 .page-header .eyebrow::before { content: ''; inline-size: 24px; block-size: 2px; border-radius: 2px; background: var(--brand-primary-medium); }
 .page-header h1 { max-width: 720px; margin-block: 16px; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); font-weight: var(--fw-bold); line-height: 1.25; color: var(--white); text-wrap: balance; }
-.page-header p { max-width: 600px; margin: 0; font-size: 18px; line-height: 1.85; color: color-mix(in srgb, #fff 78%, transparent); }
+.page-header p { max-width: 600px; margin: 0; font-size: 18px; line-height: 1.85; color: color-mix(in srgb, var(--white) 78%, transparent); }
 
 @media (max-width: 960px) {
   .v2-feature-grid { grid-template-columns: 1fr 1fr; }
@@ -542,7 +542,7 @@
 @media (max-width: 640px) {
   .v2-hero-fig .v2-frame {
     max-inline-size: 300px; margin-inline: auto; border-radius: 34px;
-    border: 6px solid color-mix(in srgb, #fff 16%, var(--brand-primary-dark));
+    border: 6px solid color-mix(in srgb, var(--white) 16%, var(--brand-primary-dark));
   }
   .v2-hero-fig .v2-frame-bar { display: none; }
   .v2-hero-img { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }

@@ -4,18 +4,18 @@
 .controls section { margin-block: 24px; }
 .consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; }
 .consent input { width: auto; }
-.sheet { background: white; color: #222; padding: 28px; margin: 24px auto; max-width: 800px; border: 1px solid #ddd; line-height: 1.8; }
+.sheet { background: var(--surface-card); color: var(--text-primary); padding: 28px; margin: 24px auto; max-width: 800px; border: 1px solid var(--border-default); line-height: 1.8; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 3px solid var(--brand-primary); padding-bottom: 16px; }
-.sheet h3 { color: #594584; border-bottom: 1px solid #ddd; margin: 20px 0 12px; }
-.sheet footer { border-top: 1px solid #ddd; margin-top: 24px; padding-top: 12px; font-size: 11px; }
+.sheet h3 { color: var(--purple-500); border-bottom: 1px solid var(--border-default); margin: 20px 0 12px; }
+.sheet footer { border-top: 1px solid var(--border-default); margin-top: 24px; padding-top: 12px; font-size: 11px; }
 .row { display: flex; flex-direction: column; overflow-wrap: anywhere; white-space: pre-wrap; break-inside: avoid; }
-.row strong { color: #666; font-size: 12px; }
-.photo { width: 90px; height: 115px; object-fit: contain; border: 1px solid #ddd; }
+.row strong { color: var(--text-secondary); font-size: 12px; }
+.photo { width: 90px; height: 115px; object-fit: contain; border: 1px solid var(--border-default); }
 .logo { width: 75px; height: 75px; object-fit: contain; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .sheet { padding: 14px; } }
 @media print {
   @page student-registration { size: A4 portrait; margin: 12mm; }
-  :global(body):has(.sheet) { background: white !important; }
+  :global(body):has(.sheet) { background: var(--surface-card) !important; }
   :global(body):has(.sheet)::before, :global(body):has(.sheet)::after { display: none !important; }
   :global(body):has(.sheet) > *:has(.sheet) { display: block !important; }
   :global(body):has(.sheet) * { visibility: hidden; }

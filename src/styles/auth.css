@@ -19,9 +19,9 @@
   font-size: 14.5px; font-weight: var(--fw-medium); color: var(--white); text-decoration: none;
   background: var(--brand-primary); transition: background var(--dur) var(--ease);
 }
-.au-home:hover { background: color-mix(in srgb, var(--brand-primary) 84%, #fff); }
+.au-home:hover { background: color-mix(in srgb, var(--brand-primary) 84%, var(--white)); }
 .au-top .lang-toggle { inline-size: 40px; block-size: 40px; color: var(--white); border-color: transparent; background: var(--brand-primary); }
-.au-top .lang-toggle:hover { color: var(--white); background: color-mix(in srgb, var(--brand-primary) 84%, #fff); border-color: transparent; }
+.au-top .lang-toggle:hover { color: var(--white); background: color-mix(in srgb, var(--brand-primary) 84%, var(--white)); border-color: transparent; }
 .au-arrow { display: inline-block; }
 [dir='ltr'] .au-page .au-arrow { transform: scaleX(-1); }
 

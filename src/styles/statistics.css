@@ -17,7 +17,7 @@
 /* الفلاتر */
 .stat-filters {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem;
-  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface-card); border: 1px solid var(--line); border-radius: 14px;
   padding: 1rem 1.1rem; box-shadow: var(--shadow-soft);
 }
 .stat-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
@@ -30,22 +30,22 @@
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .stat-field select:focus,
-.stat-field input:focus { outline: none; border-color: var(--purple-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 12%, transparent); background: #fff; }
+.stat-field input:focus { outline: none; border-color: var(--purple-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 12%, transparent); background: var(--surface-card); }
 
 /* KPIs */
 .stat-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; }
 .stat-kpi {
-  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface-card); border: 1px solid var(--line); border-radius: 14px;
   padding: 1rem 1.1rem; box-shadow: var(--shadow-soft);
 }
-.stat-kpi.is-accent { background: linear-gradient(140deg, var(--purple-700), var(--purple-900)); border-color: transparent; }
+.stat-kpi.is-accent { background: var(--brand-primary-dark); border-color: transparent; }
 .stat-kpi-k { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 0.4rem; }
-.stat-kpi.is-accent .stat-kpi-k { color: rgba(255, 255, 255, 0.75); }
+.stat-kpi.is-accent .stat-kpi-k { color: color-mix(in srgb, var(--white) 75%, transparent); }
 .stat-kpi-v { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.75rem; color: var(--purple-900); line-height: 1; }
-.stat-kpi.is-accent .stat-kpi-v { color: #fff; }
+.stat-kpi.is-accent .stat-kpi-v { color: var(--white); }
 
 /* بطاقات الرسم */
-.stat-chart-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.4rem; box-shadow: var(--shadow-soft); }
+.stat-chart-card { background: var(--surface-card); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.4rem; box-shadow: var(--shadow-soft); }
 .stat-card-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.6rem; }
 .stat-card-hd h3 { font-family: var(--font-display); font-size: 1rem; color: var(--purple-900); margin: 0; }
 .stat-legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--gray-700); }

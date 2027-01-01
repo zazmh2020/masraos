@@ -38,13 +38,13 @@ function TrendChart({
   const line = values.map((v, i) => `${i ? 'L' : 'M'} ${pt(v, i)[0].toFixed(1)} ${pt(v, i)[1].toFixed(1)}`).join(' ');
   const area = `${line} L ${pt(values[n - 1], n - 1)[0].toFixed(1)} ${H - bottom} L ${padX} ${H - bottom} Z`;
   const grid = [top + 4, top + usableH / 2, H - bottom];
-  const gid = `tr-${color.replace('#', '')}`;
+  const gid = `tr-${color.replace(/\W+/g, '')}`;
 
   return (
     <div className="org-panel">
       <div className="org-trend-hd">
         <h2>{title}</h2>
-        <span className="org-trend-total" style={{ color }}>{fmt(total)}</span>
+        <span className="org-trend-total">{fmt(total)}</span>
       </div>
       {total === 0 ? (
         <p className="org-panel-sub">{noData}</p>
@@ -56,11 +56,11 @@ function TrendChart({
               <stop offset="100%" stopColor={color} stopOpacity="0" />
             </linearGradient>
           </defs>
-          {grid.map((y, i) => <line key={i} x1="0" y1={y} x2={W} y2={y} stroke="rgba(43,26,78,0.08)" strokeDasharray="3 5" />)}
+          {grid.map((y, i) => <line key={i} x1="0" y1={y} x2={W} y2={y} stroke="var(--chart-grid)" strokeDasharray="3 5" />)}
           <path d={area} fill={`url(#${gid})`} />
           <path d={line} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           {values.map((v, i) => <circle key={i} cx={pt(v, i)[0]} cy={pt(v, i)[1]} r="3.2" fill={color} />)}
-          <g fontFamily="Tahoma, sans-serif" fontSize="12" fill="#7c7788" textAnchor="middle">
+          <g fontFamily="Tahoma, sans-serif" fontSize="12" fill="var(--chart-label)" textAnchor="middle">
             {labels.map((l, i) => <text key={i} x={padX + i * stepX} y={H - 12}>{l}</text>)}
           </g>
         </svg>
@@ -201,7 +201,7 @@ export default async function OrgReportsPage({ params }: { params: Promise<{ slu
           title={t('rep.trends.donations')}
           labels={monthLabels}
           values={donationsSeries}
-          color="#61428C"
+          color="var(--chart-1)"
           noData={t('rep.noData')}
           fmt={(v) => numFmt.format(v)}
         />
@@ -209,7 +209,7 @@ export default async function OrgReportsPage({ params }: { params: Promise<{ slu
           title={t('rep.trends.members')}
           labels={monthLabels}
           values={membersSeries}
-          color="#2F9E7E"
+          color="var(--chart-2)"
           noData={t('rep.noData')}
           fmt={(v) => numFmt.format(v)}
         />

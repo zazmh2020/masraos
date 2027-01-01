@@ -42,7 +42,7 @@ export default function IconsPreview() {
         .icp th:first-child { text-align: start; }
         .icp td { text-align: center; padding: 8px; border-bottom: 1px solid var(--gray-100); color: var(--brand-primary-dark); }
         .icp td:first-child { text-align: start; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
-        .icp td.deep { background: var(--brand-primary-dark); color: #fff; }
+        .icp td.deep { background: var(--brand-primary-dark); color: var(--white); }
         .icp .tag { font-size: 11.5px; color: var(--brand-primary); }
       `}</style>
       <h1>أيقونات مسرى بألوان الهوية</h1>

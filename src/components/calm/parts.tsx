@@ -151,7 +151,7 @@ export function MonthCalendar({
           );
         })}
       </div>
-      {note && <div className="calm-cal-note"><span className="calm-ava is-sm" style={{ background: 'var(--c-ink)', color: '#fff' }}>9</span>{note}</div>}
+      {note && <div className="calm-cal-note"><span className="calm-ava is-sm" style={{ background: 'var(--c-ink)', color: 'var(--on-brand)' }}>9</span>{note}</div>}
     </div>
   );
 }

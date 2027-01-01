@@ -39,7 +39,7 @@
 .dash-hd-actions { display: flex; gap: 0.6rem; align-items: center; }
 .dash-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  background: var(--purple-500); color: #fff;
+  background: var(--purple-500); color: var(--white);
   border: none; padding: 0.6rem 1.25rem; border-radius: 10px;
   font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 13.5px;
   cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s;
@@ -85,7 +85,7 @@
 .dash-stat-ic {
   width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
   display: grid; place-items: center;
-  background: var(--purple-100); color: var(--purple-700);
+  background: var(--purple-100); color: var(--text-strong);
 }
 .dash-stat-ic .app-icon { width: 15px; height: 15px; }
 .dash-stat-ic.gold { background: var(--d-gold-bg); color: var(--d-gold); }
@@ -146,8 +146,8 @@
 .dash-cell-user { display: flex; align-items: center; gap: 0.6rem; }
 .dash-avatar {
   width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--purple-300), var(--purple-500));
-  color: #fff; display: grid; place-items: center; font-weight: var(--fw-bold); font-size: 12px;
+  background: var(--brand-primary);
+  color: var(--white); display: grid; place-items: center; font-weight: var(--fw-bold); font-size: 12px;
 }
 .dash-cell-user .n { font-weight: var(--fw-medium); color: var(--purple-900); font-size: 13px; }
 .dash-cell-user .s { font-size: 11px; color: var(--gray-500); }
@@ -166,7 +166,7 @@
 .dash-ann-ic {
   width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
   display: grid; place-items: center;
-  background: var(--purple-100); color: var(--purple-700);
+  background: var(--purple-100); color: var(--text-strong);
 }
 .dash-ann-ic .app-icon { width: 16px; height: 16px; }
 .dash-ann-ic.gold { background: var(--d-gold-bg); color: var(--d-gold); }
@@ -180,21 +180,21 @@
 
 /* ---------- بطاقة ترويجية ---------- */
 .dash-promo {
-  background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
-  color: #fff; border-radius: 14px; padding: 1.4rem;
+  background: var(--brand-primary-dark);
+  color: var(--white); border-radius: 14px; padding: 1.4rem;
   position: relative; overflow: hidden;
 }
 .dash-promo::after {
   content: ''; position: absolute; top: -35%; inset-inline-start: -18%;
   width: 200px; height: 200px; border-radius: 50%;
-  background: radial-gradient(circle, var(--purple-300) 0%, transparent 70%);
+  background: none;
   opacity: 0.5;
 }
 .dash-promo h4 { font-family: var(--font-display); font-size: 15px; font-weight: var(--fw-bold); margin-bottom: 6px; position: relative; z-index: 1; }
 .dash-promo p { font-size: 12.5px; opacity: 0.85; margin-bottom: 1rem; position: relative; z-index: 1; line-height: 1.7; }
 .dash-promo .dash-promo-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  background: #fff; color: var(--purple-700); border: none;
+  background: var(--surface-card); color: var(--purple-700); border: none;
   padding: 0.5rem 1rem; border-radius: 8px; font-family: var(--font-display);
   font-weight: var(--fw-bold); font-size: 12.5px; cursor: pointer; text-decoration: none;
   position: relative; z-index: 1;
@@ -209,11 +209,11 @@
   background: var(--off-white); border: 1px solid var(--line);
   text-decoration: none; transition: border-color 0.15s, background 0.15s;
 }
-.dash-module:hover { border-color: var(--purple-300); background: #fff; }
+.dash-module:hover { border-color: var(--purple-300); background: var(--surface-card); }
 .dash-module-ic {
   width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
   display: grid; place-items: center;
-  background: var(--purple-100); color: var(--purple-700);
+  background: var(--purple-100); color: var(--text-strong);
 }
 .dash-module-ic .app-icon { width: 18px; height: 18px; }
 .dash-module strong { display: block; color: var(--purple-900); font-size: 13.5px; font-weight: var(--fw-bold); }
@@ -231,7 +231,7 @@
   font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 12px;
   color: var(--purple-700); transition: background 0.2s, color 0.2s;
 }
-.dash-skin button.is-active { background: var(--purple-500); color: #fff; }
+.dash-skin button.is-active { background: var(--purple-500); color: var(--white); }
 .dash-skin button .app-icon { width: 13px; height: 13px; }
 
 /* ---------- استجابة ---------- */

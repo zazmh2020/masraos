@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { BRAND } from '@/lib/brand';
 import { getLocale } from '@/lib/i18n/server';
 import type { MetadataRoute } from 'next';
@@ -14,8 +15,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#FAF7FE',
-    theme_color: '#61428C',
+    background_color: BRAND_COLORS.offWhite,
+    theme_color: BRAND_COLORS.primary,
     lang: locale,
     dir: locale === 'ar' ? 'rtl' : 'ltr',
     categories: ['education', 'productivity', 'business'],

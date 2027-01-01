@@ -1,4 +1,5 @@
 import 'server-only';
+import { BRAND_COLORS } from '@/lib/brand-colors';
 import { randomBytes } from 'node:crypto';
 import QRCode from 'qrcode';
 import { prisma } from '@/lib/prisma';
@@ -31,7 +32,7 @@ export async function ensureCardTokens(
 }
 
 /** يعيد رمز QR كنصّ SVG جاهز للتضمين (بألوان الهوية). */
-export async function qrSvg(text: string, color = '#2b1a4e'): Promise<string> {
+export async function qrSvg(text: string, color: string = BRAND_COLORS.ink): Promise<string> {
   return QRCode.toString(text, {
     type: 'svg',
     margin: 1,

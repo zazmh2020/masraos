@@ -13,7 +13,7 @@
 
 ## 2. الألوان
 
-### نظام الألوان الرسمي (Brand Color System — المصدر: `src/styles/tokens.css`)
+### نظام الألوان الرسمي (Brand Color System — المصدر الوحيد: `src/styles/colors.css`)
 **القاعدة: 80% ألوان محايدة** (الخلفيات، النصوص، المساحات، البطاقات) **و20% ألوان الهوية** (العناصر البارزة، الأزرار، التفاصيل).
 
 **الألوان الأساسية**
@@ -37,6 +37,10 @@
 **ألوان المناسبات والحملات (للتصاميم الموسمية فقط — لا للواجهة اليومية):** Golden `#C9A86A` · Green `#6F9B7A` · Blue `#7FA7D9` · Pink `#C78FBF` · Beige `#E7D9C8` (`--occasion-*`).
 
 **التدرجات:** `--gradient-primary` (`#61428C → #1B0140`) · `--gradient-soft` (`#D3B3F2 → #AE8FD9`) · `--gradient-subtle` (`#FFFFFF → #F8F5FF`).
+
+**قاعدة ملزمة:** لا HEX ولا rgb ولا اسم لون خارج `src/styles/colors.css` و`src/lib/brand-colors.ts` (للبريد وmanifest فقط). `src/lib/color-guard.test.ts` يفشل عند أي مخالفة أو متغير غير معرّف.
+
+**الأدوار:** `--color-primary` · `--color-secondary` · `--color-accent` · `--surface-page/secondary/card` · `--text-primary/secondary/link` · `--border-default/brand` · `--icon-default/brand`. **الحالات الموحّدة:** `--state-hover-bg` · `--state-active-bg` · `--state-selected-*` · `--state-disabled-*` · `--focus-ring` · `--focus-halo` · `--btn-bg(-hover/-active)`. **الرسوم:** `--chart-1..4` (درجات الهوية؛ ألوان الحالة فقط حين يمثّل الرسم حالة). الأسطح الداكنة سادة بلا تدرج. المعاينة: `/design/style-guide` (تطوير فقط).
 
 لا تُضاف ألوان فوق هذه اللوحة. التحقق الآلي للتباين في `src/lib/color-system.test.ts`.
 

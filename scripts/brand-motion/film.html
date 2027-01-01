@@ -1,50 +1,89 @@
 <!doctype html><meta charset="utf-8">
-<!-- فيلم هوية مسرى: كل إطار محسوب من الزمن (window.draw(t)) ليُصدَّر بدقة. مسارات الشعار من الملفات الرسمية. -->
+<!-- فيلم هوية مسرى: كل إطار محسوب من الزمن (window.draw(t)). الشعار من مساراته الرسمية، والألوان من brand-colors.ts. -->
 <style>
-@font-face{font-family:Q;src:url(/fonts/FONTFILE)}
-html,body{margin:0;overflow:hidden;background:#1B0140}
-#s{position:relative;width:100vw;height:100vh;overflow:hidden;background:#1B0140}
-#s>*{position:absolute;inset:0}
-svg{width:100%;height:100%;display:block}
-.w{display:grid;place-items:center;font:700 var(--fs)/1.5 Q;color:#fff;direction:rtl;text-align:center}
-.w span{display:block;padding:0 .1em}
+FONTFACES
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:var(--deep)}
+body{font-family:Q;direction:rtl;font-weight:700}
+#s,.sc{position:absolute;inset:0;overflow:hidden}
+.abs,.sc svg.f{position:absolute}
+.sc svg.f{inset:0;width:100%;height:100%}
+.hd{position:absolute;inset-inline-start:calc(var(--u)*84);top:calc(var(--u)*64);font-size:calc(var(--u)*72);line-height:1.5;display:flex;gap:calc(var(--u)*24);overflow:hidden}
+.hd span{display:block}.hd .n{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.cp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--u)*84)}
+.cp .m{overflow:hidden}.cp .m>*{display:block}
+.cp .nm{font-size:calc(var(--u)*190);line-height:1.45}.cp .hx{font-size:calc(var(--u)*84);line-height:1.4;font-weight:500;text-align:right}.cp .rl{font-size:calc(var(--u)*46);line-height:1.6;font-weight:400}
+.ph{position:absolute;border-radius:calc(var(--u)*44);overflow:hidden;background:#fff;border:calc(var(--u)*9) solid var(--ink);box-shadow:0 calc(var(--u)*30) calc(var(--u)*70) calc(var(--u)*-30) var(--deep)}
+.ph img,.bd img{display:block;width:100%}
+.bd{position:absolute;border-radius:calc(var(--u)*26);overflow:hidden;box-shadow:0 calc(var(--u)*40) calc(var(--u)*90) calc(var(--u)*-36) var(--deep)}
+.sw{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--u)*26);border-radius:calc(var(--u)*26);overflow:hidden;font-size:calc(var(--u)*32);line-height:1.5}
+.sw i{font-style:normal;font-weight:500;font-size:calc(var(--u)*28);text-align:right}
+.lb{position:absolute;font-size:calc(var(--u)*40);line-height:1.5;color:var(--primary);white-space:nowrap}
+.bx{position:absolute;border-radius:calc(var(--u)*34);overflow:hidden;display:grid;place-items:center}
 </style>
-<div id="s"><svg id="v"></svg><div id="words"></div><svg id="end"></svg></div>
+<div id="s"></div>
 <script>
-const G=GEOMETRY,W=innerWidth,H=innerHeight,tall=H>W,DUR=10.5;
-const WORDS=['الطلاب','الحلقات','الحضور','الحفظ والمراجعة'];
+const G=GEOMETRY,C=COLORS,IMG=IMAGES,W=innerWidth,H=innerHeight,tall=H>W,U=Math.min(W,H)/1080;window.DUR=34;
+const R=document.documentElement.style;R.setProperty('--u',U+'px');for(const k in C)R.setProperty('--'+k,C[k]);
 const c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const bez=(x1,y1,x2,y2)=>x=>{x=c(x);let l=0,h=1,m;for(let i=0;i<30;i++){m=(l+h)/2;const X=3*x1*m*(1-m)**2+3*x2*m*m*(1-m)+m**3;X<x?l=m:h=m}return 3*y1*m*(1-m)**2+3*y2*m*m*(1-m)+m**3};
-const out=bez(.23,1,.32,1),io=bez(.77,0,.175,1),p=(t,a,d,e=out)=>e((t-a)/d);
+const bez=(x1,y1,x2,y2)=>x=>{x=c(x);if(!x||x===1)return x;let l=0,h=1,m;for(let i=0;i<26;i++){m=(l+h)/2;const X=3*x1*m*(1-m)**2+3*x2*m*m*(1-m)+m**3;X<x?l=m:h=m}return 3*y1*m*(1-m)**2+3*y2*m*m*(1-m)+m**3};
+const out=bez(.23,1,.32,1),io=bez(.77,0,.175,1),p=(t,a,d,e=out)=>e((t-a)/d),mixn=(a,b,q)=>a+(b-a)*q;
+const S=document.getElementById('s'),scenes=[];
+const scene=(a,b,bg,html,fn)=>{const e=document.createElement('div');e.className='sc';e.style.background=C[bg];e.innerHTML=html;S.append(e);scenes.push({a,b,e,fn});return e};
+const q=(e,s)=>e.querySelector(s),qa=(e,s)=>[...e.querySelectorAll(s)];
+const rise=(e,k)=>{e.style.transform=`translateY(${(1-k)*110}%)`};
+const head=(n,t,a,b)=>`<div class="hd"><span class="n" style="color:${C[a]}">${n}</span><span style="color:${C[b]}">${t}</span></div>`;
+const headIn=(e,t,a=.25)=>qa(e,'.hd span').forEach((x,i)=>rise(x,p(t,a+i*.1,.7)));
 const sh=s=>s.t==='path'?`<path d="${s.d}"/>`:s.t==='polygon'?`<polygon points="${s.points}"/>`:`<rect x="${s.x}" y="${s.y}" width="${s.width}" height="${s.height}"/>`;
-const g=G.rtl,L=tall?G.stacked:G.rtl;
-document.documentElement.style.setProperty('--fs',(tall?W*.13:H*.2)+'px');
-const mark=(q)=>`<path class="a" d="${q.legs[0]}"/><path class="b" d="${q.legs[1]}"/><path class="wg" pathLength="1" d="${q.wings}"/><circle class="d" cx="${q.dot.cx}" cy="${q.dot.cy}" r="${q.dot.r}"/>`;
-const $=(r,x)=>r.querySelector(x),v=document.getElementById('v'),end=document.getElementById('end'),words=document.getElementById('words');
-const mw=tall?150:190,mh=mw*H/W;v.setAttribute('viewBox',`${362.45-mw/2} ${50-mh/2} ${mw} ${mh}`);
-v.innerHTML=`<g id="m" fill="#fff">${mark(g)}</g>`;
-words.innerHTML=WORDS.map(w=>`<div class="w" style="position:absolute;inset:0"><span>${w}</span></div>`).join('');
-const box=tall?[63,137,294,146]:[24,22,373,56],ew=box[2]/(tall?.74:.56),eh=ew*H/W;
-end.setAttribute('viewBox',`${box[0]+box[2]/2-ew/2} ${box[1]+box[3]/2-eh/2} ${ew} ${eh}`);
-end.innerHTML=`<defs><clipPath id="cp"><rect id="cr" x="${box[0]}" y="${box[1]-10}" width="${box[2]}" height="${box[3]+20}"/></clipPath></defs><circle id="cover" fill="#1B0140"/><g fill="#fff"><g clip-path="url(#cp)">${L.ar.map(sh).join('')}</g><g id="en">${L.en.map(sh).join('')}</g><g id="em">${mark(L)}</g></g>`;
-const build=(r,t)=>{for(const[k,at]of[['.a',.15],['.b',.27]]){const e=$(r,k),b=e.getBBox(),q=p(t,at,.7),y=b.y+b.height;e.setAttribute('transform',`translate(0 ${y}) scale(1 ${q}) translate(0 ${-y})`);e.style.opacity=c(q*3)}
-const w=$(r,'.wg'),d=p(t,.5,1,io),f=c((t-1.2)/.4);w.style.cssText=`stroke:#fff;stroke-width:.7;stroke-dasharray:1;stroke-dashoffset:${1-d};fill-opacity:${f};stroke-opacity:${d>0?1-f:0}`;
-const e=$(r,'.d'),q=p(t,1.25,.8);e.setAttribute('transform',`translate(0 ${20*(1-q)})`);e.style.opacity=c((t-1.25)/.2)};
-const words0=2.9,step=.95,wordsEnd=words0+step*WORDS.length+.25;
-window.draw=t=>{
- // 1 بناء الرمز · 2 النقطة تكبر وتملأ الشاشة
- const m=document.getElementById('m');build(m,t);const gr=p(t,2.35,.75,io),dot=$(m,'.d');
- const far=Math.hypot(mw,mh);dot.setAttribute('r',g.dot.r+gr*far);
- const mix=c((t-2.35)/.45),C=(a,b)=>Math.round(a+(b-a)*mix);dot.setAttribute('fill',`rgb(${C(255,97)},${C(255,66)},${C(255,140)})`);
- v.style.visibility=t<wordsEnd+1?'visible':'hidden';
- // 3 كلمات المنتج
- [...words.children].forEach((w,i)=>{const a=words0+i*step,i0=p(t,a,.45),o=i===WORDS.length-1?0:p(t,a+step-.28,.28,io);w.style.visibility=t>=a&&o<1&&t<wordsEnd+.7?'visible':'hidden';w.firstChild.style.cssText=`opacity:${c(i0*1.4)*(1-o)};transform:translateY(${(1-i0)*38-o*30}%)`});
- // 4 الشعار الكامل يعود من النقطة
- const s=t-wordsEnd,cv=document.getElementById('cover');end.style.visibility=s>0?'visible':'hidden';
- const cq=p(s,0,.75,io);cv.setAttribute('cx',L.dot.cx);cv.setAttribute('cy',L.dot.cy);cv.setAttribute('r',cq*Math.hypot(ew,eh));
- const em=document.getElementById('em');build(em,s-.3<0?-1:(s-.3)*1.25);
- const arq=p(s,1.35,.9,io),cr=document.getElementById('cr');cr.setAttribute('x',box[0]+box[2]*(1-arq));
- [...document.getElementById('en').children].forEach((e,i)=>{const q=p(s,1.85+i*.03,.45);e.style.opacity=q;e.setAttribute('transform',`translate(0 ${6*(1-q)})`)});
-};
-draw(0);window.DUR=DUR;
+const mk=g=>`<path class="a" d="${g.legs[0]}"/><path class="b" d="${g.legs[1]}"/><path class="wg" d="${g.wings}"/><circle class="d" cx="${g.dot.cx}" cy="${g.dot.cy}" r="${g.dot.r}"/>`;
+const g=G.rtl,L=tall?G.stacked:G.rtl,BX=tall?[63,137,294,146]:[24,22,373,56];
+const vb=(x,y,w)=>`${x-w/2} ${y-w*H/W/2} ${w} ${w*H/W}`,M={x:362.45,y:50};
+let uid=0;const lock=(fill,w)=>{const id='k'+uid++;return{svg:`<svg class="f lk" viewBox="${vb(BX[0]+BX[2]/2,BX[1]+BX[3]/2,BX[2]/w)}"><defs><clipPath id="${id}"><rect class="cr" x="${BX[0]}" y="${BX[1]-10}" width="${BX[2]}" height="${BX[3]+20}"/></clipPath></defs><g fill="${fill}"><g clip-path="url(#${id})">${L.ar.map(sh).join('')}</g><g class="en">${L.en.map(sh).join('')}</g><g class="em">${mk(L)}</g></g></svg>`}};
+// بناء الرمز: القاعدتان ترتفعان، الكتاب ينفتح من منتصفه، ثم تنزل النقطة
+const build=(r,t,Y)=>{[['.a',0],['.b',.12]].forEach(([k,at])=>{const e=q(r,k),z=p(t,at,.7);e.setAttribute('transform',`translate(0 ${Y}) scale(1 ${z}) translate(0 ${-Y})`)});
+ const w=q(r,'.wg'),d=q(r,'.d'),cx=+d.getAttribute('cx'),z=p(t,.35,.8,io);w.setAttribute('transform',`translate(${cx} 0) scale(${z} 1) translate(${-cx} 0)`);const k=p(t,.95,.7);d.setAttribute('transform',`translate(0 ${-26*(1-k)})`);d.style.opacity=c((t-.95)/.12)};
+const bottom=x=>x===G.stacked?undefined:75.97;
+const lockIn=(e,t)=>{const r=q(e,'.lk'),em=q(r,'.em');const Y=e._y??=(()=>{const b=q(em,'.a').getBBox();return b.y+b.height})();build(em,t,Y);const k=p(t,1.1,.9,io);q(r,'.cr').setAttribute('x',BX[0]+BX[2]*(1-k));[...q(r,'.en').children].forEach((x,i)=>{const z=p(t,1.5+i*.025,.45);x.style.opacity=z;x.setAttribute('transform',`translate(0 ${6*(1-z)})`)})};
+const wipe=(e,k)=>{e.style.clipPath=`inset(${(1-k)*100}% 0 0 0)`};
+const circle=(e,k,x=50,y=50)=>{e.style.clipPath=`circle(${k*Math.hypot(W,H)}px at ${x}% ${y}%)`};
+
+// 0 الافتتاح
+{const o=lock('#fff',tall?.7:.52);scene(0,4.1,'deep',o.svg,(e,t)=>lockIn(e,t-.2))}
+// 01 الشعار: تفكيك الأجزاء ثم جمعها على شبكة البناء
+{const w=tall?150:215,V=vb(M.x,M.y+2,w),sx=W/w,hh=w*H/W,X=x=>(x-(M.x-w/2))*sx,Y=y=>(y-(M.y+2-hh/2))*sx;
+const lines=[330.2,354.1,362.45,370.8,394.66],hs=[23.7,33.1,40.5,62.5,75.97];
+const o=lock(C.primary,tall?.72:.54);
+scene(4,9.9,'offWhite',`<svg class="f gr" viewBox="${V}" stroke="${C.support}" stroke-width=".18">${lines.map(x=>`<path class="v" d="M${x} ${M.y-hh/2-5}V${M.y+hh/2+5}"/>`).join('')}${hs.map(y=>`<path class="h" d="M${M.x-w/2} ${y}H${M.x+w/2}"/>`).join('')}<circle class="ci" cx="362.45" cy="32.12" r="8.4" fill="none"/></svg><svg class="f mm" viewBox="${V}" fill="${C.primary}">${mk(g)}</svg>
+<div class="lb l0">النقطة</div><div class="lb l1">الكتاب المفتوح</div><div class="lb l2">القاعدتان</div>${o.svg}${head('01','الشعار','support','deep')}`,(e,t)=>{wipe(e,p(t,0,.8,io));headIn(e,t);
+ const sp=p(t,.9,.8,io)-p(t,2.7,.7,io),m=q(e,'.mm'),D=tall?17:14;const z=p(t,.35,.7);m.style.opacity=t<4?1:0;m.style.transform=`scale(${mixn(.9,1,z)})`;
+ q(m,'.d').setAttribute('transform',`translate(0 ${-D*sp})`);q(m,'.a').setAttribute('transform',`translate(${-5*sp} ${D*sp})`);q(m,'.b').setAttribute('transform',`translate(${5*sp} ${D*sp})`);
+ const lb=(s,x,y,at)=>{const l=q(e,s),k=p(t,at,.45)*(1-p(t,2.6,.25));l.style.opacity=k;l.style.left=x+'px';l.style.top=y-30*U+'px';l.style.transform=`translateX(${(tall?-50:0)}%) translateY(${(1-k)*16*U}px)`};
+ if(tall){lb('.l0',W/2,Y(32.12-D-15),1.4);lb('.l1',W/2,Y(M.y+1)-0*U,1.5);lb('.l2',W/2,Y(76+D+7),1.6);q(e,'.l1').style.opacity*=1;q(e,'.l1').style.top=Y(70)+'px'}else{lb('.l0',X(M.x+14),Y(32.12-D),1.4);lb('.l1',X(400),Y(40),1.5);lb('.l2',X(405),Y(66+D),1.6)}
+ const gk=p(t,2.9,.7,io)*(1-p(t,3.8,.3));qa(e,'.gr .v').forEach((l,i)=>{l.style.transform=`scaleY(${gk})`;l.style.transformOrigin=`0 ${M.y}px`});qa(e,'.gr .h').forEach(l=>{l.style.transform=`scaleX(${gk})`;l.style.transformOrigin=`${M.x}px 0`});q(e,'.ci').style.opacity=gk;
+ q(e,'.lk').style.opacity=t>=4?1:0;if(t>=4)lockIn(e,t-4+.9)})}
+// 02 الألوان: لون يملأ الشاشة ثم اللوحة كاملة
+const COL=[['primary','الأساسي','الأزرار والروابط والعنصر المحدَّد','#fff'],['support','المساند','الرسوم البيانية والتفاصيل',C.deep],['soft','الفاتح','الحدود والنص على الداكن',C.deep],['offWhite','الأبيض المائل','خلفية الصفحات',C.deep],['ink','الحبري','النص الأساسي','#fff'],['deep','الداكن','الخلفيات والتذييل','#fff']];
+COL.forEach(([k,n,r,f],i)=>scene(9.6+i*.92,i===5?16.2:9.6+(i+1)*.92+.75,k,`<div class="cp" style="color:${f}"><div class="m"><span class="nm">${n}</span></div><div class="m"><span class="hx ltr">${C[k]}</span></div><div class="m"><span class="rl">${r}</span></div></div>`,(e,t)=>{wipe(e,p(t,0,.7,io));qa(e,'.m>*').forEach((x,j)=>rise(x,p(t,.3+j*.07,.55)))}));
+{const row1=[['primary','الأساسي','#fff'],['deep','الداكن','#fff'],['support','المساند',C.deep],['soft','الفاتح',C.deep],['ink','الحبري','#fff']],row2=[['white','أبيض',C.ink],['offWhite','أبيض مائل',C.ink],['lightGray','رمادي فاتح',C.ink],['gray','رمادي',C.ink],['charcoal','فحمي','#fff']],row3=[['success','نجاح',C.ink],['error','خطأ',C.ink],['warning','تنبيه',C.ink],['info','معلومة',C.ink]];
+const pad=84*U,top=(tall?230:210)*U,gp=20*U,cells=[];
+const lay=(row,y,h,n=row.length)=>row.forEach(([k,nm,f],i)=>{const w=(W-2*pad-gp*(n-1))/n;cells.push([k,nm,f,W-pad-w-i*(w+gp),y,w,h])});
+if(tall){const hA=250*U,ht=H-top-pad;const rows=[row1.slice(0,2),row1.slice(2),row2.slice(0,2),row2.slice(2),row3.slice(0,2),row3.slice(2)],rh=(ht-gp*5)/6;rows.forEach((r,i)=>lay(r,top+i*(rh+gp),rh))}else{const ht=H-top-pad-2*gp;lay(row1,top,ht*.46);lay(row2,top+ht*.46+gp,ht*.3);lay(row3,top+ht*.76+2*gp,ht*.24)}
+scene(15.4,19.2,'subtle',head('02','الألوان','support','deep')+cells.map(([k,nm,f,x,y,w,h])=>`<div class="sw" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${C[k]};color:${f};${/white|offWhite/.test(k)?`border:${2*U}px solid ${C.soft}`:''}">${nm}<i class="ltr">${C[k]}</i></div>`).join(''),(e,t)=>{wipe(e,p(t,0,.7,io));headIn(e,t);qa(e,'.sw').forEach((x,i)=>{const k=p(t,.35+i*.05,.6);x.style.transform=`translateY(${(1-k)*90*U}px)`;x.style.opacity=c(k*2)})})}
+// 03 الخط
+scene(18.9,23,'primary',head('03','الخط','soft','white')+`<div class="abs big" style="inset:0;display:grid;place-items:center;color:#fff;font-size:${(tall?560:520)*U}px;line-height:1.2"><span style="display:block">ق</span></div><div class="abs nm2" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff"><div style="overflow:hidden"><div style="font-size:${300*U}px;line-height:1.45">قمرة</div></div><div style="overflow:hidden"><div class="ltr" style="font-size:${84*U}px;line-height:1.5;font-weight:400;color:${C.soft}">Qomra</div></div></div><div class="abs mq" style="bottom:${70*U}px;right:0;white-space:nowrap;font-size:${92*U}px;line-height:1.5;color:${C.support}">${'أبجد هوز حطي كلمن سعفص قرشت ثخذ ضظغ '.repeat(3)}</div>`,(e,t)=>{wipe(e,p(t,0,.7,io));headIn(e,t);const a=p(t,.3,.8),b=p(t,1.35,.4,io);const s=q(e,'.big span');s.style.transform=`scale(${mixn(1.25,1,a)*mixn(1,.86,b)})`;s.style.opacity=c(a*2)*(1-b);qa(e,'.nm2>div>div').forEach((x,i)=>rise(x,p(t,1.6+i*.12,.7)));q(e,'.mq').style.transform=`translateX(${t*150*U}px)`});
+// 04 النقشة: من أجزاء الرمز نفسها
+{const cell=150*U,nx=Math.ceil(W/cell)+1,ny=Math.ceil(H/cell)+1,s=cell/120;const pat=f=>{let h='';for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*cell+(j%2?cell/2:0)-cell/4,y=j*cell+cell/2,k=(i+j*2)%3;h+=k===0?`<g transform="translate(${x} ${y}) scale(${s}) translate(-362.45 -50)">${mk(g)}</g>`:k===1?`<g transform="translate(${x} ${y}) scale(${s}) translate(-362.45 -47)"><path d="${g.wings}"/></g>`:`<circle cx="${x}" cy="${y}" r="${8*s}"/>`}return`<svg class="f" fill="${f}" fill-opacity=".34" viewBox="0 0 ${W} ${H}">${h}</svg>`};
+scene(22.6,26.3,'support',`${pat('#fff')}<div class="sc q1" style="background:${C.primary}">${pat(C.soft)}</div><div class="sc q2" style="background:${C.deep}">${pat(C.support)}</div><div class="bx wb" style="background:#fff;width:${560*U}px;height:${280*U}px;left:${W/2-280*U}px;top:${H/2-140*U}px;color:${C.deep};text-align:center;line-height:1.4"><div><div class="n" style="overflow:hidden"><div style="font-size:${56*U}px;color:${C.primary}">04</div></div><div style="overflow:hidden"><div style="font-size:${120*U}px">النقشة</div></div></div></div>`,(e,t)=>{circle(e,p(t,0,.8,io));circle(q(e,'.q1'),p(t,1.3,.8,io),8,8);circle(q(e,'.q2'),p(t,2.3,.8,io),92,92);qa(e,'svg.f').forEach(x=>x.style.transform=`scale(1.08) translate(${(-t*14)*U}px,0)`);const b=q(e,'.wb'),k=p(t,.5,.6);b.style.transform=`scale(${mixn(.9,1,k)})`;b.style.opacity=c(k*3);qa(e,'.wb>div>div>div').forEach((x,i)=>rise(x,p(t,.65+i*.12,.6)))})}
+// 05 الواجهة
+{const pw=(tall?330:330)*U,ph=pw*844/390,cx=W/2,y0=tall?520*U:250*U,gap=tall?20*U:60*U,pw2=pw;const pos=[0,1,-1].map(k=>cx-pw/2+k*(pw+gap));const bw=tall?W-100*U:1500*U;
+scene(25.7,31,'soft',head('05','الواجهة','primary','deep')+['student','login','teacher'].map((n,i)=>`<div class="ph" style="width:${pw2}px;height:${ph}px;left:${pos[i]}px;top:${y0+(i?60*U:0)}px"><img src="${IMG[n]}"></div>`).join('')+`<div class="bd" style="width:${bw}px;left:${(W-bw)/2}px;top:${(tall?H*.34:H*.2)}px"><img src="${IMG.dashboard}"></div>`,(e,t)=>{wipe(e,p(t,0,.7,io));headIn(e,t);const o=p(t,2.7,.8,io);qa(e,'.ph').forEach((x,i)=>{const k=p(t,.35+i*.14,.9);x.style.transform=`translateY(${(1-k)*H*.9-o*H*1.3}px) rotate(${(1-k)*(i===1?5:i===2?-5:0)}deg)`});const d=p(t,3,.9),b=q(e,'.bd');b.style.transform=`translateY(${(1-d)*H}px) scale(${mixn(1,1.03,c((t-3)/2.3))})`})}
+// خلاصة
+{const P=40*U,g0=20*U;const B=tall?[['primary',0,0,2,1],['lk',0,1,2,1.1],['ق',0,2.1,1,1],['wing',1,2.1,1,1],['img',0,3.1,2,1.5]]:[['ق',0,0,1,1],['primary',1,0,2,1],['phone',3,0,1,2],['wing',0,1,1,1],['lk',1,1,2,1]];const nx=tall?2:4,ny=tall?4.6:2,cw=(W-2*P+g0)/nx,ch=(H-2*P+g0)/ny;
+const inner={primary:['primary',`<span style="color:#fff;font-size:${104*U}px;line-height:1.5">مَسرى</span>`],'ق':['soft',`<span style="color:${C.deep};font-size:${300*U}px;line-height:1.2">ق</span>`],wing:['support',`<svg viewBox="322 14 81 70" style="width:58%" fill="${C.deep}"><path d="${g.wings}"/><circle cx="362.45" cy="32.12" r="8.4"/></svg>`],lk:['white',`<svg viewBox="${BX[0]-8} ${BX[1]-8} ${BX[2]+16} ${BX[3]+16}" style="width:${tall?52:78}%" fill="${C.primary}">${L.ar.map(sh).join('')}${L.en.map(sh).join('')}${mk(L)}</svg>`],phone:['deep',`<div class="ph" style="width:76%;left:12%;top:12%"><img src="${IMG.student}"></div>`],img:['deep',`<div class="bd" style="width:88%;left:6%;top:12%"><img src="${IMG.dashboard}"></div>`]};
+scene(30.5,33,'subtle',B.map(([k,x,y,w,h])=>`<div class="bx" style="background:${C[inner[k][0]]};right:${P+x*cw}px;top:${P+y*ch}px;width:${w*cw-g0}px;height:${h*ch-g0}px">${inner[k][1]}</div>`).join(''),(e,t)=>{wipe(e,p(t,0,.6,io));qa(e,'.bx').forEach((x,i)=>{const k=p(t,.2+i*.08,.7);x.style.transform=`translateY(${(1-k)*160*U}px) scale(${mixn(.94,1,k)})`;x.style.opacity=c(k*2)})})}
+// الختام
+window.DUR=36.8;{const o=lock('#fff',tall?.7:.52);scene(32.3,99,'deep',o.svg,(e,t)=>{circle(e,p(t,0,.8,io));lockIn(e,t-.45)})}
+window.draw=t=>scenes.forEach(s=>{const on=t>=s.a&&t<s.b;s.e.style.display=on?'block':'none';if(on)s.fn(s.e,t-s.a)});
+draw(0);
 </script>

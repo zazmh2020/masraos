@@ -55,7 +55,7 @@ export default function AreaChart({
       </defs>
 
       {gridYs.map((y, i) => (
-        <line key={i} x1="0" y1={y} x2={W} y2={y} stroke="rgba(43, 26, 78,0.08)" strokeDasharray="3 4" />
+        <line key={i} x1="0" y1={y} x2={W} y2={y} stroke="var(--chart-grid)" strokeDasharray="3 4" />
       ))}
 
       {primary && (
