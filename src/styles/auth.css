@@ -1,11 +1,11 @@
 /* =========================================================
-   الدخول وإنشاء الحساب — مرجع المالك (يناير 2027): خلفية داكنة سادة
-   وبطاقة بيضاء بنصفين: النموذج والرسمة. حقول البطاقة من login.css/signup.css
+   الدخول وإنشاء الحساب — خلفية داكنة سادة
+   وبطاقة بيضاء واحدة للنموذج، بلا رسومات (قرار المالك، يناير 2027). حقول البطاقة من login.css/signup.css
    ========================================================= */
 
 .au-page {
   min-height: 100vh; min-height: 100dvh;
-  display: grid; grid-template-rows: auto 1fr auto;
+  display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
   padding: 20px 24px; font-family: var(--font-body); color: var(--white);
   background: var(--brand-primary-dark);
 }
@@ -26,19 +26,14 @@
 [dir='ltr'] .au-page .au-arrow { transform: scaleX(-1); }
 
 /* البطاقة في المنتصف */
-.au-main { display: grid; place-items: center; padding-block: 32px; }
+.au-main { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding-block: 32px; }
 .lg-card.au-card {
-  display: grid; grid-template-columns: minmax(0, 1fr) 453px; align-items: center;
-  inline-size: 100%; max-inline-size: 884px; padding: 10px; border: 0; border-radius: 28px;
+  inline-size: 100%; max-inline-size: 460px; padding: 40px; border: 0; border-radius: 28px;
   background: var(--white); color: var(--masra-ink);
   box-shadow: none;
   animation: au-rise 0.5s var(--ease-out) both;
 }
-.lg-card.au-card.su-card { max-inline-size: 1000px; }
-.au-art { order: 2; align-self: stretch; inline-size: 100%; block-size: 100%; min-block-size: 578px; object-fit: cover; border-radius: 20px; display: block; }
-.su-card .au-art { object-position: center bottom; }
-.au-body { inline-size: 100%; max-inline-size: 380px; margin-inline: auto; padding: 24px 32px; }
-.su-card .au-body { max-inline-size: none; }
+.lg-card.au-card.su-card { max-inline-size: 620px; }
 @keyframes au-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 .au-brand {
@@ -99,19 +94,10 @@
 .au-brand :is(svg, img) { max-inline-size: 100%; block-size: auto; }
 .au-card :is(.lg-switch, .su-switch) a { display: inline-flex; align-items: center; min-block-size: 40px; }
 
-/* الجوال واللوحي (مرجع المالك): الرسمة بعرض الشاشة كاملًا، فوقها لوحة بيضاء بزوايا علوية دائرية */
-@media (max-width: 860px) {
-  .au-page { padding: 0; grid-template-rows: 1fr auto; }
-  .au-top { position: absolute; z-index: 2; inset-block-start: 0; inset-inline: 0; padding: calc(12px + env(safe-area-inset-top)) 16px 0; }
-  .au-main { padding: 0; display: block; }
-  .lg-card.au-card, .lg-card.au-card.su-card { display: block; max-inline-size: none; padding: 0; border-radius: 0; background: none; animation: none; }
-  .au-art, .su-card .au-art { inline-size: 100%; min-block-size: 0; block-size: clamp(300px, 46svh, 400px); object-position: center 88%; border-radius: 0; }
-  .su-card .au-art { block-size: 260px; object-position: center 58%; }
-  .au-body, .su-card .au-body { position: relative; max-inline-size: none; margin-block-start: -26px; padding: 24px max(20px, calc((100% - 480px) / 2)) 16px; border-radius: 26px; background: var(--white); }
+@media (max-width: 600px) {
+  .au-page { padding: calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom)); }
+  .au-main { padding-block: 24px; }
+  .lg-card.au-card, .lg-card.au-card.su-card { padding: 28px 20px 20px; border-radius: 26px; }
   .au-page .lg-field input, .au-card .lg-submit { min-block-size: 48px; font-size: 16px; }
-  .au-foot { padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); }
   .au-foot a { display: flex; justify-content: center; inline-size: fit-content; margin: 0 auto; }
-}
-@media (min-width: 600px) and (max-width: 860px) {
-  .au-art { block-size: 480px; object-position: center 62%; }
 }
