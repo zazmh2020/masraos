@@ -9,7 +9,7 @@
 .hx-hd h2 { margin: 0; font-size: 17px; font-weight: var(--fw-bold); color: var(--gray-950); line-height: 1.3; }
 .hx-hd > :nth-child(2) { margin-inline-start: auto; }
 .hx-chip { display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: 14px; border: 1px solid var(--c-line, var(--gray-200)); border-radius: 12px; font-size: 13px; color: var(--gray-600); white-space: nowrap; }
-.hx-more { display: inline-flex; align-items: center; gap: 6px; min-block-size: 36px; padding-inline: 12px; border-radius: 12px; background: var(--c-p-6, var(--brand-primary-subtle)); color: var(--c-brand, var(--brand-primary)); font-size: 13px; font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; }
+.hx-more { display: inline-flex; align-items: center; gap: 6px; min-block-size: 40px; padding-inline: 12px; border-radius: 12px; background: var(--c-p-6, var(--brand-primary-subtle)); color: var(--c-brand, var(--brand-primary)); font-size: 13px; font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; }
 [dir='ltr'] .hx-arrow { display: inline-block; transform: scaleX(-1); }
 .hx-empty { margin: 0; padding: 18px 0; color: var(--gray-600); font-size: 14px; }
 .hx :is(a, button):focus-visible { outline: 2px solid var(--c-brand, var(--brand-primary)); outline-offset: 2px; }
@@ -241,3 +241,29 @@
 @media (prefers-reduced-motion: reduce) { .hx-dot, .hx-kpi { transition: none; } }
 
 @media (max-width: 860px) { .hx-donut { flex-wrap: wrap; } .hx-ring { max-inline-size: 60%; } }
+
+/* صفحتا المعلم والطالب — نفس اللوحة المعتمدة */
+.hx-w8 { grid-column: span 8; } .hx-w4 { grid-column: span 4; }
+.hx-side { display: grid; gap: 20px; align-content: start; }
+.hx-hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hx-hl li { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 16px; background: var(--c-p-3, var(--brand-primary-subtle)); }
+.hx-hl .hx-ic { margin-inline-start: 0; }
+.hx-hl-tx { flex: 1; min-inline-size: 0; display: grid; gap: 4px; }
+.hx-hl-tx > a { font-size: 16px; font-weight: var(--fw-bold); color: var(--gray-950); text-decoration: none; overflow-wrap: anywhere; min-block-size: 40px; display: inline-flex; align-items: center; }
+.hx-hl-tx > small { font-size: 13px; color: var(--gray-600); }
+.hx-hl .hx-hl-go { min-block-size: 44px; background: #fff; border: 1px solid var(--c-p-16, var(--gray-200)); text-decoration: none; }
+.hx-dl { margin: 0; display: grid; }
+.hx-dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-block-end: 1px solid var(--c-line, var(--gray-200)); font-size: 14px; }
+.hx-dl > div:last-child { border-block-end: 0; }
+.hx-dl dt { color: var(--gray-600); flex: none; } .hx-dl dd { margin: 0; font-weight: var(--fw-bold); color: var(--gray-950); text-align: end; overflow-wrap: anywhere; }
+.hx-nt a { color: inherit; text-decoration: none; }
+[dir='rtl'] .hx-cta svg.hx-noflip { transform: none; }
+@media (max-width: 1279px) { .hx-w8, .hx-w4 { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .hx-desk { display: none; } }
+@media (max-width: 480px) { .hx-hl li { flex-wrap: wrap; gap: 12px; } .hx-hl .hx-ic { inline-size: 44px; block-size: 44px; } .hx-hl .hx-hl-go { inline-size: 100%; justify-content: center; } }
+@media (max-width: 860px) {
+  .hx-w8 .hx-nt b { white-space: normal; }
+  .hx-w8 { order: 3; } .hx-w4 { order: 4; } .hx-side { gap: 12px; }
+  /* عدد فردي من المؤشرات: الأول بعرض كامل بدل خانة فارغة */
+  .hx-kpis > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}

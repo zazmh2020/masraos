@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { IconShape } from '@/components/Icon';
 
 import { useState, type FormEvent } from 'react';
@@ -8,8 +9,10 @@ import { MEMO_KINDS, MEMO_RATINGS } from '@/lib/permissions';
 import { useLocale } from '@/lib/i18n/LocaleProvider';
 
 type Entry = {
-  id: string; kind: string; content: string; rating: string;
+  id: string; kind: string; content: string; rating: string | null;
   notes: string | null; studentName: string; date: string;
+  /** رابط الدليل الشهري للسجلات القادمة منه (تُعدَّل هناك لا هنا). */
+  sheet: string | null;
 };
 type Ref = { id: string; name: string };
 
@@ -122,12 +125,14 @@ export default function MemorizationView({ entries, students }: { entries: Entry
               {entries.map((e) => (
                 <tr key={e.id}>
                   <td><strong>{e.studentName}</strong>{e.notes && <small>{e.notes}</small>}</td>
-                  <td>{t('status.memoKind.' + e.kind)}</td>
+                  <td>{e.sheet ? t('dr.daily') : t('status.memoKind.' + e.kind)}</td>
                   <td>{e.content}</td>
-                  <td><span className={`org-status org-rating-${e.rating.toLowerCase()}`}>{t('status.memoRating.' + e.rating)}</span></td>
+                  <td>{e.rating ? <span className={`org-status org-rating-${e.rating.toLowerCase()}`}>{t('status.memoRating.' + e.rating)}</span> : '—'}</td>
                   <td>{dateFmt.format(new Date(e.date))}</td>
                   <td className="org-row-actions">
-                    <button className="org-btn org-btn-danger" disabled={busyId === e.id} onClick={() => remove(e.id)}>{t('view.delete')}</button>
+                    {e.sheet
+                      ? <Link className="org-btn org-btn-quiet" href={e.sheet}>{t('dr.open')}</Link>
+                      : <button className="org-btn org-btn-danger" disabled={busyId === e.id} onClick={() => remove(e.id)}>{t('view.delete')}</button>}
                   </td>
                 </tr>
               ))}

@@ -35,7 +35,7 @@ interface Props {
   /** جلسة عرض تجريبي — تُخفي أزرار الحذف (عرض فقط؛ المنع الفعلي في proxy.ts على الخادم). */
   demo?: boolean;
   /** تنقّل سفلي على الجوال (المعلّم ووليّ الأمر) — «المزيد» يفتح الدرج الكامل. */
-  bottomNav?: { items: { href: string; label: string; icon: keyof typeof ICONS }[]; label: string; more: string };
+  bottomNav?: { items: { href: string; label: string; icon: keyof typeof ICONS | 'events' }[]; label: string; more: string };
 }
 
 // مفاتيح التنقّل القديمة تُحلّ عبر خريطة Tabler المركزية.

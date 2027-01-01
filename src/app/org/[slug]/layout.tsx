@@ -168,7 +168,14 @@ export default async function OrgLayout({
           { href: `${base}/guardian`, label: t('bn.children'), icon: 'users' as const },
           { href: `${base}/notifications`, label: t('bn.alerts'), icon: 'notifications' as const },
         ]
-      : undefined;
+      : user.role === 'STUDENT'
+        ? [
+            { href: base, label: t('bn.home'), icon: 'home' as const },
+            ...(moduleEnabled(md, 'events') ? [{ href: `${base}/events`, label: t('onav.events'), icon: 'events' as const }] : []),
+            { href: `${base}/messages`, label: t('onav.messages'), icon: 'messages' as const },
+            { href: `${base}/notifications`, label: t('bn.alerts'), icon: 'notifications' as const },
+          ]
+        : undefined;
 
   return (
     <OrgShell

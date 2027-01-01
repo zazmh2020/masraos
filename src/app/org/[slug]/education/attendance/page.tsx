@@ -9,8 +9,9 @@ import { getT } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AttendancePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function AttendancePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ halaqa?: string }> }) {
   const { slug } = await params;
+  const { halaqa } = await searchParams;
   const { user, org } = await requireOrgAccess(slug);
   const { t } = await getT();
   if (!canViewEducation(user)) redirect(`/org/${org.slug}`);
@@ -35,7 +36,7 @@ export default async function AttendancePage({ params }: { params: Promise<{ slu
         </div>
       </div>
       {canManageEducation(user) && <Link className="org-btn org-btn-outline" href={`/org/${slug}/education/attendance/statistics`}>إحصاءات الحضور والغياب وشاشة العرض</Link>}
-      <AttendanceView halaqat={halaqat} />
+      <AttendanceView halaqat={halaqat} initialId={halaqa} />
     </div>
   );
 }
